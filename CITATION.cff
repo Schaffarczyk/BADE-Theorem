@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this formalisation, please cite it as below."
+type: software
+title: "BADE: the edge of the Betz actuator disc formalised in Lean 4 (Schmidt-Sparenberg spiral, Bernoulli jump, far wake)"
+abstract: >-
+  A Lean 4 / Mathlib formalisation of what can currently be proved about the steady,
+  inviscid, axisymmetric flow without swirl past an actuator disc with the Betz-optimal
+  pressure drop 4/9. Aim: the BADE conjecture, i.e. the existence of a solution of the
+  Euler equations with a vortex sheet leaving the disc edge such that (1) the sheet
+  strength is bounded, (2) the sheet is asymptotically a Schmidt-Sparenberg logarithmic
+  spiral at the edge, (3) velocity and sheet strength are bounded near the edge, and
+  (4) the wake tends to a cylinder of finite radius. The conjecture is NOT proved; it is
+  stated formally. Achieved so far, without sorry and with the standard axioms only:
+  Bernoulli's theorem from the Euler equations and the jump 8/9 of the squared speed
+  across the sheet (up to two hypotheses on the position of the sheet); two-sided bounds
+  on the sheet strength; the Schmidt-Sparenberg spiral as an exact solution of the local
+  edge problem, its uniqueness among logarithmic spirals (spiral rigidity) and the
+  absence of neutral modes of the linearised problem; non-existence of one-sided limits
+  of the velocity and of cones carrying the full jump at the edge; mass and energy
+  balance of the stream tube; the far wake with radius sqrt 2, wake velocity 1/3 and disc
+  velocity 2/3; the planar edge problem as the limit problem of the rescaled global
+  flow. One theorem (BADE_conditional) collects the results on a given flow under an
+  explicit list of named hypotheses, and BADE_reduction reduces the conjecture to the
+  existence of such a flow with the spiral edge. Open: existence of the global flow and
+  the convergence of its edge behaviour to the spiral. The Lean code was generated with
+  the AI assistant Claude (Anthropic) and is verified by the Lean kernel.
+authors:
+  - family-names: Schaffarczyk
+    given-names: Alois Peter
+    orcid: "https://orcid.org/0000-0002-9357-3232"
+    affiliation: "University of Applied Sciences Kiel"
+version: 0.1.0
+date-released: 2026-12-02
+license: Apache-2.0
+repository-code: "https://github.com/Schaffarczyk/BADE-Theorem"
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - actuator disc
+  - Betz limit
+  - vortex sheet
+  - Schmidt-Sparenberg spiral
+  - free boundary problem
+  - wind turbine aerodynamics
+  - fluid mechanics

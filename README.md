@@ -1,0 +1,97 @@
+# BADE – the edge of the Betz actuator disc, formalised in Lean 4
+
+A Lean 4 / Mathlib formalisation of what can currently be proved about the
+inviscid flow past an actuator disc with the Betz-optimal load, with emphasis on
+the flow at the disc edge.
+
+**The main statement (the "BADE conjecture") is not proved.** This repository
+contains the proved parts, a precise formal statement of the conjecture, and one
+theorem that reduces the conjecture to an explicit list of named hypotheses.
+
+Lean 4.35.0, Mathlib v4.35.0. The library `BADE` contains no `sorry`; all 77
+checked results depend only on the standard axioms `propext`,
+`Classical.choice`, `Quot.sound` (`Axioms.lean`).
+
+## What is to be shown
+
+Steady, incompressible, inviscid, axisymmetric flow without swirl past an
+actuator disc of unit radius in a uniform stream (speed 1, density 1). The disc
+carries the constant pressure drop Δp = 4/9 (thrust coefficient 8/9, the Betz
+optimum). The flow is irrotational except on a vortex sheet that leaves the disc
+edge and separates the slipstream from the outer flow.
+
+**BADE conjecture.** There is a solution of the Euler equations of this kind
+such that
+
+1. the strength of the vortex sheet is bounded along the whole sheet;
+2. near the edge the sheet is asymptotically a Schmidt–Sparenberg logarithmic
+   spiral (θ ± ln ρ tends to a constant in polar coordinates about the edge);
+3. velocity and sheet strength are bounded in a neighbourhood of the edge;
+4. far downstream the sheet tends to a cylinder of finite radius.
+
+The formal statement is `BADE_conjecture` in `BADE/Statement.lean` (with
+`sorry`; this file is not part of the library). The objects are defined in
+`BADE/FlowDefs.lean`.
+
+## What has been achieved
+
+| Part | Content | State | Files |
+|---|---|---|---|
+| T0 | Bernoulli from Euler; head 1/2 upstream, drop 4/9 across the disc | proved | `Bernoulli`, `Topology` |
+| T1 | Jump \|v⁺\|² − \|v⁻\|² = 8/9 on the sheet | proved up to two hypotheses on the position of the sheet | `Topology` |
+| T2 | 4/(9M) ≤ γ ≤ 2M for the sheet strength | proved, given a speed bound M | `FlowParts`, `Bernoulli` |
+| T3 | The Schmidt–Sparenberg spiral is an exact solution of the local edge problem | proved | `SchmidtSparenberg`, `PowerLawUniqueness` |
+| T4 | Its velocity is bounded and has no limit at the edge | proved | `FlowParts` |
+| T5 | No one-sided limits of the velocity at the edge; no cone with the full jump | proved; the statement about minimisers is conditional | `EdgeC1`, `Theorem4`, `ConeReduction`, `EdgeBlowUp`, `ACFFunctional`, `BlowUpExistence` |
+| T6 | The edge of the global flow is in the spiral state (item 2) | local results only: rigidity of the spiral among logarithmic spirals, no neutral modes, the planar edge problem is the limit problem of the global flow | `SelfSimilar`, `StripLemmas`, `SpiralRigidity`, `NeutralModes`, `EdgeScaling` |
+| T7 | Balances of the stream tube | mass and energy derived; axial momentum assumed | `Balances`, `StreamTube` |
+| T8 | Far wake: u_w = 1/3, u_d = 2/3, r_w = √2 | proved from the balances | `MomentumTheory`, `StreamTube`, `Conditional` |
+| T9 | Existence of the global flow | open | `FlowDefs`, `Statement` |
+
+`BADE_conditional` (`BADE/Conditional.lean`) collects T0–T2, T7 and T8 in one
+theorem about a given flow: under the hypotheses listed in the structure
+`BADEHypotheses`, the jump is 8/9, the sheet strength is bounded from both
+sides, and items 1, 3 and 4 hold with the sharp values r_w = √2, u_w = 1/3,
+u_d = 2/3. `BADE_reduction` shows that the conjecture follows from the existence
+of a flow satisfying these hypotheses together with item 2.
+
+## What is open
+
+* Existence of the global flow (T9). This is an open research problem.
+* Item 2 for the global flow (T6): compactness of the rescaled flows at the
+  edge, the shape of the sheet of a limit, and independence of the limit of the
+  sequence. The spiral cannot be an energy minimiser, so the standard theory of
+  free boundaries does not apply directly.
+* The hypotheses of `BADEHypotheses`: position of the sheet, speed bound,
+  existence of a stream function, parallel-jet behaviour of the far wake, the
+  axial momentum balance. It is not proved that they can be satisfied together.
+
+## Contents
+
+* `BADE/` – the library (23 modules, about 5300 lines), `BADE.lean` – its root.
+* `Axioms.lean` – `#print axioms` for the main results.
+* `STAND.md` – working log and detailed state (in German).
+* `Notizen/` – paper calculation for the linearised edge problem and two
+  Python scripts that check it numerically.
+* `EdgeSingularity/` – an older, independent Lean project (Lean 4.34.0) on the
+  edge singularity.
+* `build-pruefen.bat` – build script for Windows (builds module by module).
+
+## Build
+
+```
+lake exe cache get
+lake build
+lake env lean Axioms.lean
+```
+
+## Remarks
+
+The Lean code was generated with the AI assistant Claude (Anthropic) and is
+checked by the Lean kernel. Several files refer to sections of a manuscript in
+preparation on the actuator disc; the statements formalised here are
+self-contained.
+
+## Licence
+
+Apache-2.0, see `LICENSE`.

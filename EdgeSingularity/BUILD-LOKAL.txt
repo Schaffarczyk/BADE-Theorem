@@ -1,0 +1,19 @@
+Lokaler Check von EdgeSingularity.lean (VS Code + Lean 4 Extension, elan installiert)
+
+1. VS Code: Datei > Ordner oeffnen ... > Desktop\Desktop-old\AD-Code\Conway\lean
+2. Terminal (Strg+ö) im Ordner lean:
+     lake update
+     lake exe cache get
+     lake build > build-log.txt 2>&1
+   (lake update holt Mathlib per git – dauert ein paar Minuten; cache get laedt die
+    vorkompilierten .olean-Dateien, ca. 5 GB; der eigentliche Build der einen Datei
+    dauert dann unter einer Minute.)
+3. Erfolg: build-log.txt endet mit "Build completed successfully."
+   Danach EdgeSingularity.lean im Editor oeffnen: keine roten Unterstreichungen,
+   Infoview (Strg+Shift+Enter) zeigt bei jedem Theorem "No goals".
+4. Optional, Axiomen-Check ans Dateiende anhaengen und speichern:
+     #print axioms EdgeSingularity.tendsto_v_atBot
+   Erwartet: [propext, Classical.choice, Quot.sound]
+
+Die Datei EdgeSingularity.lean ist zugleich das Wurzelmodul der lean_lib – kein
+Unterordner EdgeSingularity/Basic.lean noetig (abweichend von BUILD-VERIFIED.txt).

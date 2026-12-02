@@ -1,0 +1,3 @@
+Der sinnvollste Weg ist deshalb, EdgeSingularity.lean auf Ihrem Rechner zu prüfen: dort zieht lake exe cache get die vorkompilierten Mathlib-Oleans in wenigen Minuten, statt stundenlang zu bauen. Falls elan/Lake noch nicht installiert sind, ist das ein einmaliger Schritt (elan installieren, dann lake new/lake init mit Mathlib-Abhängigkeit, lake exe cache get, lake build). Wenn Sie den Conway-Ordner mit dieser Sitzung verbinden, kann ich die Lean-Datei nochmal ansehen, ein passendes lakefile/lean-toolchain daneben legen und die Schritte konkret vorbereiten – der eigentliche Build muss dann aber bei Ihnen laufen.
+
+Alternativ könnte der Admin Ihrer Organisation cache.mathlib.org in der Netzwerk-Freigabe ergänzen; dann ginge es auch in der Cloud in wenigen Minuten.

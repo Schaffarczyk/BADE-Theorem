@@ -1,0 +1,342 @@
+# BADE – Arbeitsprotokoll und Stand (deutsch)
+
+Chronologisches Protokoll der Formalisierung; die Kurzbeschreibung steht in `README.md`. Der erste Abschnitt ist der Stand vom 27.11.2026, die Nachträge führen bis zum aktuellen Stand.
+
+## Bausteine 1 bis 3 (Stand 27.11.2026)
+
+Lean 4.35.0, Mathlib v4.35.0. Kein `sorry`; Axiome nur `propext`, `Classical.choice`, `Quot.sound`.
+
+Das BADE-Theorem selbst ist **nicht** bewiesen. Bewiesen sind drei Bausteine:
+
+| Datei | Inhalt | Status gegenüber BADE |
+|---|---|---|
+| `BADE/SchmidtSparenberg.lean` | Die Schmidt–Sparenberg-Spirale ist exakte Lösung des lokalen (ebenen, skalenfreien) Kantenproblems | Punkt 3, *falls* Punkt 2 gilt |
+| `BADE/PowerLawUniqueness.lean` | Unter den Potenzansätzen q̄ = C ζ^(−a+iβ) mit Spiralschicht löst nur a = β = 1/2 das lokale Problem | stützt Punkt 2, beweist ihn nicht |
+| `BADE/MomentumTheory.lean` | Fernnachlauf der Betz-Scheibe: u_w = 1/3, u_d = 2/3, r_w = √2 | Punkt 4, *falls* die Strömung existiert |
+| `BADE/Betz.lean` | Zusammenfassung für Δp = 4/9 | |
+| `BADE/Statement.lean` | BADE als formale Aussage (`BADE_conjecture`), Beweis `sorry` | **Vermutung**, nicht bewiesen; wird von `BADE.lean` nicht importiert |
+
+## Hauptaussagen
+
+- `ssPot_hasDerivAt`: dw/dζ = q̄ (Strömung wirbel- und quellenfrei abseits der Schicht).
+- `strip_bijective`: Die geschlitzte Ebene ist das Bild des Streifens 0 ≤ ξ + θ < 2π unter exp, die Geschwindigkeit also eindeutig.
+- `streamline_outer`, `streamline_wake`, `tangent_outer`, `tangent_wake`: Beide Seiten der Schicht sind Stromlinien; außen Abströmung von der Kante, auf der Nachlaufseite Zuströmung zur Kante.
+- `speed_outer`, `speed_wake`, `speed_bounds`: Betrag V außen, e^(−π)·V auf der Nachlaufseite, überall zwischen beiden.
+- `bernoulli_jump`: V_out² − V_in² = λ² in jedem Punkt der Schicht.
+- `sheet_strength`: γ = (1 + e^(−π))·V, konstant.
+- `betzV_sq`, `betzVin_sq`: V_out² = (8/9)/(1 − e^(−2π)), V_in² = (8/9)/(e^(2π) − 1).
+- `powerLaw_unique`, `no_powerLaw_with_a_zero`: Eindeutigkeit im Potenzansatz.
+- `betz_far_wake`, `betz_wake_radius_bounds`: r_w = √2, 1 < r_w < 3/2.
+
+## Was fehlt
+
+- Punkt 1: Existenz der globalen Strömung mit Wirbelschicht.
+- Punkt 2: dass die Kante der globalen Lösung tatsächlich den Schmidt–Sparenberg-Zustand annimmt.
+- Die Eindeutigkeit gilt nur innerhalb der Potenzansätze, nicht für beliebige lokale Lösungen.
+- Die Bilanzen in `MomentumTheory.lean` sind Voraussetzungen, nicht aus den Euler-Gleichungen hergeleitet.
+
+## Nachbauen
+
+```
+lake exe cache get
+lake build
+lake env lean Axioms.lean
+lake env lean BADE/Statement.lean   # nur die Vermutung; meldet `sorry`
+```
+
+## Zur formalen Aussage (`Statement.lean`)
+
+Entwurf, fachlich noch zu prüfen. Festlegungen, die von der Textfassung abweichen:
+
+- Punkt 2 ist eine Grenzwertaussage für ρ → 0 (θ ± ln ρ → const), ohne Gültigkeitsradius.
+- Die Schicht ist C² für s > 0, nicht in der Kante selbst, und nicht auf x > 0 beschränkt: eine Spirale um die Kante verlässt diesen Halbraum.
+- Der Windungssinn (Vorzeichen σ) ist offen gelassen.
+- Punkt 4 verlangt nur einen endlichen Grenzradius; die schärfere Form r → √2 steht als `WakeRadiusSqrtTwo` daneben.
+
+## Nachtrag 28.11.2026: Theorem 4 des BoCoScha-Papers (cone non-existence)
+
+| Datei | Inhalt | Status |
+|---|---|---|
+| `BADE/Theorem4.lean` | ODE-Kern: g'' + g = 0 auf dem geschlitzten Kreis; g' auf beiden Seiten der Schicht gleich, also kein Sprung λ_E² > 0; passiver Zweig antipodal; entarteter Nachlauf | bewiesen, kein `sorry` |
+| `BADE/ConeReduction.lean` | Reduktion Ebene → Winkel-ODE: aus v(ρe^{iφ}) = ρ g(φ), Δv = 0 folgen g' = (1/ρ)∂_θ v, \|∇v\|² = g² + g'², g'' + g = 0; `theorem4_planar` | bewiesen, kein `sorry` |
+
+- `theorem4`, `theorem4_betz`: Theorem 4 in ODE-Form (beide Fälle), speziell λ_E² = 8/9.
+- `passive_ray_antipodal`: einzige innere Nullstelle θp = θs + π.
+- `HomogeneousHarmonic.grad_sq`, `.hasDerivAt_gd`: Gradientenformel und Winkel-ODE aus der ebenen Funktion.
+- `theorem4_planar`: Theorem 4 für die ebene Funktion (zwei Sektoren, ∇v stetig über den passiven Strahl).
+
+Nicht formalisiert: der Schlusssatz von Theorem 4 über Minimierer von Gl. (11) (Blow-up-Theorie); der entartete Fall nur in ODE-Form.
+Geprüft mit Lean 4.35.0 / Mathlib v4.35.0 zusammen mit den übrigen Modulen (`lake build`).
+
+### Schlusssatz von Theorem 4, bedingte Fassung (`BADE/EdgeBlowUp.lean`)
+
+- `BlowUpPrinciple`: die analytische **Voraussetzung** (nicht bewiesen): Bringt ein Minimierer die freie Grenze mit endlicher Steigung und vollem Sprung in die Kante, so existiert der volle Blow-up-Grenzwert v₀(z) = lim u(z₀ + r z)/r, ist abseits der beiden Strahlen C² und harmonisch, g und g' sind stetig bis auf die Strahlen fortsetzbar, ∇v₀ ist stetig über den passiven Strahl, und der Sprung über die Schicht ist λ_E² (oder die entartete Alternative).
+- `IsBlowUp.homogeneous`: Ein-Homogenität von v₀ folgt aus der Existenz des vollen Grenzwerts (bewiesen, keine Annahme).
+- `no_minimizer_enters_edge`, `no_minimizer_enters_edge_betz`: unter `BlowUpPrinciple` bringt kein Minimierer die freie Grenze so in die Kante (bewiesen, kein `sorry`).
+
+Offen bleibt damit genau `BlowUpPrinciple` (Monotonieformel / Regularität der Blow-up-Grenzwerte für Gl. (11)).
+
+### Schlusssatz von Theorem 4 mit dem konkreten Funktional (`BADE/ACFFunctional.lean`)
+
+Meridianebene = ℂ mit z = Re, r = Im; Kante E = i; Polarwinkel um E von der +z-Achse aus.
+
+- Definitionen nach Abschn. 6.1/6.2 des Papers: `J` (Gl. 11), `wake`, `Admissible`, `IsMinimizer`, `IsEdgeMinimizer`, `FiniteSlopeFullJump` (freie Grenze r = R(z) mit R(0) = 1, endlicher Steigung in 0 und Gl. (12) auf der Schicht).
+- `EdgeBlowUpHypothesis b`: die **unbewiesene** Voraussetzung (Punkte (i)–(iii) + Lipschitz-Schranke + Weiss-Monotonie): ein Blow-up von v = Ψ − Ψ_e in E längs einer Folge existiert und ist ein ein-homogener Kegel mit Sprung λ_E² = −2b.
+- `no_edgeMinimizer_finiteSlope`, `..._betz`: unter dieser Voraussetzung und b < 0 erfüllt kein Minimierer `FiniteSlopeFullJump` (bewiesen, kein `sorry`).
+- `BlowUpPrinciple.toSeq`: die Fassung mit vollem Grenzwert aus `EdgeBlowUp.lean` impliziert die Folgenfassung.
+
+Nicht formalisiert: Proposition 3 (Existenz/Regularität), Grenzwerte unter Ausschöpfung, und der Beweis von `EdgeBlowUpHypothesis`.
+
+### Nachtrag 29.11.2026: Existenz des Blow-ups und Schichtstrahl (`BADE/BlowUpExistence.lean`)
+
+- `exists_blowUpSeq_of_lipschitz`, `exists_blowUpSeq_of_lipschitzOn`: Ist u nahe z₀ Lipschitz mit u(z₀) = 0, so hat jede Radienfolge r_n ↓ 0 eine Teilfolge, längs der u(z₀ + r_n z)/r_n für jedes z konvergiert; der Grenzwert ist Lipschitz mit derselben Konstante (Arzelà–Ascoli von Hand: abzählbare dichte Menge, Diagonalfolge, Cauchy-Argument).
+- `blowUp_eq_zero_on_sheetRay`, `blowUp_eq_zero_on_polar_ray`: Enthält die Nullstellenmenge einen Graphen r = R(z) mit R(0) = 1 und einseitiger Steigung s in 0, so verschwindet jeder Blow-up auf dem Strahl θ = arctan s.
+- `IsEdgeMinimizer.lipschitzOn_ball`: Minimierer sind nahe der Kante Lipschitz (folgt hier aus der zulässigen Klasse).
+- `EdgeConeHypothesis`: die **verkleinerte unbewiesene Voraussetzung** – jeder Lipschitz-Blow-up, der im Scheitel und auf dem Schichtstrahl verschwindet, ist ein ein-homogener Kegel mit Sprung −2b. Existenz ist nicht mehr Teil der Voraussetzung.
+- `edgeBlowUpHypothesis_of_cone`, `no_edgeMinimizer_finiteSlope_of_cone`: Reduktion und Schlusssatz unter der kleineren Voraussetzung (bewiesen, kein `sorry`).
+
+Offen in `EdgeConeHypothesis`: Homogenität (Weiss-Monotonie), Harmonizität abseits der Strahlen, passiver Strahl, Übertragung der Sprungbedingung auf den Blow-up.
+
+### Nachtrag 30.11.2026: Unbedingter Satz – keine einseitig stetige Geschwindigkeit an der Kante (`BADE/EdgeC1.lean`)
+
+Ohne Blow-up-Theorie, ohne Monotonieformel, ohne Minimalität. Voraussetzung `GradLimitsAtEdge Ψ`:
+
+- (a) ∇Ψ hat in der Kante E je einen Grenzwert aus der äußeren Phase {Ψ > Ψ_e} und aus der inneren Phase {Ψ < Ψ_e};
+- (b) die Niveaumenge {Ψ = Ψ_e} erreicht E über Punkte, in denen ∇Ψ stetig ist (passiver Zweig, wirbelfreie Staustromlinie stromauf).
+
+Bewiesen (kein `sorry`):
+
+- `gradLimits_eq`: aus (a) und (b) folgt, dass beide Grenzwerte gleich sind.
+- `jump_tendsto_zero`, `no_gradLimits_of_sheet_jump`: Erreicht eine Schicht E über Punkte mit einseitigen Grenzwerten G_out, G_in von |∇Ψ|², so geht G_out − G_in → 0. Die Schicht ist hier eine beliebige Punktfolge, muss also kein Graph r = R(z) sein und darf sich um die Kante wickeln.
+- `not_gradLimitsAtEdge`, `not_gradLimitsAtEdge_betz`: Trägt die freie Grenze r = R(z) den vollen Sprung −2b r² (Gl. 12) mit b ≠ 0 in die Kante (`FiniteSlopeFullJump`), so gilt `GradLimitsAtEdge` nicht. Speziell b = −4/9.
+- `no_edgeMinimizer_gradLimits`: dieselbe Aussage für Minimierer von Gl. (11); die Minimalität geht in den Beweis nicht ein.
+
+Bedeutung für BADE: Mit vollem Sprung an der Kante sind beschränkte u, v, γ nur möglich, wenn die Geschwindigkeit in E *keinen* einseitigen Grenzwert hat – wie bei der Schmidt–Sparenberg-Spirale (Betrag zwischen e^(−π)V und V, Richtung dreht unbegrenzt).
+
+Einschränkungen: (b) ist Voraussetzung, nicht aus den Gleichungen hergeleitet. Die endliche Steigung aus `FiniteSlopeFullJump` wird nicht benutzt, nur R(0) = 1 und die Stetigkeit von R. Der Satz sagt nichts über Lösungen, deren Geschwindigkeit an der Kante beschränkt ist, aber keinen Grenzwert hat; dafür bleibt `EdgeConeHypothesis` offen.
+
+### Lean-Dateien aus `Conway\lean` (verschoben am 30.11.2026)
+
+Der Ordner `EdgeSingularity/` ist das frühere `AD-Code\Conway\lean` (September 2026): logarithmische Kantensingularität einer endenden Wirbelschicht (`EdgeSingularity.lean`) und Sparenbergs Translationssatz (`Translation.lean`). Eigenes Lake-Projekt mit eigener Toolchain (Lean 4.34.0), nicht Teil der Bibliothek `BADE`.
+
+## Nachtrag 30.11.2026 (2): Zerlegung der BADE-Aussage und erste bewiesene Teile
+
+`Statement.lean` ist geteilt: die Definitionen (`Flow`, `IsBetzFlow`, BADE 1–4) stehen jetzt ohne `sorry` in `BADE/FlowDefs.lean`; `Statement.lean` enthält nur noch die Vermutung. Die Kante heißt dort `edgePt` (statt `edge`, das in `ACFFunctional.lean` die Kante in ℂ ist).
+
+### Zerlegung
+
+| Teil | Aussage | Stand |
+|---|---|---|
+| T0 | Bernoulli entlang Stromlinien aus den Euler-Gleichungen | **bewiesen** (differentielle Form, `IsBetzFlow.head_transport`) |
+| T1 | Gesamtdruck H = 1/2 stromauf, H = 1/2 − 4/9 im Nachlauf; Sprung \|v⁺\|² − \|v⁻\|² = 8/9 auf der Schicht | **bewiesen bis auf die Stromlinien-Topologie** (`Bernoulli.lean`, siehe Nachtrag 3) |
+| T2 | Beschränkte Geschwindigkeit ⇒ γ ≤ 2M; mit Sprung c > 0: γ ≥ c/(2M) | **bewiesen** (`Flow.gamma_le`, `Flow.gamma_ge_of_jump`, `Flow.gamma_bounds_betz`) |
+| T3 | Die Spirale ist exakte lokale Lösung mit beschränkter Geschwindigkeit und vollem Sprung | **bewiesen** (27.11., `SchmidtSparenberg.lean`) |
+| T4 | Die Spiralgeschwindigkeit hat an der Kante keinen Grenzwert | **bewiesen** (`not_tendsto_ssVel_sheet`) |
+| T5 | Voller Sprung + einseitige Grenzwerte von ∇Ψ an der Kante sind unvereinbar | **bewiesen** unter Voraussetzung (b) (`EdgeC1.lean`) |
+| T6 | Die Kante der globalen Lösung ist im Spiralzustand (BADE 2) | offen – aber: für eine exakt logarithmisch-spiralige Schicht ist die Schmidt–Sparenberg-Strömung die **einzige** Lösung, ohne Selbstähnlichkeits- oder Beschränktheitsannahme (`SpiralRigidity.lean`, Nachtrag 7); das linearisierte Problem hat keine neutralen Moden (`NeutralModes.lean`, Nachtrag 8); offen bleibt die Schichtform im nichtlinearen Problem und der Übergang von der globalen Strömung zum lokalen Problem |
+| T7 | Impuls- und Massenbilanz der Stromröhre (hM, hC) aus den Gleichungen | **teilweise**: Erhaltungsform und Rechteckbilanzen (`Balances.lean`, Nachtrag 4); hC und hB über die Stromfunktion hergeleitet (`StreamTube.lean`, Nachtrag 5); **hM offen** |
+| T8 | Fernnachlauf r_w = √2 aus hB, hM, hC | **bewiesen** (27.11., `MomentumTheory.lean`) |
+| T9 | Existenz der globalen Strömung (BADE 1) | offen – Kern des Theorems |
+
+### Neue Sätze (`BADE/FlowParts.lean`, kein `sorry`)
+
+- `IsBetzFlow.head_transport`: u ∂H/∂x + v ∂H/∂r = 0 mit H = p + (u² + v²)/2 in jedem Punkt des Strömungsgebiets. Folgt allein aus den beiden Euler-Gleichungen.
+- `Flow.gamma_le`, `Flow.jump_le_gamma_mul`, `Flow.gamma_ge_of_jump`, `Flow.gamma_bounds_betz`: Für die Betz-Scheibe gilt bei Geschwindigkeiten ≤ M auf beiden Seiten 4/(9M) ≤ γ ≤ 2M. Der Sprung 8/9 ist hier Voraussetzung (T1 ist offen).
+- `ssVel_sheet`, `not_tendsto_ssVel_sheet`, `ssVel_sheet_bounded_no_limit`: Auf der Außenseite der Spirale ist q̄ = V u₀ e^{iξ}, ξ = ln ρ; Betrag konstant V, kein Grenzwert für ρ → 0.
+
+Offen bleiben T1, T6, T7 und T9. T1 ist der nächste erreichbare Schritt; T6 und T9 sind der eigentliche Inhalt des BADE-Theorems.
+
+## Nachtrag 30.11.2026 (3): T1 – Bernoulli-Sprung auf der Schicht (`BADE/Bernoulli.lean`)
+
+Kein `sorry`. Bewiesen:
+
+- `IsBetzFlow.head_const_on_streamline`: H = p + (u² + v²)/2 ist längs jeder Stromlinie im Strömungsgebiet konstant (Integration von `head_transport`).
+- `IsBetzFlow.head_upstream_line`: H → 1/2 für x → −∞ längs jeder Geraden r = const.
+- `IsBetzFlow.head_eq_half_of_upstream`: H = 1/2 auf jeder Stromlinie, die von stromauf kommt.
+- `DiscRegular.head_jump`, `IsBetzFlow.head_drop_across_disc`: H fällt längs jeder Stromlinie, die die Scheibe in einem Punkt außerhalb der Schicht durchquert, um 4/9.
+- `IsBetzFlow.head_sheet_plus`, `head_sheet_minus`, `sheet_jump_of_head`: auf der Schicht ist |v⁺|² − |v⁻|² = 2 (H⁺ − H⁻).
+- `IsBetzFlow.sheet_jump_betz`: mit H = 1/2 auf der +-Seite und H = 1/2 − 4/9 auf der −-Seite folgt |v⁺|² − |v⁻|² = 8/9.
+- `IsBetzFlow.sheet_gamma_bounds_betz`: dann 4/(9M) ≤ γ ≤ 2M bei Geschwindigkeiten ≤ M.
+
+`IsBetzFlow` ist dafür am 30.11.2026 um zwei Felder verschärft worden (`FlowDefs.lean`); die Vermutung verlangt damit etwas mehr von der Strömung:
+
+- `upstream_uniform` (`UniformUpstream`): H → 1/2 stromauf gleichmäßig in r. Die Grenzwerte längs Geraden r = const reichen für gekrümmte Stromlinien nicht.
+- `disc_regular` (`DiscRegular`): Geschwindigkeit und Druck haben an der Scheibe beidseitige Grenzwerte in der Ebene, in Scheibenpunkten, die nicht auf der Schicht liegen. (Eine Spirale um die Kante schneidet die Scheibenebene; dort ist die Geschwindigkeit nicht stetig.)
+
+Die Gesamtdruck-Definition `Flow.head` steht jetzt ebenfalls in `FlowDefs.lean`.
+
+Offen in T1 (Stromlinien-Topologie): dass jeder Punkt neben der +-Seite der Schicht auf einer Stromlinie von stromauf liegt, die die Scheibe verfehlt, und jeder Punkt neben der −-Seite auf einer, die die Scheibe genau einmal durchquert. In `sheet_jump_betz` gehen diese Aussagen als die beiden Voraussetzungen über H ein. Welche Seite der Schicht die äußere ist (+ oder −), hängt von der Durchlaufrichtung ab und ist in `IsBetzFlow` nicht festgelegt.
+
+## Nachtrag 30.11.2026 (4): T7 – Bilanzen aus den Bewegungsgleichungen (`BADE/Balances.lean`)
+
+Kein `sorry`. Bewiesen:
+
+- Erhaltungsform, punktweise im Strömungsgebiet (r ist das Gewicht des rotationssymmetrischen Volumenelements):
+  - `IsBetzFlow.div_mass`: ∂ₓ(r u) + ∂ᵣ(r v) = 0
+  - `IsBetzFlow.div_momentum`: ∂ₓ(r (u² + p)) + ∂ᵣ(r u v) = 0
+  - `IsBetzFlow.div_energy`: ∂ₓ(r u H) + ∂ᵣ(r v H) = 0
+- `box_balance`: divergenzfreie Flüsse haben verschwindenden Nettofluss durch den Rand eines Rechtecks (aus dem Divergenzsatz von Mathlib).
+- `IsBetzFlow.mass_balance_box`, `momentum_balance_box`, `energy_balance_box`: Für jedes Rechteck [x₁, x₂] × [r₁, r₂] der Meridianebene, das ganz im Strömungsgebiet liegt (ringförmiges Kontrollvolumen), verschwindet der Nettofluss von Masse, Axialimpuls (einschließlich Druckkraft auf den Stirnflächen) und Gesamtdruck.
+
+Offen in T7: die Bilanzen für die Stromröhre selbst, also für Kontrollvolumina, die die Scheibe enthalten und von der Schicht berandet sind, und der Übergang zum Fernnachlauf. Dafür fehlen (i) der Divergenzsatz auf Gebieten mit der Schicht als Rand (Mathlib hat ihn nur für Quader), (ii) das Abklingen von Druck- und Geschwindigkeitsstörung fern der Scheibe, (iii) dass der Nachlauf zu einem Parallelstrahl wird. Erst damit folgen hM und hC aus `MomentumTheory.lean`.
+
+## Nachtrag 30.11.2026 (5): Stromröhre über die Stromfunktion (`BADE/StreamTube.lean`)
+
+Befund zum zylindrischen Kontrollvolumen: Für den Impuls trägt der Weg über Rechtecke nicht. Der Axialimpulsfluss r (u² + p) springt über die Schicht, und der Divergenzsatz von Mathlib verlangt auf dem ganzen Rechteck stetige Flüsse. Für die Masse gibt es einen Umweg, der nur den eindimensionalen Hauptsatz braucht: die Stokes-Stromfunktion.
+
+Neue Annahme `IsStreamFunction F ψ ψe`: ψ stetig auf r ≥ 0 (auch über Schicht und Scheibe), ∂ψ/∂r = r u und ∂ψ/∂x = −r v im Strömungsgebiet, ψ = 0 auf der Achse, ψ = ψe auf der Schicht. Die Existenz von ψ ist nicht bewiesen.
+
+Bewiesen (kein `sorry`):
+
+- `IsStreamFunction.flux_eq`: ∫ r u dr über ein radiales Segment ist die Differenz von ψ an den Enden, auch wenn das Segment die Schicht in abzählbar vielen Punkten trifft.
+- `IsStreamFunction.tube_flux`, `tube_flux_eq`: Durch jeden Querschnitt der Stromröhre (Achse bis Schichtpunkt) geht derselbe Fluss ψe. Das ist die Massenbilanz der Stromröhre.
+- `IsStreamFunction.psi_edge`, `disc_flux`: ψ = ψe in der Kante; der Fluss durch die Schnitte x → 0⁻, 0 ≤ r ≤ 1 strebt gegen ψe. Die mittlere Axialgeschwindigkeit durch die Scheibe ist also u_d = 2ψe.
+- `psi_e_far_wake`: Wird der Nachlauf ein Parallelstrahl (u → u_w gleichmäßig auf Querschnitten mit Radius → r_w), so ist ψe = u_w r_w²/2. Das ist hC: u_d = u_w r_w².
+- `wake_speed_of_head`: Ist der Gesamtdruck im Nachlauf 1/2 − 4/9 (T1) und p → 0, v → 0, u → u_w ≥ 0, so ist u_w = 1/3. Das ist hB.
+- `betz_far_wake_of_flow`: Aus diesen beiden und hM folgt r_w = √2, u_d = 2/3.
+
+Von den drei Bilanzen aus `MomentumTheory.lean` ist damit nur noch hM (4/9 = u_d (1 − u_w)) Voraussetzung. hM braucht ein Kontrollvolumen, das Scheibe und Schicht enthält, und das Abklingen des Drucks fern der Scheibe.
+
+Weiter vorausgesetzt: Existenz der Stromfunktion; Parallelstrahl-Verhalten des Fernnachlaufs; für hB der Gesamtdruck 1/2 − 4/9 im Nachlauf (in T1 bis auf die Stromlinien-Topologie bewiesen).
+
+## Nachtrag 30.11.2026 (6): T6 – die Spirale ist der einzige selbstähnliche Kantenzustand (`BADE/SelfSimilar.lean`)
+
+Entscheidung vom 30.11.2026: hM (Froude, 4/9 = u_d (1 − u_w)) bleibt benannte Voraussetzung; der Divergenzsatz für Gebiete mit der Schicht als Rand wird nicht formalisiert.
+
+Bisher (`PowerLawUniqueness.lean`) war die Eindeutigkeit nur innerhalb der Potenzansätze q̄ = C ζ^(−a+iβ) gezeigt. Jetzt wird die Potenzform nicht mehr angenommen, sondern aus der Selbstähnlichkeit hergeleitet. Kein `sorry`.
+
+Rahmen (Log-Koordinate L = ln ζ um die Kante): Schicht = logarithmische Spirale θ = s ln ρ, also die Gerade L = (1 + i s) ξ; Fluid = offener Streifen zwischen dieser Geraden und ihrer Verschiebung um 2πi. Die konjugierte Geschwindigkeit f ist im Streifen holomorph und bis auf beide Schichtseiten stetig. Selbstähnlich heißt: f(L + t (1 + i s)) = e^(μ t) f(L) mit einem komplexen μ, d. h. eine Drehstreckung um die Kante, die die Schicht in sich überführt, bildet die Strömung auf ein Vielfaches ihrer selbst ab.
+
+- `selfSimilar_eq_powerLaw`: Eine holomorphe Funktion auf einem zusammenhängenden offenen Gebiet mit f(L + t d) = e^(μ t) f(L) ist ein Potenzgesetz C e^((μ/d) L).
+- `selfSimilar_strip_eq_powerLaw`: dasselbe auf dem abgeschlossenen Spiralstreifen, einschließlich beider Schichtseiten.
+- `selfSimilar_unique`: Ist eine selbstähnliche Strömung auf beiden Seiten tangential zur Schicht und trägt sie einen konstanten Bernoulli-Sprung λ² > 0, so ist s = −1 und f = C ζ^(−1/2 + i/2): die Schmidt–Sparenberg-Spirale.
+
+Offener Kern von T6: dass der Kantenzustand der globalen Strömung überhaupt selbstähnlich ist, also dass eine beschränkte Lösung des lokalen Problems asymptotisch invariant unter Drehstreckungen wird. Das ist die Stelle, an der eine Monotonieformel (Weiss) oder ein gleichwertiges Argument gebraucht wird. Außerdem ist die Schicht hier von vornherein als logarithmische Spirale angesetzt.
+
+## Nachtrag 30.11.2026 (7): T6 – Starrheit der logarithmisch-spiraligen Schicht (`BADE/SpiralRigidity.lean`, `BADE/StripLemmas.lean`)
+
+Geplant war nur der Fall diskreter Selbstähnlichkeit. Herausgekommen ist mehr: Die Selbstähnlichkeit wird gar nicht gebraucht. Kein `sorry`.
+
+**`spiral_rigidity`.** Die Schicht sei eine logarithmische Spirale θ = s ln ρ mit s ≠ 0. Die konjugierte Geschwindigkeit f (in der Log-Koordinate L = ln ζ) sei zwischen den beiden Schichtseiten holomorph und bis auf die Schicht stetig. Ist die Strömung auf beiden Seiten tangential zur Schicht und unterscheiden sich die Geschwindigkeitsquadrate der beiden Seiten um die Konstante λ² > 0, so ist s = −1 und f = C ζ^(−1/2 + i/2), also die Schmidt–Sparenberg-Spirale. Vorausgesetzt wird weder Selbstähnlichkeit (kontinuierlich oder diskret) noch eine Schranke oder Wachstumsbedingung für die Geschwindigkeit.
+
+`ssVel_satisfies_rigidity_hypotheses`: die Voraussetzungen sind erfüllbar (die Schmidt–Sparenberg-Strömung erfüllt sie).
+
+Beweisidee. In der Koordinate z = L/(1 + i s) ist das Fluid der Streifen 0 < Im z < h, h = 2π/(1 + s²), und W = dw/dz ist auf beiden Randgeraden reell. Die Bernoulli-Bedingung lautet W(x)² − W(x + b)² = c e^(2x), b = a + i h. Mit der gespiegelten Funktion R(z) = conj W(conj z + b) wird daraus eine Identität holomorpher Funktionen auf der reellen Achse, die dann im ganzen Streifen gilt (`bernoulli_in_strip`). Auf der oberen Geraden erzwingt sie sin 2h = 0. P = W² − A e^(2z) erfüllt P(z) = conj P(conj z + b), ist also 2a-periodisch und auf beiden Geraden reell, damit eine reelle Konstante p. Die Positivität von W² auf den beiden Geraden gibt A > 0, h = π (s² = 1) und a < 0 (s = −1); eine Nullstelle von A e^(2z) + p im Streifen gibt p = 0. Also W = K e^z.
+
+Hilfssätze in `StripLemmas.lean`:
+
+- `eq_zero_of_zero_on_bottom` (Randeindeutigkeit): holomorph in 0 < Im z < h, stetig bis zur reellen Achse und dort null ⇒ identisch null. Beweis über Verkleben mit 0, Cauchy–Goursat auf Rechtecken und den Satz von Morera aus Mathlib.
+- `periodic_real_boundary_const`: holomorph im Streifen, stetig auf dem Abschluss, reell-periodisch und auf beiden Randgeraden reell ⇒ reelle Konstante. Beweis über Phragmén–Lindelöf für exp(± i P).
+
+Einschränkungen. Die Schicht ist exakt als logarithmische Spirale vorausgesetzt (bis in die Kante und bis ins Unendliche, also das skalenfreie lokale Problem). Die Tangentialbedingung und der konstante Sprung gelten exakt auf der ganzen Schicht. Der Satz sagt nichts über Schichten anderer Form und nichts darüber, ob die globale Strömung an der Kante gegen dieses lokale Problem konvergiert. Er ersetzt `selfSimilar_unique` (Nachtrag 6), das als Spezialfall stehen bleibt.
+
+Offener Kern von T6 damit: (i) die Schicht der globalen Strömung ist nahe der Kante asymptotisch eine logarithmische Spirale; (ii) der Übergang von der globalen Strömung zum skalenfreien lokalen Problem (Blow-up).
+
+## Nachtrag 30.11.2026 (8): T6 – keine neutralen Moden (`BADE/NeutralModes.lean`, `Notizen/`)
+
+Frage: Ist die logarithmische Spirale als Schichtform erzwungen? Papierrechnung in `Notizen/Kantenmoden-Papierrechnung.md`: lokal an einem Bogen nein; rund um die Kante linearisiert ja; nichtlinear offen.
+
+- `no_neutral_modes` (kein `sorry`): Das um den Schmidt–Sparenberg-Zustand linearisierte Kantenproblem hat für reelle Frequenz k ≠ 0 nur die triviale Lösung. Es gibt also keine beschränkten, log-periodischen Störmoden; der Zustand ist linear isoliert.
+- `two_add_sq_le_exp_add_exp_neg`: e^x + e^(−x) ≥ 2 + x².
+
+Formalisiert ist das lineare 2×2-System und seine eindeutige Lösbarkeit. **Nicht formalisiert** ist die Herleitung dieses Systems aus dem nichtlinearen Problem. Sie ist eine Handrechnung, numerisch gegen die nichtlinearen Bedingungen kontrolliert (`Notizen/check_linearisation.py`: Residuen ∝ ε² für die Eigenmoden, ∝ ε für alles andere).
+
+Nebenergebnis (numerisch, nicht formalisiert): Exponenten der Annäherung an den Spiralzustand zur Kante hin, κ₁ = 0,7867 ± 1,0536 i, κ₂ = 1,8238 ± 2,0911 i, …; Abweichung ∝ ρ^0,787 cos(1,054 ln ρ + Phase).
+
+## Gesamtaufstellung (Stand 30.11.2026 abends)
+
+| Teil | Aussage | In Lean formalisiert | Bewiesen? |
+|---|---|---|---|
+| T0 | Bernoulli aus Euler (differentiell) | `FlowParts.lean` | ja |
+| T1 | Sprung 8/9 der Geschwindigkeitsquadrate auf der Schicht | `Bernoulli.lean`, `Topology.lean` | ja, für wirbelfreie Strömung und unter zwei reinen Lagevoraussetzungen über die Schicht (Nachtrag 9) |
+| T2 | 4/(9M) ≤ γ ≤ 2M bei Geschwindigkeiten ≤ M | `FlowParts.lean`, `Bernoulli.lean` | ja (Sprung aus T1) |
+| T3 | Spirale ist exakte lokale Lösung, beschränkt, voller Sprung | `SchmidtSparenberg.lean`, `Betz.lean` | ja |
+| T4 | Spiralgeschwindigkeit hat an der Kante keinen Grenzwert | `FlowParts.lean` | ja |
+| T5 | voller Sprung und einseitige Grenzwerte von ∇Ψ unvereinbar | `EdgeC1.lean`; Kette zu Theorem 4: `Theorem4.lean`, `ConeReduction.lean`, `EdgeBlowUp.lean`, `ACFFunctional.lean`, `BlowUpExistence.lean` | `EdgeC1`: ja, unter der Voraussetzung über den passiven Zweig; Theorem-4-Kette: bedingt (`EdgeConeHypothesis`) |
+| T6 | Kante der globalen Strömung im Spiralzustand (BADE 2) | `PowerLawUniqueness.lean`, `SelfSimilar.lean`, `SpiralRigidity.lean`, `StripLemmas.lean`, `NeutralModes.lean` | teilweise: Eindeutigkeit bei exakt logarithmisch-spiraliger Schicht ja; keine neutralen Moden des linearisierten Systems ja; Schichtform nichtlinear und Übergang global → lokal offen |
+| T7 | Bilanzen der Stromröhre aus den Gleichungen | `Balances.lean`, `StreamTube.lean` | teilweise: Erhaltungsform, Rechteckbilanzen, hC und hB ja; hM (Froude) ist Voraussetzung; Existenz der Stromfunktion und Parallelstrahl sind Voraussetzungen |
+| T8 | Fernnachlauf r_w = √2, u_w = 1/3, u_d = 2/3 | `MomentumTheory.lean`, `StreamTube.lean` | ja, aus den drei Bilanzen |
+| T9 | Existenz der globalen Strömung (BADE 1) | nur als Aussage: `FlowDefs.lean`, `Statement.lean` | nein (`BADE_conjecture` mit `sorry`) |
+
+Damit: T0, T2, T3, T4, T8 vollständig; T1, T5, T6, T7 teilweise oder bedingt; T9 offen. Das BADE-Theorem selbst ist nicht bewiesen.
+
+## Nachtrag 01.12.2026 (9): T1 geschlossen, bedingtes BADE-Theorem (`BADE/Topology.lean`, `BADE/Conditional.lean`)
+
+### T1 (`Topology.lean`, kein `sorry`)
+
+Die „Stromlinien-Topologie“ wird nicht mehr gebraucht. Neue Annahme: die Strömung ist im Strömungsgebiet wirbelfrei, ∂v/∂x = ∂u/∂r (`Irrotational`; alle Wirbelstärke sitzt auf der Schicht).
+
+- `IsBetzFlow.fderiv_head_eq_zero` (Crocco): in einer wirbelfreien Betz-Strömung verschwindet der Gradient des Gesamtdrucks.
+- `IsBetzFlow.head_eq_of_mem_component`: H ist auf jeder Zusammenhangskomponente des Strömungsgebiets konstant.
+- `IsBetzFlow.head_eq_half_of_reachesUpstream`: H = 1/2 in jedem Punkt, dessen Komponente beliebig weit stromauf reicht (`ReachesUpstream`).
+- `IsBetzFlow.head_of_behindDisc`: H = 1/2 − 4/9 in jedem Punkt, dessen Komponente die Rückseite der Scheibe berührt (`BehindDisc`).
+- `IsBetzFlow.sheet_jump_betz_of_position`: liegen die Punkte neben der +-Seite der Schicht in der stromauf reichenden Komponente und die neben der −-Seite hinter der Scheibe, so ist |v⁺|² − |v⁻|² = 8/9.
+
+Übrig bleiben zwei Voraussetzungen, die nur die Lage der Schicht in der Ebene betreffen (welche Seite der Kurve womit zusammenhängt). Sie für eine gegebene Schicht zu beweisen ist ein Argument vom Typ Jordanscher Kurvensatz; Strömungsmechanik steckt nicht mehr darin.
+
+### Bedingtes BADE-Theorem (`Conditional.lean`, kein `sorry`)
+
+`BADEHypotheses F ψ ψe uw rw M δ` listet alles, was nicht bewiesen ist:
+
+1. `betz`: es gibt eine Betz-Strömung (T9, der Kern);
+2. `irrotational`: sie ist außerhalb der Schicht wirbelfrei;
+3. `outer_side`, `wake_side`: Lage der Schicht;
+4. `sheet_speed`, `edge_speed`: Geschwindigkeit auf der Schicht und nahe der Kante durch M beschränkt (Geschwindigkeitsteil von BADE 3);
+5. `stream`: Stokes-Stromfunktion;
+6. `far_wake`: Parallelstrahl im Fernnachlauf;
+7. `froude`: Axialimpulsbilanz 4/9 = u_d (1 − u_w).
+
+`BADE_conditional`: Unter `BADEHypotheses` gelten der Sprung 8/9 auf der ganzen Schicht, 4/(9M) ≤ γ ≤ 2M, BADE 1 (`BoundedStrength`), BADE 3 (`BoundedAtEdge`), u_w = 1/3, u_d = 2ψe = 2/3, r_w = √2 und BADE 4 (`WakeRadiusSqrtTwo`, `FiniteWakeRadius`).
+
+`BADE_of_hypotheses`, `BADE_reduction`: Die Aussage der Vermutung (`Statement.lean`) folgt, wenn es eine Strömung mit `BADEHypotheses` gibt, deren Schicht an der Kante eine Schmidt–Sparenberg-Spirale ist (BADE 2, achte Voraussetzung).
+
+Nicht bewiesen ist, dass die Voraussetzungen zusammen erfüllbar sind; das wäre gerade die Existenz der Strömung. BADE 2 für die globale Strömung ist Voraussetzung, keine Folgerung: Die Sätze zum lokalen Kantenproblem (`SpiralRigidity.lean`, `NeutralModes.lean`, `EdgeC1.lean`) stützen sie, sind aber durch keinen bewiesenen Satz mit F verbunden.
+
+### Build-Prüfung auf dem Notebook
+
+`build-pruefen.bat` im Projektordner holt den Mathlib-Cache, baut das Projekt und schreibt das Ergebnis nach `build-log.txt`.
+
+## Nachtrag 01.12.2026 (10): `Irrotational` ist Feld von `IsBetzFlow`; Build auf dem Notebook geprüft
+
+- `Irrotational` steht jetzt in `FlowDefs.lean`; `IsBetzFlow` hat das neue Feld `irrotational`. Die Sätze in `Topology.lean` brauchen kein eigenes Argument `hirr` mehr, und `BADEHypotheses` hat ein Feld weniger. Die Liste aus Nachtrag 9 lautet damit: 1. `betz` (einschließlich Wirbelfreiheit), 2. `outer_side`, `wake_side`, 3. `sheet_speed`, `edge_speed`, 4. `stream`, 5. `far_wake`, 6. `froude`; dazu BADE 2 als siebte Voraussetzung von `BADE_of_hypotheses`.
+- Die Aussagen von `BADE_conditional`, `BADE_of_hypotheses`, `BADE_reduction` sind unverändert.
+- Build auf dem Windows-Notebook (Lean 4.35.0) am 01.12.2026 mit `build-pruefen.bat` geprüft: 21 Module, Gesamt-Build und `Axioms.lean` ohne Fehler, 73 Einträge nur mit `propext`, `Classical.choice`, `Quot.sound`. Hinweis: ein paralleles `lake build` direkt nach dem Entpacken des Mathlib-Caches brach dort mit Lesefehlern auf `.olean`-Dateien ab; das Skript baut deshalb Modul für Modul.
+
+### Stand T1 bis T10 am 01.12.2026 (T1 bis T10 = T0 bis T9 der Projektzählung)
+
+| Nr. | Inhalt | Stand | Dateien | Was fehlt |
+|---|---|---|---|---|
+| T1 (T0) | Bernoulli aus Euler; H = 1/2 stromauf, Abfall 4/9 an der Scheibe | bewiesen | `Bernoulli.lean`, `Topology.lean` | nichts |
+| T2 (T1) | Sprung \|v⁺\|² − \|v⁻\|² = 8/9 auf der Schicht | bewiesen bis auf zwei Lage-Voraussetzungen | `Topology.lean` | `outer_side`, `wake_side` (Jordan-Kurven-Argument) |
+| T3 (T2) | 4/(9M) ≤ γ ≤ 2M | bewiesen, bedingt durch Geschwindigkeitsschranke M | `FlowParts.lean`, `Bernoulli.lean` | Schranke M selbst (Teil von BADE 3) |
+| T4 (T3) | Schmidt–Sparenberg-Spirale ist exakte lokale Lösung | bewiesen | `SchmidtSparenberg.lean`, `PowerLawUniqueness.lean` | nichts |
+| T5 (T4) | Spiralgeschwindigkeit beschränkt, ohne Grenzwert an der Kante | bewiesen | `FlowParts.lean` | nichts |
+| T6 (T5) | keine einseitigen Gradienten-Grenzwerte an der Kante | bewiesen (`EdgeC1.lean`); Theorem-4-Kette bedingt | `EdgeC1.lean`, `Theorem4.lean`, `ConeReduction.lean`, `EdgeBlowUp.lean`, `BlowUpExistence.lean` | `EdgeConeHypothesis` |
+| T7 (T6) | Kante der globalen Strömung ist im Spiralzustand (BADE 2) | lokal: Starrheit der Spirale, keine neutralen Moden; global offen | `SelfSimilar.lean`, `StripLemmas.lean`, `SpiralRigidity.lean`, `NeutralModes.lean` | Übergang global → lokal; Herleitung des linearen Problems; nichtlineare Schichtform |
+| T8 (T7) | Stromröhren-Bilanzen | Masse und Energie hergeleitet; Impuls angenommen | `Balances.lean`, `StreamTube.lean` | `froude` (Axialimpulsbilanz), Existenz der Stromfunktion |
+| T9 (T8) | Fernnachlauf u_w = 1/3, u_d = 2/3, r_w = √2 | bewiesen aus den Bilanzen | `MomentumTheory.lean`, `StreamTube.lean`, `Conditional.lean` | Parallelstrahl-Annahme `far_wake` |
+| T10 (T9) | Existenz der globalen Strömung | offen | `FlowDefs.lean`, `Statement.lean` (ein `sorry`) | alles; offenes Forschungsproblem |
+
+Zusammenfassung: `BADE_conditional` fasst T1 bis T3, T8 und T9 zu einem Satz über eine gegebene Strömung zusammen. Das BADE-Theorem selbst ist nicht bewiesen; es fehlen T10 und der globale Teil von T7.
+
+## Nachtrag 01.12.2026 (11): Die globale Strömung von der Kante aus gesehen (`BADE/EdgeScaling.lean`, kein `sorry`)
+
+Zwei Brücken zwischen der globalen Strömung F und dem lokalen Kantenproblem; erster Schritt zum globalen Teil von T7 (Projektzählung T6).
+
+### A. Sprungbedingung für die Stromfunktion
+
+- `IsStreamFunction.psiGradSq_eq`: im Strömungsgebiet ist |∇ψ|² = r² (u² + v²).
+- `sheet_jump_psi`: unter den Voraussetzungen von `sheet_jump_betz_of_position` hat |∇ψ|² auf der Schicht einseitige Grenzwerte mit |∇ψ⁺|² − |∇ψ⁻|² = (8/9) r².
+- `jump_coefficient_tendsto`: (8/9) r² → 8/9 an der Kante.
+
+Das ist die freie Randbedingung des Funktionals aus Gl. (11) des BoCoScha-Papers mit λ_E² = 8/9, jetzt für die globale Strömung hergeleitet.
+
+### B. Die reskalierte Strömung X ↦ g(E + ρX) (`resc`)
+
+- `resc_curl`: die reskalierte Geschwindigkeit ist auf jeder Skala exakt wirbelfrei.
+- `resc_div`, `resc_div_bound`: ihre ebene Divergenz ist −ρ v/r, also betragsmäßig ≤ 2Mρ, wo die Geschwindigkeit ≤ M und r ≥ 1/2 ist.
+- `blowup_limit_planar`: Konvergieren längs ρ_n → 0 die Ableitungen der reskalierten Geschwindigkeit in einem Punkt gegen die von (U₀, V₀), so gilt dort ∂U₀/∂X + ∂V₀/∂Y = 0 und ∂V₀/∂X = ∂U₀/∂Y. Der Grenzwert ist eine ebene Potentialströmung; der achsensymmetrische Term ist verschwunden.
+
+Damit ist das ebene Kantenproblem aus `SpiralRigidity.lean` als Grenzproblem der globalen Strömung identifiziert (Geschwindigkeitsschranke und Sprung 8/9 sind skaleninvariant).
+
+Nicht bewiesen (Rest von T7): dass die reskalierten Strömungen überhaupt konvergieren (Kompaktheit; braucht in ρ gleichmäßige Schranken für den reskalierten Geschwindigkeitsgradienten); dass die Schicht eines Grenzwerts eine logarithmische Spirale θ = s ln ρ ist (erst dann greift `spiral_rigidity` und liefert s = −1); dass der Grenzwert bis auf die zur Streckung gehörende Drehung nicht von der Folge abhängt.
