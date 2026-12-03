@@ -340,3 +340,18 @@ Das ist die freie Randbedingung des Funktionals aus Gl. (11) des BoCoScha-Papers
 Damit ist das ebene Kantenproblem aus `SpiralRigidity.lean` als Grenzproblem der globalen Strömung identifiziert (Geschwindigkeitsschranke und Sprung 8/9 sind skaleninvariant).
 
 Nicht bewiesen (Rest von T7): dass die reskalierten Strömungen überhaupt konvergieren (Kompaktheit; braucht in ρ gleichmäßige Schranken für den reskalierten Geschwindigkeitsgradienten); dass die Schicht eines Grenzwerts eine logarithmische Spirale θ = s ln ρ ist (erst dann greift `spiral_rigidity` und liefert s = −1); dass der Grenzwert bis auf die zur Streckung gehörende Drehung nicht von der Folge abhängt.
+
+## Nachtrag 03.12.2026 (12): Zusatzsatz `BadeCp` – Leistungsbeiwert bei gleichförmiger Last (`BADE/PowerCoefficient.lean`, kein `sorry`), Version 0.2.0
+
+Bei gleichförmigem Drucksprung b ist c_P = 4 b ψ_e, mit ψ_e = Wert der Stromfunktion auf der Wirbelschicht (Durchfluss durch die Scheibe / 2π).
+
+- `cPSection`: c_P auf dem Schnitt x = const < 0, definiert als 4 ∫₀¹ Δp(r) · r u(x, r) dr.
+- `cPSection_uniform`: bei Δp = b ist das 4 b ∫₀¹ r u dr.
+- `cP_uniform`: für x → 0⁻ strebt es gegen 4 b ψ_e (aus `IsStreamFunction.disc_flux`).
+- `cP_indep_of_sheet`: zwei Strömungen mit gleichem ψ_e haben gleiches c_P, unabhängig von Form und Lage ihrer Schichten.
+- `cP_betz`, `cP_betz_value`: b = 4/9 gibt (16/9) ψ_e, mit 2ψ_e = 2/3 also 16/27.
+- `BadeCp`, `BadeCp_betz`: beides als ein Satz; `DiscSectionsRegular` fasst die Regularitätsvoraussetzung an die Schnitte zusammen.
+
+Nicht gesagt: ψ_e selbst hängt von der ganzen Strömung ab; die Leistung ist als ∫ Δp · u dA definiert, nicht aus einer Energiebilanz hergeleitet.
+
+Stand: 24 Module, 84 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Der vollständige Build auf dem Notebook (`build-pruefen.bat`) ist am 03.12.2026 ohne Fehler gelaufen.

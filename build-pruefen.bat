@@ -3,7 +3,7 @@ rem BADE: Build-Pruefung, Modul fuer Modul (immer nur ein Lean-Prozess), je bis 
 cd /d "%~dp0"
 echo ==== BADE Build-Pruefung (sequentiell) %date% %time% ==== > build-log.txt
 lean --version >> build-log.txt 2>&1
-for %%M in (SchmidtSparenberg PowerLawUniqueness MomentumTheory Betz Theorem4 ConeReduction EdgeBlowUp ACFFunctional BlowUpExistence EdgeC1 FlowDefs FlowParts Bernoulli Balances StreamTube SelfSimilar StripLemmas SpiralRigidity NeutralModes Topology Conditional EdgeScaling) do call :one %%M
+for %%M in (SchmidtSparenberg PowerLawUniqueness MomentumTheory Betz Theorem4 ConeReduction EdgeBlowUp ACFFunctional BlowUpExistence EdgeC1 FlowDefs FlowParts Bernoulli Balances StreamTube SelfSimilar StripLemmas SpiralRigidity NeutralModes Topology Conditional EdgeScaling PowerCoefficient) do call :one %%M
 echo ---- lake build (gesamt) ---- >> build-log.txt
 echo Gesamt-Build ...
 lake build >> build-log.txt 2>&1
