@@ -76,3 +76,10 @@ import BADE
 #print axioms BADE.jump_coefficient_tendsto
 #print axioms BADE.resc_div_bound
 #print axioms BADE.blowup_limit_planar
+#print axioms BADE.cPSection_uniform
+#print axioms BADE.cP_uniform
+#print axioms BADE.cP_indep_of_sheet
+#print axioms BADE.cP_betz
+#print axioms BADE.cP_betz_value
+#print axioms BADE.BadeCp
+#print axioms BADE.BadeCp_betz
