@@ -30,7 +30,8 @@ authors:
     orcid: "https://orcid.org/0000-0002-9357-3232"
     affiliation: "University of Applied Sciences Kiel"
 version: 0.1.0
-date-released: 2026-12-02
+doi: 10.5281/zenodo.24775307
+date-released: 2026-12-03
 license: Apache-2.0
 repository-code: "https://github.com/Schaffarczyk/BADE-Theorem"
 keywords:

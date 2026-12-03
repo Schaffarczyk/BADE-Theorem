@@ -1,5 +1,7 @@
 # BADE – the edge of the Betz actuator disc, formalised in Lean 4
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24775307.svg)](https://doi.org/10.5281/zenodo.24775307)
+
 A Lean 4 / Mathlib formalisation of what can currently be proved about the
 inviscid flow past an actuator disc with the Betz-optimal load, with emphasis on
 the flow at the disc edge.
@@ -91,6 +93,12 @@ The Lean code was generated with the AI assistant Claude (Anthropic) and is
 checked by the Lean kernel. Several files refer to sections of a manuscript in
 preparation on the actuator disc; the statements formalised here are
 self-contained.
+
+## Citation
+
+A. P. Schaffarczyk, *BADE: the edge of the Betz actuator disc formalised in Lean 4*,
+Zenodo, https://doi.org/10.5281/zenodo.24775307 (all versions; v0.1.0:
+https://doi.org/10.5281/zenodo.24775308). See `CITATION.cff`.
 
 ## Licence
 
