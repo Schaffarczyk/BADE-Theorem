@@ -354,4 +354,4 @@ Bei gleichförmigem Drucksprung b ist c_P = 4 b ψ_e, mit ψ_e = Wert der Stromf
 
 Nicht gesagt: ψ_e selbst hängt von der ganzen Strömung ab; die Leistung ist als ∫ Δp · u dA definiert, nicht aus einer Energiebilanz hergeleitet.
 
-Stand: 24 Module, 84 Einträge in `Axioms.lean`, nur die drei Standardaxiome. In der Cloud sind `PowerCoefficient` und seine Abhängigkeiten gebaut; der vollständige Build auf dem Notebook (`build-pruefen.bat`) steht für diese Version noch aus.
+Stand: 24 Module, 84 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Der vollständige Build auf dem Notebook (`build-pruefen.bat`) ist am 03.12.2026 ohne Fehler gelaufen.
