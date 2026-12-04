@@ -109,6 +109,9 @@ Not proved: the derivation of the first-order formula from the integral represen
 of the inner problem (a multiple-scale expansion without an error bound), and the
 correction constant c.
 
+A map of all results and their dependencies (green: theorem, red: conjecture, grey:
+hypothesis) is in [`DEPENDENCIES.md`](DEPENDENCIES.md).
+
 ## What is open
 
 * Existence of the global flow (T9). This is an open research problem.
@@ -124,6 +127,8 @@ correction constant c.
 
 * `BADE/` – the library (25 modules, about 6100 lines), `BADE.lean` – its root.
 * `Axioms.lean` – `#print axioms` for the main results.
+* `DEPENDENCIES.md` – diagrams of the theorems, conjectures and hypotheses and how
+  they depend on each other.
 * `STAND.md` – working log and detailed state (in German).
 * `Notizen/` – paper calculation for the linearised edge problem and two
   Python scripts that check it numerically.
