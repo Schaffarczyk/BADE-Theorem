@@ -355,3 +355,25 @@ Bei gleichförmigem Drucksprung b ist c_P = 4 b ψ_e, mit ψ_e = Wert der Stromf
 Nicht gesagt: ψ_e selbst hängt von der ganzen Strömung ab; die Leistung ist als ∫ Δp · u dA definiert, nicht aus einer Energiebilanz hergeleitet.
 
 Stand: 24 Module, 84 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Der vollständige Build auf dem Notebook (`build-pruefen.bat`) ist am 03.12.2026 ohne Fehler gelaufen.
+
+## Nachtrag 04.12.2026 (13): Das adiabatische Gesetz der langsam drehenden Spirale (`BADE/Adiabatic.lean`, kein `sorry`; `BADE/AdiabaticStatement.lean`, zwei Vermutungen) – v0.3.0
+
+Bezug: Notiz `BetzVortexSheet`, Abschnitt „The slowly turning spiral: the adiabatic law“: dB/d ln ρ = −2B³ [1 + O(B²)], M = ½ coth(2πB) [1 + O(B²)].
+
+### Bewiesen (`Adiabatic.lean`)
+
+- `adiabatic_integral`, `adiabatic_solution`: aus B′ = −2B³ folgt 1/B² = 4(ξ − ξ_s), also B = [4 ln(ρ/ρ_s)]^(−1/2).
+- `coth_law_product`: M = ½ coth(2πB) ist die Beziehung V_out V_in sinh(2πB) = −b.
+- `tanhRate_leading`: das tanh-Gesetz B′ = −(B²/π) tanh(2πB) hat den führenden Term −2B³.
+- Formel erster Ordnung (Klammer h + B′K mit h = 1/(1 − e^(−2πκ)), κ = 2B/(1 − iB)): `hasDerivAt_adH`, `hasDerivAt_adH'` (die verwendeten h′, h″ sind die Ableitungen von h); `adiabatic_first_order`: die aus der Tangentialbedingung folgende Rate erfüllt B′/B³ → −2 für B → 0⁺; `adiabatic_first_order_M`: M/(½ coth(2πB)) → 1.
+
+### Vermutungen (`AdiabaticStatement.lean`, nicht in der Bibliothek)
+
+- `adiabatic_inner_conjecture` (Grenzwertform): für eine Lösung des ebenen inneren Problems mit B → 0 im Fernfeld gilt B′/B³ → −2.
+- `adiabatic_betz_conjecture` (Bereichsform): es gibt 0 < c₁ < c₂, so dass die Betz-Schicht für c₁ < ρ < c₂ eine Spirale mit B > 0 und |B′/B³ + 2| ≤ 12 B² ist. Die 12 ist die aufgerundete Korrektur c ≈ 11,5 der Formel erster Ordnung.
+
+### Nicht bewiesen
+
+Die Herleitung der Formel erster Ordnung aus der Plemelj-Darstellung (Mehrskalenentwicklung ohne Fehlerschranke) und die Korrekturkonstante c selbst.
+
+Stand: 25 Module, 92 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Der vollständige Build auf dem Notebook (`build-pruefen.bat`) ist am 04.12.2026 ohne Fehler gelaufen.

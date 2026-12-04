@@ -83,3 +83,11 @@ import BADE
 #print axioms BADE.cP_betz_value
 #print axioms BADE.BadeCp
 #print axioms BADE.BadeCp_betz
+#print axioms BADE.adiabatic_integral
+#print axioms BADE.adiabatic_solution
+#print axioms BADE.coth_law_product
+#print axioms BADE.tanhRate_leading
+#print axioms BADE.hasDerivAt_adH
+#print axioms BADE.hasDerivAt_adH'
+#print axioms BADE.adiabatic_first_order
+#print axioms BADE.adiabatic_first_order_M

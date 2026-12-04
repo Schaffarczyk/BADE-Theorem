@@ -10,7 +10,7 @@ the flow at the disc edge.
 contains the proved parts, a precise formal statement of the conjecture, and one
 theorem that reduces the conjecture to an explicit list of named hypotheses.
 
-Lean 4.35.0, Mathlib v4.35.0. The library `BADE` contains no `sorry`; all 84
+Lean 4.35.0, Mathlib v4.35.0. The library `BADE` contains no `sorry`; all 92
 checked results depend only on the standard axioms `propext`,
 `Classical.choice`, `Quot.sound` (`Axioms.lean`).
 
@@ -49,6 +49,7 @@ The formal statement is `BADE_conjecture` in `BADE/Statement.lean` (with
 | T7 | Balances of the stream tube | mass and energy derived; axial momentum assumed | `Balances`, `StreamTube` |
 | T8 | Far wake: u_w = 1/3, u_d = 2/3, r_w = √2 | proved from the balances | `MomentumTheory`, `StreamTube`, `Conditional` |
 | BadeCp | Power coefficient for uniform load b: c_P = 4 b ψ_e; the sheet enters only through ψ_e | proved, given a stream function | `PowerCoefficient` |
+| Adiabatic | Adiabatic law of the slowly turning spiral: dB/d ln ρ = −2B³, M = ½ coth(2πB) | proved as limits B → 0 of the first-order formula; for the sheet itself a conjecture | `Adiabatic`, `AdiabaticStatement` |
 | T9 | Existence of the global flow | open | `FlowDefs`, `Statement` |
 
 `BADE_conditional` (`BADE/Conditional.lean`) collects T0–T2, T7 and T8 in one
@@ -76,6 +77,38 @@ sections x → 0⁻; it is not derived from an energy balance. Hypotheses: a str
 function exists and the sections close to the disc are regular
 (`DiscSectionsRegular`).
 
+### Additional result `BADE.adiabatic` (v0.3.0)
+
+Outside the edge state the sheet is a spiral whose turning rate B (radians per
+e-fold of the distance ρ from the edge) varies slowly. The adiabatic law is
+
+    dB/d ln ρ = −2 B³ [1 + O(B²)],      M = ½ coth(2πB) [1 + O(B²)],
+
+with V_out² = λ²(M + ½), V_in² = λ²(M − ½), λ² = −2b.
+
+Proved (`BADE/Adiabatic.lean`, no `sorry`):
+
+* `adiabatic_first_order`, `adiabatic_first_order_M`: for the first-order formula
+  (bracket h + B′K with h(κ) = 1/(1 − e^{−2πκ}), κ = 2B/(1 − iB); tangency is
+  Im(h + B′K) = 0 and M + ½ = Re(h + B′K)), B′/B³ → −2 and M / (½ coth 2πB) → 1 as
+  B → 0⁺. `hasDerivAt_adH`, `hasDerivAt_adH'`: the h′, h″ used are the derivatives of h.
+* `adiabatic_integral`, `adiabatic_solution`: B′ = −2B³ gives 1/B² = 4 ln(ρ/ρ_s).
+* `coth_law_product`: M = ½ coth(2πB) is the relation V_out V_in sinh(2πB) = −b.
+* `tanhRate_leading`: the closed form B′ = −(B²/π) tanh(2πB) has the leading term −2B³.
+
+Conjectures (`BADE/AdiabaticStatement.lean`, with `sorry`, not part of the library):
+
+* `adiabatic_inner_conjecture`: for a solution of the plane inner problem whose turning
+  rate tends to zero far from the edge, (dB/d ln ρ)/B³ → −2.
+* `adiabatic_betz_conjecture`: the Betz flow exists and there are 0 < c₁ < c₂ such that
+  for c₁ < ρ < c₂ its sheet is a spiral about the edge with B > 0 and
+  |B′/B³ + 2| ≤ 12 B². The constant 12 is the correction c ≈ 11.5 of the first-order
+  formula, rounded up; the expected range is about 10⁻¹² < ρ < 10⁻².
+
+Not proved: the derivation of the first-order formula from the integral representation
+of the inner problem (a multiple-scale expansion without an error bound), and the
+correction constant c.
+
 ## What is open
 
 * Existence of the global flow (T9). This is an open research problem.
@@ -89,7 +122,7 @@ function exists and the sections close to the disc are regular
 
 ## Contents
 
-* `BADE/` – the library (24 modules, about 5300 lines), `BADE.lean` – its root.
+* `BADE/` – the library (25 modules, about 6100 lines), `BADE.lean` – its root.
 * `Axioms.lean` – `#print axioms` for the main results.
 * `STAND.md` – working log and detailed state (in German).
 * `Notizen/` – paper calculation for the linearised edge problem and two
