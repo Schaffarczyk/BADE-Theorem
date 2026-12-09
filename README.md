@@ -45,7 +45,7 @@ The formal statement is `BADE_conjecture` in `BADE/Statement.lean` (with
 | T3 | The Schmidt–Sparenberg spiral is an exact solution of the local edge problem | proved | `SchmidtSparenberg`, `PowerLawUniqueness` |
 | T4 | Its velocity is bounded and has no limit at the edge | proved | `FlowParts` |
 | T5 | No one-sided limits of the velocity at the edge; no cone with the full jump | proved; the statement about minimisers is conditional | `EdgeC1`, `Theorem4`, `ConeReduction`, `EdgeBlowUp`, `ACFFunctional`, `BlowUpExistence` |
-| T6 | The edge of the global flow is in the spiral state (item 2) | local results only: rigidity of the spiral among logarithmic spirals, no neutral modes, the planar edge problem is the limit problem of the global flow | `SelfSimilar`, `StripLemmas`, `SpiralRigidity`, `NeutralModes`, `EdgeScaling` |
+| T6 | The edge of the global flow is in the spiral state (item 2) | local results only: rigidity of the spiral among logarithmic spirals, no neutral modes, the planar edge problem is the limit problem of the global flow, blow-up limits of the global stream function exist | `SelfSimilar`, `StripLemmas`, `SpiralRigidity`, `NeutralModes`, `EdgeScaling`, `GlobalBlowUp` |
 | T7 | Balances of the stream tube | mass and energy derived; axial momentum assumed | `Balances`, `StreamTube` |
 | T8 | Far wake: u_w = 1/3, u_d = 2/3, r_w = √2 | proved from the balances | `MomentumTheory`, `StreamTube`, `Conditional` |
 | BadeCp | Power coefficient for uniform load b: c_P = 4 b ψ_e; the sheet enters only through ψ_e | proved, given a stream function | `PowerCoefficient` |
@@ -109,14 +109,35 @@ Not proved: the derivation of the first-order formula from the integral represen
 of the inner problem (a multiple-scale expansion without an error bound), and the
 correction constant c.
 
+## Addendum: blow-up limits of the global stream function (`BADE/GlobalBlowUp.lean`)
+
+First step of the global part of T6: compactness of the rescalings at the edge, on the
+level of the stream function. Extra named hypothesis `SheetMeetsLinesCountably`: the
+sheet meets every line x = const and every line r = const in a countable set (true for a
+logarithmic spiral).
+
+Proved (no `sorry`):
+
+* `psi_lipschitz_box`: if the speed is at most M near the edge, the stream function is
+  Lipschitz there, |ψ(q) − ψ(p)| ≤ (1 + d) M (|Δx| + |Δr|) on the square of half side d
+  about the edge. The velocity may jump across the sheet and the disc.
+* `psi_edge`: ψ = ψ_e at the edge.
+* `global_blowUp_exists`, `BADEHypotheses.blowUp_exists`: for every sequence ρₙ → 0⁺
+  there are a subsequence and a Lipschitz function Ψ₀ on the plane, Ψ₀(0) = 0, such that
+  (ψ(E + ρX) − ψ_e)/ρ → Ψ₀(X) along it at every point X.
+
+Not proved: that Ψ₀ is harmonic off a limit sheet, that it satisfies the jump condition
+|∇Ψ₀⁺|² − |∇Ψ₀⁻|² = 8/9, that its zero set is a logarithmic spiral, and that Ψ₀ does not
+depend on the subsequence.
+
 A map of all results and their dependencies (green: theorem, red: conjecture, grey:
 hypothesis) is in [`DEPENDENCIES.md`](DEPENDENCIES.md).
 
 ## What is open
 
 * Existence of the global flow (T9). This is an open research problem.
-* Item 2 for the global flow (T6): compactness of the rescaled flows at the
-  edge, the shape of the sheet of a limit, and independence of the limit of the
+* Item 2 for the global flow (T6): the equations satisfied by a blow-up limit
+  (compactness at the level of the stream function is proved), the shape of the sheet of a limit, and independence of the limit of the
   sequence. The spiral cannot be an energy minimiser, so the standard theory of
   free boundaries does not apply directly.
 * The hypotheses of `BADEHypotheses`: position of the sheet, speed bound,

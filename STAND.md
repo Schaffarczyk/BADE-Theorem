@@ -377,3 +377,21 @@ Bezug: Notiz `BetzVortexSheet`, Abschnitt „The slowly turning spiral: the adia
 Die Herleitung der Formel erster Ordnung aus der Plemelj-Darstellung (Mehrskalenentwicklung ohne Fehlerschranke) und die Korrekturkonstante c selbst.
 
 Stand: 25 Module, 92 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Der vollständige Build auf dem Notebook (`build-pruefen.bat`) ist am 04.12.2026 ohne Fehler gelaufen.
+
+## Nachtrag 09.12.2026 (14): Blow-up-Grenzwerte der globalen Stromfunktion an der Kante (`BADE/GlobalBlowUp.lean`, kein `sorry`)
+
+Erster Punkt aus „Rest von T7“ (Nachtrag 11): Kompaktheit der Reskalierungen, auf der Ebene der Stromfunktion.
+
+Neue benannte Voraussetzung `SheetMeetsLinesCountably`: die Schicht schneidet jede Gerade x = const und jede Gerade r = const nur in abzählbar vielen Punkten (für eine logarithmische Spirale erfüllt, ebenso für jede analytische Kurve ohne geraden Abschnitt).
+
+- `abs_sub_le_of_deriv_off_countable`: Mittelwertabschätzung |f(b) − f(a)| ≤ K (b − a), wenn die Ableitung außerhalb einer abzählbaren Menge existiert und durch K beschränkt ist (in Mathlib gibt es das nur ohne Ausnahmemenge).
+- `psi_lipschitz_box`: ist die Geschwindigkeit im Abstand δ von der Kante durch M beschränkt (`edge_speed`), so gilt auf dem Quadrat mit halber Seite d ≤ min(δ/2, 1/2) um die Kante |ψ(q) − ψ(p)| ≤ (1 + d) M (|Δx| + |Δr|). Die Geschwindigkeit darf an Schicht und Scheibe springen; gebraucht wird nur die Stetigkeit von ψ aus `IsStreamFunction`.
+- `psi_edge`: ψ = ψ_e an der Kante.
+- `psiC_lipschitzOnWith`: dasselbe in komplexer Schreibweise z = x + i r, Konstante √2 (1 + d) M.
+- `global_blowUp_exists`, `BADEHypotheses.blowUp_exists`: zu jeder Folge ρₙ → 0⁺ gibt es eine Teilfolge und eine Lipschitz-Funktion Ψ₀ der Ebene mit Ψ₀(0) = 0, so dass (ψ(E + ρX) − ψ_e)/ρ längs der Teilfolge in jedem Punkt X gegen Ψ₀(X) konvergiert.
+
+Damit ist die globale Strömung zum ersten Mal durch einen bewiesenen Satz mit einem ebenen Grenzobjekt an der Kante verbunden.
+
+Nicht bewiesen: dass Ψ₀ außerhalb einer Grenzschicht harmonisch ist; dass Ψ₀ die Sprungbedingung |∇Ψ₀⁺|² − |∇Ψ₀⁻|² = 8/9 erfüllt (dafür braucht man Nichtentartung von ψ an der Schicht, der eigentlich schwere Schritt); dass die Nullmenge von Ψ₀ eine logarithmische Spirale ist (erst dann greift `spiral_rigidity`); dass Ψ₀ nicht von der Teilfolge abhängt.
+
+Stand: 26 Module, 98 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Gebaut in der Cloud mit Lean 4.35.0 und Mathlib v4.35.0 (aus den Quellen); der Build auf dem Notebook steht noch aus.

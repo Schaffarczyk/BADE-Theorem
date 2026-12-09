@@ -91,3 +91,9 @@ import BADE
 #print axioms BADE.hasDerivAt_adH'
 #print axioms BADE.adiabatic_first_order
 #print axioms BADE.adiabatic_first_order_M
+#print axioms BADE.abs_sub_le_of_deriv_off_countable
+#print axioms BADE.psi_lipschitz_box
+#print axioms BADE.psi_edge
+#print axioms BADE.psiC_lipschitzOnWith
+#print axioms BADE.global_blowUp_exists
+#print axioms BADE.BADEHypotheses.blowUp_exists
