@@ -113,3 +113,6 @@ import BADE
 #print axioms BADE.psiGradSq_rescPsi
 #print axioms BADE.rescaled_sheet_jump
 #print axioms BADE.blowUp_jump_of_convergence
+#print axioms BADE.BetzCore.toHypotheses
+#print axioms BADE.BADE_of_open_statements
+#print axioms BADE.BADE_conjecture_of_open_statements

@@ -443,3 +443,19 @@ Vierter Punkt aus „Rest von T7“.
 Die Konvergenz der einseitigen Gradienten (Voraussetzung von `blowUp_jump_of_convergence`). Sie folgte aus Nichtentartung von ψ an der Schicht und C¹-Konvergenz bis an die Schicht von beiden Seiten; das ist der schwere Schritt der Regularitätstheorie freier Ränder und hier offen. Hier wären Methoden aus der Theorie freier Ränder (etwa nach Weiss) gefragt.
 
 Stand: 29 Module, 114 Einträge in `Axioms.lean`, nur die drei Standardaxiome; `JumpStatement.lean` meldet die vorgesehene `sorry`-Warnung. Gebaut in der Cloud mit Lean 4.35.0 und Mathlib v4.35.0; der Build auf dem Notebook steht noch aus.
+
+## Nachtrag 09.12.2026 (18): Reduktionssatz (`BADE/Reduction.lean`, kein `sorry`; Übersicht `REDUCTION.md`)
+
+Die BADE-Vermutung wird auf vier offene Aussagen zurückgeführt, die als `Prop` ausgeschrieben sind:
+
+- `BetzCore F ψ ψe uw rw`: was ein Existenzsatz liefern muss (Betz-Strömung, Stromfunktion, Lage der beiden Schichtseiten, Fernnachlauf als Parallelstrahl).
+- L1 `OpenExistence`: es gibt eine Strömung mit `BetzCore` (T9).
+- L2 `OpenLipschitz`: jede solche Strömung hat beschränkte Geschwindigkeit auf der Schicht und nahe der Kante.
+- L3 `OpenFroude`: jede solche Strömung erfüllt die Impulsbilanz 4/9 = u_d (1 − u_w).
+- L4 `OpenEdge`: jede solche Strömung mit L2 ist an der Kante im Spiralzustand (BADE 2).
+
+Bewiesen: `BADE_of_open_statements` (L1 ∧ L2 ∧ L3 ∧ L4 ⇒ BADE, dazu Sprung 8/9, u_w = 1/3, u_d = 2/3, r_w = √2) und `BADE_conjecture_of_open_statements` (genau die Aussage von `Statement.lean`). Der Satz ist eine Umordnung von `BADE_reduction` (Nachtrag 9): die Voraussetzungen sind jetzt in Existenz (L1) und drei Aussagen „für jede Lösung“ (L2–L4) getrennt, so wie sie in der Theorie freier Ränder behandelt würden.
+
+`REDUCTION.md` fasst das Problem, die vier Aussagen, den Stand zu L4 und drei Fragen an einen Fachmann für freie Ränder auf einer Seite zusammen (Englisch).
+
+Stand: 30 Module, 117 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Gebaut in der Cloud; der Build auf dem Notebook (zusammen mit Nachtrag 17) steht noch aus.

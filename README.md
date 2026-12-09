@@ -189,6 +189,15 @@ The convergence of the one-sided gradients is the missing ingredient. It would f
 non-degeneracy of ψ at the sheet and C¹ convergence up to the sheet from both sides, the
 hard step of free boundary regularity.
 
+## Addendum: reduction theorem (`BADE/Reduction.lean`, summary in [`REDUCTION.md`](REDUCTION.md))
+
+Proved (no `sorry`): `BADE_of_open_statements`. The conjecture follows from four open
+statements written out as `Prop`s: L1 existence of a flow with the core properties
+(`BetzCore`), L2 bounded speed on the sheet and near the edge for every such flow, L3 the
+axial momentum balance for every such flow, L4 the spiral state at the edge (BADE 2) for
+every such flow with L2. `REDUCTION.md` states the problem, the four statements, what is
+proved towards L4, and three questions for free boundary experts on one page.
+
 A map of all results and their dependencies (green: theorem, red: conjecture, grey:
 hypothesis) is in [`DEPENDENCIES.md`](DEPENDENCIES.md).
 

@@ -26,3 +26,4 @@ import BADE.GlobalBlowUp
 import BADE.BlowUpEquation
 import BADE.BlowUpSpiral
 import BADE.BlowUpJump
+import BADE.Reduction
