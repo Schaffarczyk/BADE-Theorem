@@ -110,3 +110,6 @@ import BADE
 #print axioms BADE.blowUp_zero_on_spiral
 #print axioms BADE.exists_phase_subseq
 #print axioms BADE.blowUp_spiral_exists
+#print axioms BADE.psiGradSq_rescPsi
+#print axioms BADE.rescaled_sheet_jump
+#print axioms BADE.blowUp_jump_of_convergence

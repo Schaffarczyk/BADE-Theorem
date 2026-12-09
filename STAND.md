@@ -423,3 +423,23 @@ Dritter Punkt aus „Rest von T7“. BADE 2 (`SchmidtSparenbergEdge`) ist hier V
 Damit ist BADE 2 mit dem ebenen Grenzproblem verbunden. Nicht bewiesen: BADE 2 selbst; die Sprungbedingung 8/9 für Ψ₀ an der Spirale; dass Ψ₀ nur auf der Spirale verschwindet; schwache Harmonizität auf dem ganzen Komplement der Spirale (die Voraussetzung über gemiedene offene Mengen folgt hier nicht aus BADE 2, weil die Schicht für große Parameter in die Nähe der Kante zurückkehren könnte).
 
 Stand: 28 Module, 111 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Gebaut in der Cloud mit Lean 4.35.0 und Mathlib v4.35.0. Der vollständige Build auf dem Notebook (`build-pruefen.bat`) ist am 09.12.2026 ohne Fehler gelaufen.
+
+## Nachtrag 09.12.2026 (17): Der Sprung 8/9 an der Grenzspirale (`BADE/BlowUpJump.lean`, kein `sorry`; `BADE/JumpStatement.lean`, eine Vermutung)
+
+Vierter Punkt aus „Rest von T7“.
+
+### Bewiesen (`BlowUpJump.lean`)
+
+- `psiGradSq_rescPsi`: die Reskalierung (ψ(E + ρX) − ψ_e)/ρ erhält Gradienten, |∇Ψ_ρ|²(X) = |∇ψ|²(E + ρX).
+- `rescaled_sheet_jump`: auf jeder Skala ρ und in jedem reskalierten Schichtpunkt existieren die einseitigen Grenzwerte von |∇Ψ_ρ|² längs der Normalen und unterscheiden sich um (8/9) r² (r = Abstand des Schichtpunkts von der Achse). Voraussetzung sind die beiden Lage-Voraussetzungen aus `sheet_jump_psi`.
+- `blowUp_jump_of_convergence`: konvergieren reskalierte Schichtpunkte gegen X₀ und die einseitigen Werte von |∇Ψₙ|² dort gegen G⁺, G⁻, so ist G⁺ − G⁻ = 8/9 (weil r → 1).
+
+### Vermutung (`JumpStatement.lean`, nicht in der Bibliothek)
+
+- `blowUp_jump_conjecture`: längs einer Teilfolge verschwindet der Grenzwert Ψ₀ auf einer logarithmischen Spirale, und die einseitigen Grenzwerte von |∇Ψ₀|² quer zur Spirale unterscheiden sich betragsmäßig um 8/9.
+
+### Was fehlt
+
+Die Konvergenz der einseitigen Gradienten (Voraussetzung von `blowUp_jump_of_convergence`). Sie folgte aus Nichtentartung von ψ an der Schicht und C¹-Konvergenz bis an die Schicht von beiden Seiten; das ist der schwere Schritt der Regularitätstheorie freier Ränder und hier offen. Hier wären Methoden aus der Theorie freier Ränder (etwa nach Weiss) gefragt.
+
+Stand: 29 Module, 114 Einträge in `Axioms.lean`, nur die drei Standardaxiome; `JumpStatement.lean` meldet die vorgesehene `sorry`-Warnung. Gebaut in der Cloud mit Lean 4.35.0 und Mathlib v4.35.0; der Build auf dem Notebook steht noch aus.
