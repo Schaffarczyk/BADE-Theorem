@@ -394,4 +394,4 @@ Damit ist die globale Strömung zum ersten Mal durch einen bewiesenen Satz mit e
 
 Nicht bewiesen: dass Ψ₀ außerhalb einer Grenzschicht harmonisch ist; dass Ψ₀ die Sprungbedingung |∇Ψ₀⁺|² − |∇Ψ₀⁻|² = 8/9 erfüllt (dafür braucht man Nichtentartung von ψ an der Schicht, der eigentlich schwere Schritt); dass die Nullmenge von Ψ₀ eine logarithmische Spirale ist (erst dann greift `spiral_rigidity`); dass Ψ₀ nicht von der Teilfolge abhängt.
 
-Stand: 26 Module, 98 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Gebaut in der Cloud mit Lean 4.35.0 und Mathlib v4.35.0 (aus den Quellen); der Build auf dem Notebook steht noch aus.
+Stand: 26 Module, 98 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Gebaut in der Cloud mit Lean 4.35.0 und Mathlib v4.35.0 (aus den Quellen). Der vollständige Build auf dem Notebook (`build-pruefen.bat`) ist am 09.12.2026 ohne Fehler gelaufen.
