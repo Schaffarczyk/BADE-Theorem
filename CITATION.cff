@@ -25,17 +25,22 @@ abstract: >-
   B -> 0 of the first-order formula (BADE.adiabatic; that the sheet itself follows the
   law is stated as a conjecture); a Lipschitz bound for the stream function near the edge
   and the existence of blow-up limits of the rescaled global stream function at the edge
-  (compactness of the rescalings; the equations of the limit are not proved). One theorem (BADE_conditional) collects the results on a given flow under an
-  explicit list of named hypotheses, and BADE_reduction reduces the conjecture to the
-  existence of such a flow with the spiral edge. Open: existence of the global flow and
-  the convergence of its edge behaviour to the spiral. The Lean code was generated with
+  (compactness of the rescalings); every blow-up limit is weakly harmonic off the limit
+  sheet; under the spiral edge hypothesis it vanishes on a logarithmic spiral; the jump
+  8/9 holds at every scale and passes to the limit if the one-sided gradients converge
+  (that it always does is stated as a conjecture). One theorem (BADE_conditional)
+  collects the results on a given flow under an explicit list of named hypotheses, and
+  the reduction theorem BADE_of_open_statements derives the conjecture from four open
+  statements: existence (L1), Lipschitz regularity up to the edge (L2), the axial
+  momentum balance (L3) and the spiral state at the edge (L4). Open: these four
+  statements. The Lean code was generated with
   the AI assistant Claude (Anthropic) and is verified by the Lean kernel.
 authors:
   - family-names: Schaffarczyk
     given-names: Alois Peter
     orcid: "https://orcid.org/0000-0002-9357-3232"
     affiliation: "University of Applied Sciences Kiel"
-version: 0.4.0
+version: 0.5.0
 doi: 10.5281/zenodo.24775307
 date-released: 2026-12-09
 license: Apache-2.0
