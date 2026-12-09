@@ -23,7 +23,9 @@ abstract: >-
   which depends on the vortex sheet only through the flux psi_e; the adiabatic law
   dB/d ln rho = -2 B^3, M = (1/2) coth(2 pi B) of the slowly turning spiral as limits
   B -> 0 of the first-order formula (BADE.adiabatic; that the sheet itself follows the
-  law is stated as a conjecture). One theorem (BADE_conditional) collects the results on a given flow under an
+  law is stated as a conjecture); a Lipschitz bound for the stream function near the edge
+  and the existence of blow-up limits of the rescaled global stream function at the edge
+  (compactness of the rescalings; the equations of the limit are not proved). One theorem (BADE_conditional) collects the results on a given flow under an
   explicit list of named hypotheses, and BADE_reduction reduces the conjecture to the
   existence of such a flow with the spiral edge. Open: existence of the global flow and
   the convergence of its edge behaviour to the spiral. The Lean code was generated with
@@ -33,9 +35,9 @@ authors:
     given-names: Alois Peter
     orcid: "https://orcid.org/0000-0002-9357-3232"
     affiliation: "University of Applied Sciences Kiel"
-version: 0.3.0
+version: 0.4.0
 doi: 10.5281/zenodo.24775307
-date-released: 2026-12-04
+date-released: 2026-12-09
 license: Apache-2.0
 repository-code: "https://github.com/Schaffarczyk/BADE-Theorem"
 keywords:
