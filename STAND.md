@@ -408,4 +408,4 @@ Zweiter Punkt aus „Rest von T7“. Im Strömungsgebiet gilt für die Stokes-St
 
 Nicht bewiesen: das Weylsche Lemma (stetig und schwach harmonisch ⇒ harmonisch; klassisch, aber nicht in Mathlib v4.35.0); die Sprungbedingung 8/9 für Ψ₀ an der Grenzschicht (der eigentlich schwere Schritt, braucht Nichtentartung von ψ an der Schicht); dass die Grenzschicht eine logarithmische Spirale ist; Unabhängigkeit von der Teilfolge.
 
-Stand: 27 Module, 106 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Gebaut in der Cloud mit Lean 4.35.0 und Mathlib v4.35.0; der Build auf dem Notebook steht noch aus.
+Stand: 27 Module, 106 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Gebaut in der Cloud mit Lean 4.35.0 und Mathlib v4.35.0. Der vollständige Build auf dem Notebook (`build-pruefen.bat`) ist am 09.12.2026 ohne Fehler gelaufen.
