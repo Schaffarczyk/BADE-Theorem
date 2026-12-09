@@ -23,3 +23,4 @@ import BADE.EdgeScaling
 import BADE.PowerCoefficient
 import BADE.Adiabatic
 import BADE.GlobalBlowUp
+import BADE.BlowUpEquation

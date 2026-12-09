@@ -97,3 +97,11 @@ import BADE
 #print axioms BADE.psiC_lipschitzOnWith
 #print axioms BADE.global_blowUp_exists
 #print axioms BADE.BADEHypotheses.blowUp_exists
+#print axioms BADE.line_parts
+#print axioms BADE.weak_parts_x
+#print axioms BADE.weak_parts_r
+#print axioms BADE.weak_limit
+#print axioms BADE.rescA_add_rescB
+#print axioms BADE.rescPsi_weak_identity
+#print axioms BADE.blowUp_limit_weakHarmonic
+#print axioms BADE.blowUp_exists_weakHarmonic

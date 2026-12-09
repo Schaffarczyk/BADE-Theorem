@@ -45,7 +45,7 @@ The formal statement is `BADE_conjecture` in `BADE/Statement.lean` (with
 | T3 | The Schmidt–Sparenberg spiral is an exact solution of the local edge problem | proved | `SchmidtSparenberg`, `PowerLawUniqueness` |
 | T4 | Its velocity is bounded and has no limit at the edge | proved | `FlowParts` |
 | T5 | No one-sided limits of the velocity at the edge; no cone with the full jump | proved; the statement about minimisers is conditional | `EdgeC1`, `Theorem4`, `ConeReduction`, `EdgeBlowUp`, `ACFFunctional`, `BlowUpExistence` |
-| T6 | The edge of the global flow is in the spiral state (item 2) | local results only: rigidity of the spiral among logarithmic spirals, no neutral modes, the planar edge problem is the limit problem of the global flow, blow-up limits of the global stream function exist | `SelfSimilar`, `StripLemmas`, `SpiralRigidity`, `NeutralModes`, `EdgeScaling`, `GlobalBlowUp` |
+| T6 | The edge of the global flow is in the spiral state (item 2) | local results only: rigidity of the spiral among logarithmic spirals, no neutral modes, the planar edge problem is the limit problem of the global flow, blow-up limits of the global stream function exist and are weakly harmonic off the limit sheet | `SelfSimilar`, `StripLemmas`, `SpiralRigidity`, `NeutralModes`, `EdgeScaling`, `GlobalBlowUp`, `BlowUpEquation` |
 | T7 | Balances of the stream tube | mass and energy derived; axial momentum assumed | `Balances`, `StreamTube` |
 | T8 | Far wake: u_w = 1/3, u_d = 2/3, r_w = √2 | proved from the balances | `MomentumTheory`, `StreamTube`, `Conditional` |
 | BadeCp | Power coefficient for uniform load b: c_P = 4 b ψ_e; the sheet enters only through ψ_e | proved, given a stream function | `PowerCoefficient` |
@@ -130,14 +130,34 @@ Not proved: that Ψ₀ is harmonic off a limit sheet, that it satisfies the jump
 |∇Ψ₀⁺|² − |∇Ψ₀⁻|² = 8/9, that its zero set is a logarithmic spiral, and that Ψ₀ does not
 depend on the subsequence.
 
+## Addendum: the equation of a blow-up limit (`BADE/BlowUpEquation.lean`)
+
+Second step of the global part of T6. In the fluid region the Stokes stream function
+satisfies Δψ = ψ_r / r = u (Stokes operator plus irrotationality), so the rescaled
+functions satisfy ΔΨₙ = ρₙ u(E + ρₙX) → 0.
+
+Proved (no `sorry`):
+
+* `rescPsi_weak_identity`: ∫ Ψₙ Δφ = ρₙ ∫ u(E + ρₙX) φ(X) dX for C² test functions φ
+  supported where E + ρₙX lies in the fluid region (integration by parts along coordinate
+  lines, `line_parts`, `weak_parts_x`, `weak_parts_r`).
+* `blowUp_limit_weakHarmonic`, `blowUp_exists_weakHarmonic`: a blow-up limit Ψ₀ satisfies
+  ∫ Ψ₀ Δφ = 0 for every C² test function φ with compact support in an open set U that
+  the rescaled sheets and disc eventually avoid. Ψ₀ is weakly harmonic off the limit
+  sheet.
+
+Not proved: Weyl's lemma (weakly harmonic and continuous implies harmonic; classical, not in
+Mathlib v4.35.0); the jump condition 8/9 for Ψ₀ across the limit sheet; that the limit
+sheet is a logarithmic spiral; independence of the subsequence.
+
 A map of all results and their dependencies (green: theorem, red: conjecture, grey:
 hypothesis) is in [`DEPENDENCIES.md`](DEPENDENCIES.md).
 
 ## What is open
 
 * Existence of the global flow (T9). This is an open research problem.
-* Item 2 for the global flow (T6): the equations satisfied by a blow-up limit
-  (compactness at the level of the stream function is proved), the shape of the sheet of a limit, and independence of the limit of the
+* Item 2 for the global flow (T6): the jump condition for a blow-up limit
+  (existence and weak harmonicity off the limit sheet are proved), the shape of the sheet of a limit, and independence of the limit of the
   sequence. The spiral cannot be an energy minimiser, so the standard theory of
   free boundaries does not apply directly.
 * The hypotheses of `BADEHypotheses`: position of the sheet, speed bound,

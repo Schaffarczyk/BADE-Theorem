@@ -395,3 +395,17 @@ Damit ist die globale Strömung zum ersten Mal durch einen bewiesenen Satz mit e
 Nicht bewiesen: dass Ψ₀ außerhalb einer Grenzschicht harmonisch ist; dass Ψ₀ die Sprungbedingung |∇Ψ₀⁺|² − |∇Ψ₀⁻|² = 8/9 erfüllt (dafür braucht man Nichtentartung von ψ an der Schicht, der eigentlich schwere Schritt); dass die Nullmenge von Ψ₀ eine logarithmische Spirale ist (erst dann greift `spiral_rigidity`); dass Ψ₀ nicht von der Teilfolge abhängt.
 
 Stand: 26 Module, 98 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Gebaut in der Cloud mit Lean 4.35.0 und Mathlib v4.35.0 (aus den Quellen). Der vollständige Build auf dem Notebook (`build-pruefen.bat`) ist am 09.12.2026 ohne Fehler gelaufen.
+
+## Nachtrag 09.12.2026 (15): Die Gleichung des Blow-up-Grenzwerts (`BADE/BlowUpEquation.lean`, kein `sorry`)
+
+Zweiter Punkt aus „Rest von T7“. Im Strömungsgebiet gilt für die Stokes-Stromfunktion Δψ = ψ_r / r = u (Stokes-Operator und Wirbelfreiheit, `rescA_add_rescB`). Für die reskalierten Funktionen Ψₙ(X) = (ψ(E + ρₙX) − ψ_e)/ρₙ folgt ΔΨₙ = ρₙ u(E + ρₙX), und das geht gegen null, weil |u| ≤ M nahe der Kante.
+
+- `line_parts`: zweimalige partielle Integration auf einer Geraden, ∫ f g″ = ∫ f″ g; f muss nur auf einer offenen Menge um den Träger von g zweimal differenzierbar sein.
+- `weak_parts_x`, `weak_parts_r`: dasselbe in der Ebene, je Koordinate (Fubini).
+- `rescPsi_weak_identity`: ∫ Ψₙ Δφ = ρₙ ∫ u(E + ρₙX) φ(X) dX für C²-Testfunktionen φ, deren Träger dort liegt, wo E + ρₙX im Strömungsgebiet ist.
+- `weak_limit`: dominierte Konvergenz für ∫ Ψₙ Δφ.
+- `blowUp_limit_weakHarmonic`, `blowUp_exists_weakHarmonic`: ein Blow-up-Grenzwert Ψ₀ erfüllt ∫ Ψ₀ Δφ = 0 für jede C²-Testfunktion φ mit kompaktem Träger in einer offenen Menge U, die von den reskalierten Schichten und der reskalierten Scheibe schließlich gemieden wird. Ψ₀ ist also abseits der Grenzschicht schwach harmonisch.
+
+Nicht bewiesen: das Weylsche Lemma (stetig und schwach harmonisch ⇒ harmonisch; klassisch, aber nicht in Mathlib v4.35.0); die Sprungbedingung 8/9 für Ψ₀ an der Grenzschicht (der eigentlich schwere Schritt, braucht Nichtentartung von ψ an der Schicht); dass die Grenzschicht eine logarithmische Spirale ist; Unabhängigkeit von der Teilfolge.
+
+Stand: 27 Module, 106 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Gebaut in der Cloud mit Lean 4.35.0 und Mathlib v4.35.0; der Build auf dem Notebook steht noch aus.
