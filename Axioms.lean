@@ -105,3 +105,8 @@ import BADE
 #print axioms BADE.rescPsi_weak_identity
 #print axioms BADE.blowUp_limit_weakHarmonic
 #print axioms BADE.blowUp_exists_weakHarmonic
+#print axioms BADE.blowUp_zero_of_approx
+#print axioms BADE.exists_sheet_at_distance
+#print axioms BADE.blowUp_zero_on_spiral
+#print axioms BADE.exists_phase_subseq
+#print axioms BADE.blowUp_spiral_exists

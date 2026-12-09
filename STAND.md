@@ -409,3 +409,17 @@ Zweiter Punkt aus „Rest von T7“. Im Strömungsgebiet gilt für die Stokes-St
 Nicht bewiesen: das Weylsche Lemma (stetig und schwach harmonisch ⇒ harmonisch; klassisch, aber nicht in Mathlib v4.35.0); die Sprungbedingung 8/9 für Ψ₀ an der Grenzschicht (der eigentlich schwere Schritt, braucht Nichtentartung von ψ an der Schicht); dass die Grenzschicht eine logarithmische Spirale ist; Unabhängigkeit von der Teilfolge.
 
 Stand: 27 Module, 106 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Gebaut in der Cloud mit Lean 4.35.0 und Mathlib v4.35.0. Der vollständige Build auf dem Notebook (`build-pruefen.bat`) ist am 09.12.2026 ohne Fehler gelaufen.
+
+## Nachtrag 09.12.2026 (16): Die Nullmenge des Blow-up-Grenzwerts enthält eine logarithmische Spirale (`BADE/BlowUpSpiral.lean`, kein `sorry`)
+
+Dritter Punkt aus „Rest von T7“. BADE 2 (`SchmidtSparenbergEdge`) ist hier Voraussetzung, nicht Folgerung.
+
+- `blowUp_zero_of_approx`: Ψ₀ = 0 in jedem Punkt, der von Punkten der reskalierten Schichten approximiert wird (die reskalierten Stromfunktionen sind gleichmäßig Lipschitz und verschwinden auf der Schicht).
+- `exists_sheet_at_distance`: zu jedem kleinen Abstand ℓ gibt es einen Schichtpunkt mit kleinem Parameter und Abstand genau ℓ von der Kante (Zwischenwertsatz).
+- `blowUp_zero_on_spiral`: ist die Schicht an der Kante eine Schmidt–Sparenberg-Spirale (θ + σ ln ρ → c) und konvergiert die Phase σ ln ρₙ mod 2π gegen β, so verschwindet Ψ₀ auf der Spirale r ↦ r (cos(c − β − σ ln r), sin(c − β − σ ln r)).
+- `exists_phase_subseq`: eine Teilfolge mit konvergenter Phase gibt es immer.
+- `blowUp_spiral_exists`: alles zusammen: Existenz von Ψ₀ längs einer Teilfolge, schwach harmonisch auf von den reskalierten Schichten gemiedenen offenen Mengen, Nullstellen auf einer logarithmischen Spirale der Steigung eins.
+
+Damit ist BADE 2 mit dem ebenen Grenzproblem verbunden. Nicht bewiesen: BADE 2 selbst; die Sprungbedingung 8/9 für Ψ₀ an der Spirale; dass Ψ₀ nur auf der Spirale verschwindet; schwache Harmonizität auf dem ganzen Komplement der Spirale (die Voraussetzung über gemiedene offene Mengen folgt hier nicht aus BADE 2, weil die Schicht für große Parameter in die Nähe der Kante zurückkehren könnte).
+
+Stand: 28 Module, 111 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Gebaut in der Cloud mit Lean 4.35.0 und Mathlib v4.35.0; der Build auf dem Notebook steht noch aus.

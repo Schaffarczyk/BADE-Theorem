@@ -45,7 +45,7 @@ The formal statement is `BADE_conjecture` in `BADE/Statement.lean` (with
 | T3 | The Schmidt–Sparenberg spiral is an exact solution of the local edge problem | proved | `SchmidtSparenberg`, `PowerLawUniqueness` |
 | T4 | Its velocity is bounded and has no limit at the edge | proved | `FlowParts` |
 | T5 | No one-sided limits of the velocity at the edge; no cone with the full jump | proved; the statement about minimisers is conditional | `EdgeC1`, `Theorem4`, `ConeReduction`, `EdgeBlowUp`, `ACFFunctional`, `BlowUpExistence` |
-| T6 | The edge of the global flow is in the spiral state (item 2) | local results only: rigidity of the spiral among logarithmic spirals, no neutral modes, the planar edge problem is the limit problem of the global flow, blow-up limits of the global stream function exist and are weakly harmonic off the limit sheet | `SelfSimilar`, `StripLemmas`, `SpiralRigidity`, `NeutralModes`, `EdgeScaling`, `GlobalBlowUp`, `BlowUpEquation` |
+| T6 | The edge of the global flow is in the spiral state (item 2) | local results only: rigidity of the spiral among logarithmic spirals, no neutral modes, the planar edge problem is the limit problem of the global flow, blow-up limits of the global stream function exist, are weakly harmonic off the limit sheet and, given item 2, vanish on a logarithmic spiral | `SelfSimilar`, `StripLemmas`, `SpiralRigidity`, `NeutralModes`, `EdgeScaling`, `GlobalBlowUp`, `BlowUpEquation`, `BlowUpSpiral` |
 | T7 | Balances of the stream tube | mass and energy derived; axial momentum assumed | `Balances`, `StreamTube` |
 | T8 | Far wake: u_w = 1/3, u_d = 2/3, r_w = √2 | proved from the balances | `MomentumTheory`, `StreamTube`, `Conditional` |
 | BadeCp | Power coefficient for uniform load b: c_P = 4 b ψ_e; the sheet enters only through ψ_e | proved, given a stream function | `PowerCoefficient` |
@@ -149,6 +149,24 @@ Proved (no `sorry`):
 Not proved: Weyl's lemma (weakly harmonic and continuous implies harmonic; classical, not in
 Mathlib v4.35.0); the jump condition 8/9 for Ψ₀ across the limit sheet; that the limit
 sheet is a logarithmic spiral; independence of the subsequence.
+
+## Addendum: the zero set of a blow-up limit (`BADE/BlowUpSpiral.lean`)
+
+Third step of the global part of T6. Item 2 (`SchmidtSparenbergEdge`) is a hypothesis here.
+
+Proved (no `sorry`):
+
+* `blowUp_zero_of_approx`: Ψ₀ = 0 at every point approximated by points of the rescaled
+  sheets.
+* `blowUp_zero_on_spiral`, `exists_phase_subseq`, `blowUp_spiral_exists`: if the sheet is a
+  Schmidt–Sparenberg spiral at the edge, then along a subsequence of any ρₙ → 0⁺ the
+  blow-up limit Ψ₀ exists, is weakly harmonic on open sets avoided by the rescaled sheets
+  and disc, and vanishes on the logarithmic spiral r ↦ r (cos(α₀ − σ ln r), sin(α₀ − σ ln r)),
+  σ = ±1.
+
+This links item 2 to the planar limit problem; it does not prove item 2. Not proved: the
+jump condition 8/9 for Ψ₀ across the spiral, that Ψ₀ vanishes only on the spiral, and
+weak harmonicity on the whole complement of the spiral.
 
 A map of all results and their dependencies (green: theorem, red: conjecture, grey:
 hypothesis) is in [`DEPENDENCIES.md`](DEPENDENCIES.md).
