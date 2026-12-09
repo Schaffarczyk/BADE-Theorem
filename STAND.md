@@ -422,4 +422,4 @@ Dritter Punkt aus „Rest von T7“. BADE 2 (`SchmidtSparenbergEdge`) ist hier V
 
 Damit ist BADE 2 mit dem ebenen Grenzproblem verbunden. Nicht bewiesen: BADE 2 selbst; die Sprungbedingung 8/9 für Ψ₀ an der Spirale; dass Ψ₀ nur auf der Spirale verschwindet; schwache Harmonizität auf dem ganzen Komplement der Spirale (die Voraussetzung über gemiedene offene Mengen folgt hier nicht aus BADE 2, weil die Schicht für große Parameter in die Nähe der Kante zurückkehren könnte).
 
-Stand: 28 Module, 111 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Gebaut in der Cloud mit Lean 4.35.0 und Mathlib v4.35.0; der Build auf dem Notebook steht noch aus.
+Stand: 28 Module, 111 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Gebaut in der Cloud mit Lean 4.35.0 und Mathlib v4.35.0. Der vollständige Build auf dem Notebook (`build-pruefen.bat`) ist am 09.12.2026 ohne Fehler gelaufen.
