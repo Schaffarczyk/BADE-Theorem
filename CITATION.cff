@@ -43,7 +43,7 @@ authors:
     given-names: Alois Peter
     orcid: "https://orcid.org/0000-0002-9357-3232"
     affiliation: "University of Applied Sciences Kiel"
-version: 0.6.0
+version: 0.6.1
 doi: 10.5281/zenodo.24775307
 date-released: 2026-12-12
 license: Apache-2.0
