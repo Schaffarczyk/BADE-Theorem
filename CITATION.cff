@@ -23,9 +23,12 @@ abstract: >-
   which depends on the vortex sheet only through the flux psi_e; the adiabatic law
   dB/d ln rho = -2 B^3, M = (1/2) coth(2 pi B) of the slowly turning spiral as limits
   B -> 0 of the first-order formula (BADE.adiabatic; that the sheet itself follows the
-  law is stated as a conjecture); a Lipschitz bound for the stream function near the edge
+  law is stated as a conjecture), and the first-order formula itself from the Plemelj
+  integral representation of the sheet, to first order in the rate of change of B
+  (without a bound on the neglected terms); a Lipschitz bound for the stream function near the edge
   and the existence of blow-up limits of the rescaled global stream function at the edge
-  (compactness of the rescalings); every blow-up limit is weakly harmonic off the limit
+  (compactness of the rescalings); Weyl's lemma in the plane (a continuous weakly
+  harmonic function is harmonic), so that every blow-up limit is harmonic off the limit
   sheet; under the spiral edge hypothesis it vanishes on a logarithmic spiral; the jump
   8/9 holds at every scale and passes to the limit if the one-sided gradients converge
   (that it always does is stated as a conjecture). One theorem (BADE_conditional)
@@ -40,9 +43,9 @@ authors:
     given-names: Alois Peter
     orcid: "https://orcid.org/0000-0002-9357-3232"
     affiliation: "University of Applied Sciences Kiel"
-version: 0.5.0
+version: 0.6.0
 doi: 10.5281/zenodo.24775307
-date-released: 2026-12-09
+date-released: 2026-12-12
 license: Apache-2.0
 repository-code: "https://github.com/Schaffarczyk/BADE-Theorem"
 keywords:

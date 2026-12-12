@@ -496,4 +496,4 @@ Schließt die in Nachtrag 15 offen gelassene Lücke „stetig und schwach harmon
 
 Vorausgesetzt ist die Stetigkeit von f auf der ganzen Ebene; für Ψ₀ (Lipschitz-stetig) reicht das. Nicht bewiesen: das Verhalten von Ψ₀ an der Grenzschicht selbst (Sprungbedingung 8/9); die Gestalt der Grenzschicht; welche offenen Mengen gemieden werden (das bleibt Voraussetzung an U).
 
-Stand (nach Zusammenführung mit den Nachträgen 17 bis 19 auf `main`): 32 Module, 130 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Der vollständige Build auf dem Notebook (`build-pruefen.bat`) ist am 12.12.2026 für den Stand vor der Zusammenführung (ohne die Nachträge 17 bis 19) ohne Fehler gelaufen; der zusammengeführte Stand ist bisher nur in der Cloud (CI) gebaut.
+Stand (nach Zusammenführung mit den Nachträgen 17 bis 19 auf `main`): 32 Module, 130 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Der vollständige Build auf dem Notebook (`build-pruefen.bat`) ist am 12.12.2026 auf dem zusammengeführten Stand von `main` ohne Fehler gelaufen (alle Module EXIT 0, BUILD_EXIT=0, AXIOMS_EXIT=0, `sorry` nur an den vier vorgesehenen Stellen). Version 0.6.0.
