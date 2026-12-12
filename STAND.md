@@ -437,4 +437,4 @@ Schließt die in Nachtrag 15 offen gelassene Lücke „stetig und schwach harmon
 
 Vorausgesetzt ist die Stetigkeit von f auf der ganzen Ebene; für Ψ₀ (Lipschitz-stetig) reicht das. Nicht bewiesen: das Verhalten von Ψ₀ an der Grenzschicht selbst (Sprungbedingung 8/9); die Gestalt der Grenzschicht; welche offenen Mengen gemieden werden (das bleibt Voraussetzung an U).
 
-Stand: 29 Module (mit der Wurzel `BADE.lean`), 117 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Gebaut auf dem Notebook mit Lean 4.35.0 und Mathlib v4.35.0 (`lake build` und `Axioms.lean`, 12.12.2026); `build-pruefen.bat` selbst ist für diesen Stand noch nicht gelaufen.
+Stand: 29 Module (mit der Wurzel `BADE.lean`), 117 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Gebaut auf dem Notebook mit Lean 4.35.0 und Mathlib v4.35.0 (`lake build` und `Axioms.lean`, 12.12.2026). Der vollständige Build auf dem Notebook (`build-pruefen.bat`) ist am 12.12.2026 ohne Fehler gelaufen.
