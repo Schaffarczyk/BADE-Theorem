@@ -71,6 +71,10 @@ rescalings Ψ_ρ satisfy the uniform Lipschitz hypothesis. It does not apply as 
 
 1. **L2.** Does Lipschitz regularity at E follow from known two-phase theory
    (Alt–Caffarelli–Friedman type), given that the jump term is cut off at the disc plane?
+   On Γ a bound for the product V⁺ V⁻ of the two one-sided speeds suffices because of the
+   jump (`sheet_speed_of_product` in `BADE/SpeedBound.lean`), which is what an ACF-type
+   monotonicity formula gives without minimality; does such a formula hold up to the edge E
+   for the Stokes operator (Caffarelli–Jerison–Kenig type)?
 2. **L4.** Is there a monotonicity formula at E adapted to *discretely* self-similar
    (spiralling) blow-ups, since homogeneous cones are excluded? Could a frequency formula
    of the Kriventsov–Weiss type take the place of the energy monotonicity formula there?

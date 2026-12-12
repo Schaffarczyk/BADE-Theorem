@@ -10,7 +10,7 @@ the flow at the disc edge.
 contains the proved parts, a precise formal statement of the conjecture, and one
 theorem that reduces the conjecture to an explicit list of named hypotheses.
 
-Lean 4.35.0, Mathlib v4.35.0. The library `BADE` contains no `sorry`; all 130
+Lean 4.35.0, Mathlib v4.35.0. The library `BADE` contains no `sorry`; all 139
 checked results depend only on the standard axioms `propext`,
 `Classical.choice`, `Quot.sound` (`Axioms.lean`).
 
@@ -237,6 +237,37 @@ Not proved: any statement about Ψ₀ at the limit sheet itself (jump condition 
 shape of the limit sheet, and which open sets are avoided (this is a hypothesis on U).
 Continuity of f is assumed on the whole plane, which is enough for Ψ₀.
 
+## Addendum: the speed bound L2 – product bound and pressure bound (`BADE/SpeedBound.lean`)
+
+The open statement L2 asks for a bound M of the speed on the sheet and near the edge
+(`SpeedBound F M δ`). It is reduced here to weaker or equivalent inputs. "Position of the
+sheet" stands for the two hypotheses `outer_side` and `wake_side` of `BADEHypotheses`.
+
+Proved (no `sorry`):
+
+* `IsBetzFlow.sheet_speed_of_product`: for a Betz flow with the position of the sheet, if
+  |v⁺| |v⁻| ≤ P on the whole sheet, then |v⁺| and |v⁻| are at most √(P + 8/9) there. The
+  reason is the jump |v⁺|² − |v⁻|² = 8/9 (`speeds_le_of_product`: |v⁻| ≤ √P).
+  `product_le_of_sheet_speed`: conversely a speed bound M gives the product bound M².
+* `IsBetzFlow.sheet_speed_of_pressure`: |v⁺|² = 1 − 2p and |v⁻|² = 1/9 − 2p on the sheet, so
+  p ≥ p_min on the sheet gives |v⁺| ≤ √(1 − 2p_min) and |v⁻| ≤ √(1/9 − 2p_min).
+  `IsBetzFlow.speed_of_pressure`: the bound √(1 − 2p_min) at every fluid point that is
+  connected to upstream infinity or lies behind the disc.
+* `IsBetzFlow.speedBound_of_pressure`: p ≥ p_min on the sheet and in the fluid within
+  distance δ of the edge gives `SpeedBound F (√(1 − 2p_min)) δ`, if every fluid point there
+  is of one of the two kinds.
+* `IsBetzFlow.pressure_ge_of_speed`, `IsBetzFlow.pSheet_ge_of_speed`: conversely |v| ≤ M
+  gives p ≥ 1/18 − M²/2.
+* `IsBetzFlow.exists_speedBound_iff_pressure`: under the same hypotheses a speed bound
+  exists if and only if the pressure is bounded below on the sheet and near the edge
+  ("no infinite suction").
+
+Not proved: the product bound itself, i.e. a monotonicity formula of
+Alt–Caffarelli–Friedman type for the two phases (ψ − ψ_e)^± up to the edge; a lower bound
+for the pressure; that every fluid point near the edge is connected to upstream infinity
+or lies behind the disc (a hypothesis here). The product bound concerns the sheet only, not
+the fluid near the edge. L2 remains open.
+
 A map of all results and their dependencies (green: theorem, red: conjecture, grey:
 hypothesis) is in [`DEPENDENCIES.md`](DEPENDENCIES.md).
 
@@ -254,7 +285,7 @@ hypothesis) is in [`DEPENDENCIES.md`](DEPENDENCIES.md).
 
 ## Contents
 
-* `BADE/` – the library (32 modules, about 9000 lines), `BADE.lean` – its root.
+* `BADE/` – the library (32 modules, about 9200 lines), `BADE.lean` – its root.
 * `Axioms.lean` – `#print axioms` for the main results.
 * `DEPENDENCIES.md` – diagrams of the theorems, conjectures and hypotheses and how
   they depend on each other.
