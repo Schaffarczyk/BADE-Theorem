@@ -497,3 +497,9 @@ Schließt die in Nachtrag 15 offen gelassene Lücke „stetig und schwach harmon
 Vorausgesetzt ist die Stetigkeit von f auf der ganzen Ebene; für Ψ₀ (Lipschitz-stetig) reicht das. Nicht bewiesen: das Verhalten von Ψ₀ an der Grenzschicht selbst (Sprungbedingung 8/9); die Gestalt der Grenzschicht; welche offenen Mengen gemieden werden (das bleibt Voraussetzung an U).
 
 Stand (nach Zusammenführung mit den Nachträgen 17 bis 19 auf `main`): 32 Module, 130 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Der vollständige Build auf dem Notebook (`build-pruefen.bat`) ist am 12.12.2026 auf dem zusammengeführten Stand von `main` ohne Fehler gelaufen (alle Module EXIT 0, BUILD_EXIT=0, AXIOMS_EXIT=0, `sorry` nur an den vier vorgesehenen Stellen). Version 0.6.0.
+
+## Nachtrag 12.12.2026 (21): `REDUCTION.md` um Kriventsov–Weiss ergänzt (kein Lean-Code)
+
+Neuer Abschnitt „Related recent work“: D. Kriventsov, G. S. Weiss, Comm. Pure Appl. Math. 78 (2025), 545–591 (einphasiges Bernoulli-Problem, Lipschitz-stetige kritische Punkte, die keine Minimierer sein müssen; Rektifizierbarkeit des freien Randes und Kompaktheit mit Hausdorff-Konvergenz der freien Ränder). Festgehalten ist, warum das hier nicht unmittelbar greift: zweiphasiges Problem, Stokes-Operator, und an der Kante sind 1-homogene Blow-ups ausgeschlossen, die die dortige Monotonieformel erzwingen würde. Dass die Formel an der Kante versagt, ist eine Erwartung, kein Beweis.
+
+Die Fragen an einen Fachmann sind jetzt vier: L2 (unverändert); L4 an der Kante (Monotonie- oder Frequenzformel für spiralige Blow-ups); L4 abseits der Kante (zweiphasiges Analogon des Kompaktheitssatzes, damit der Sprung 8/9 in den Grenzwert übergeht); L1 (kritischer Punkt statt Minimierer, eventuell über singuläre Störung).

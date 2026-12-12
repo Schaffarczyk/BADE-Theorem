@@ -48,14 +48,39 @@ jet. The four open statements:
 * For an exactly log-spiral sheet the Schmidt–Sparenberg flow is the only solution
   (`SpiralRigidity`); the linearised problem has no neutral modes (`NeutralModes`).
 
+## Related recent work
+
+D. Kriventsov and G. S. Weiss, *Rectifiability, finite Hausdorff measure, and compactness
+for non-minimizing Bernoulli free boundaries*, Comm. Pure Appl. Math. 78 (2025), 545–591,
+https://doi.org/10.1002/cpa.22226. For the *one-phase* problem (u ≥ 0, |∇u| = 1 on
+∂{u > 0}) and Lipschitz critical points that need not be minimisers ("variational
+solutions"), the free boundary is rectifiable with locally finite measure, and limits of
+classical solutions with a uniform Lipschitz bound are again variational solutions, with
+Hausdorff convergence of the free boundaries (their Theorem 1.3).
+
+This is the right class for BADE (the spiral cannot be a minimiser), and under L2 the
+rescalings Ψ_ρ satisfy the uniform Lipschitz hypothesis. It does not apply as it stands:
+
+* the BADE problem is two-phase (ψ − ψ_e changes sign across Γ, the condition is a jump);
+* the operator is the Stokes operator L, not the Laplacian (a lower-order change near E);
+* at E the energy monotonicity formula behind that theory would force one-homogeneous
+  blow-ups, which are excluded here (see above); we expect that the formula fails at E
+  because the jump term is cut off at the disc plane. This expectation is not proved.
+
 ## Questions to an expert in free boundaries
 
 1. **L2.** Does Lipschitz regularity at E follow from known two-phase theory
    (Alt–Caffarelli–Friedman type), given that the jump term is cut off at the disc plane?
 2. **L4.** Is there a monotonicity formula at E adapted to *discretely* self-similar
-   (spiralling) blow-ups, since homogeneous cones are excluded?
-3. **L1.** Is a variational approach (minimiser of an ACF-type functional, Eq. (11) of
-   the manuscript) a realistic route to existence with a far wake?
+   (spiralling) blow-ups, since homogeneous cones are excluded? Could a frequency formula
+   of the Kriventsov–Weiss type take the place of the energy monotonicity formula there?
+3. **L4, away from E.** Is there a two-phase analogue of the Kriventsov–Weiss compactness
+   theorem: for solutions with a uniform Lipschitz bound, do the sheets converge in
+   Hausdorff distance and does the jump condition pass to the limit? Applied to Ψ_ρ on
+   annuli around E this would give the jump 8/9 for Ψ₀ and identify the limit sheet.
+4. **L1.** Is a variational approach (critical point, not necessarily a minimiser, of an
+   ACF-type functional, Eq. (11) of the manuscript; possibly as a limit of a singular
+   perturbation) a realistic route to existence with a far wake?
 
 Repository: https://github.com/Schaffarczyk/BADE-Theorem — statements in
 `BADE/Reduction.lean`, history in `STAND.md`.
