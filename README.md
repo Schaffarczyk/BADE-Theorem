@@ -214,7 +214,8 @@ statements written out as `Prop`s: L1 existence of a flow with the core properti
 (`BetzCore`), L2 bounded speed on the sheet and near the edge for every such flow, L3 the
 axial momentum balance for every such flow, L4 the spiral state at the edge (BADE 2) for
 every such flow with L2. `REDUCTION.md` states the problem, the four statements, what is
-proved towards L4, and three questions for free boundary experts on one page.
+proved towards L4, the relation to recent work on non-minimising Bernoulli free
+boundaries (Kriventsov–Weiss 2025), and four questions for free boundary experts.
 
 ## Addendum: Weyl's lemma and harmonic blow-up limits (`BADE/Weyl.lean`)
 
