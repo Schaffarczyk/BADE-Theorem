@@ -459,3 +459,26 @@ Bewiesen: `BADE_of_open_statements` (L1 ∧ L2 ∧ L3 ∧ L4 ⇒ BADE, dazu Spru
 `REDUCTION.md` fasst das Problem, die vier Aussagen, den Stand zu L4 und drei Fragen an einen Fachmann für freie Ränder auf einer Seite zusammen (Englisch).
 
 Stand: 30 Module, 117 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Gebaut in der Cloud; der Build auf dem Notebook (zusammen mit Nachtrag 17) steht noch aus.
+
+## Nachtrag 12.12.2026 (19): Die Formel erster Ordnung aus der Plemelj-Darstellung (`BADE/AdiabaticPlemelj.lean`, kein `sorry`)
+
+Bezug: Notiz `BetzVortexSheet`, Abschnitte „An integral representation“ (Plemelj-Darstellung q̄² = λ²/(2πi) ∫ conj(dt)/(t − ζ)) und „The slowly turning spiral“. Die Notiz gibt nur das Ergebnis der Entwicklung an; die Rechnung wurde rekonstruiert und vor der Formalisierung numerisch geprüft (B = 0,3: B′-Koeffizient aus dem Integral gleich K auf 10 Stellen).
+
+Ansatz: die Schicht um einen Punkt ζ₀ quadratisch entwickelt, θ_s(ξ₀ + u) = θ_s − Bu − ½B′u², also t(u) = ζ₀ exp(au − iB′u²/2), a = 1 − iB. Der Integrationsweg wird auf v = au gedreht und auf die Gerade Im v = −π gelegt; dort konvergieren alle Integrale absolut, und die Konstante der Plemelj-Formel ist festgelegt.
+
+### Bewiesen
+
+- `plemelj_integrand_eq`: e^(2iϑ_s) conj(t′(u))/(t(u) − ζ₀) ist der Integrand P(u) = (a/ā) e^(āu + iB′u²/2)(ā + iB′u)/(e^φ(u) − 1).
+- `plemelj_hasDerivAt`: Ableitung von P nach B′ bei B′ = 0 (der in B′ lineare Teil).
+- `integral_exp_div_one_add_exp`: ∫ e^(sx)/(1 + e^x) dx = π/sin(πs) für 0 < Re s < 1 (logistische Substitution, Beta-Integral, Spiegelungsformel).
+- `hasDerivAt_plJ`: die Momente ∫ v^n f_s sind die Ableitungen nach s (Differentiation unter dem Integral); `plJg_eq`: partielle Integration.
+- `plemeljBase_eq`: Grundintegral = h(κ); `plemeljFirst_eq`: Integral des B′-Teils = K. Beides für 0 < B < 1.
+- `adiabatic_from_plemelj`, `adiabatic_from_plemelj_M`: die aus der Tangentialbedingung dieser Integrale folgende Rate erfüllt B′/B³ → −2, und M/(½ coth 2πB) → 1.
+
+Damit ist der in Nachtrag 13 als „nicht bewiesen“ geführte Schritt von der Plemelj-Darstellung zur Klammer h + B′K formalisiert, im Sinn der Stufen 2 und 3 der Übergabenotiz: Stufe 2 (eingefrorene Spirale, Cauchy-Integral über Beta-Integral und Spiegelungsformel) vollständig, Stufe 3 für die erste Ordnung in B′. Eine benannte Restannahme |Rest| ≤ C(B′² + |B″|) wird nicht formuliert.
+
+### Nicht bewiesen
+
+Dass die in der ersten Ordnung vernachlässigten Terme (B′², B″, die Schicht fern von ζ₀) klein sind (Mehrskalenentwicklung ohne Fehlerschranke, Stufe 4); dass die Drehung des Weges die richtige Regularisierung für die wirkliche Schicht ist; welche Seite der Schicht die Gerade Im v = −π liefert, ist nur numerisch geprüft (sie liefert h, die Gerade Im v = +π liefert h − 1). Die Vermutungen in `AdiabaticStatement.lean` bleiben unverändert.
+
+Stand: 31 Module, 124 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Die neue Datei wurde in der Cloud gegen die benötigten Mathlib-Module geprüft; der vollständige Build auf dem Notebook steht noch aus.

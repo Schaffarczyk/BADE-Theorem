@@ -91,6 +91,13 @@ import BADE
 #print axioms BADE.hasDerivAt_adH'
 #print axioms BADE.adiabatic_first_order
 #print axioms BADE.adiabatic_first_order_M
+#print axioms BADE.integral_exp_div_one_add_exp
+#print axioms BADE.plemelj_integrand_eq
+#print axioms BADE.plemelj_hasDerivAt
+#print axioms BADE.plemeljBase_eq
+#print axioms BADE.plemeljFirst_eq
+#print axioms BADE.adiabatic_from_plemelj
+#print axioms BADE.adiabatic_from_plemelj_M
 #print axioms BADE.abs_sub_le_of_deriv_off_countable
 #print axioms BADE.psi_lipschitz_box
 #print axioms BADE.psi_edge

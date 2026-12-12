@@ -49,7 +49,7 @@ The formal statement is `BADE_conjecture` in `BADE/Statement.lean` (with
 | T7 | Balances of the stream tube | mass and energy derived; axial momentum assumed | `Balances`, `StreamTube` |
 | T8 | Far wake: u_w = 1/3, u_d = 2/3, r_w = √2 | proved from the balances | `MomentumTheory`, `StreamTube`, `Conditional` |
 | BadeCp | Power coefficient for uniform load b: c_P = 4 b ψ_e; the sheet enters only through ψ_e | proved, given a stream function | `PowerCoefficient` |
-| Adiabatic | Adiabatic law of the slowly turning spiral: dB/d ln ρ = −2B³, M = ½ coth(2πB) | proved as limits B → 0 of the first-order formula; for the sheet itself a conjecture | `Adiabatic`, `AdiabaticStatement` |
+| Adiabatic | Adiabatic law of the slowly turning spiral: dB/d ln ρ = −2B³, M = ½ coth(2πB) | first-order formula derived from the Plemelj representation; the law proved as limits B → 0 of it; for the sheet itself a conjecture | `Adiabatic`, `AdiabaticPlemelj`, `AdiabaticStatement` |
 | T9 | Existence of the global flow | open | `FlowDefs`, `Statement` |
 
 `BADE_conditional` (`BADE/Conditional.lean`) collects T0–T2, T7 and T8 in one
@@ -105,9 +105,27 @@ Conjectures (`BADE/AdiabaticStatement.lean`, with `sorry`, not part of the libra
   |B′/B³ + 2| ≤ 12 B². The constant 12 is the correction c ≈ 11.5 of the first-order
   formula, rounded up; the expected range is about 10⁻¹² < ρ < 10⁻².
 
-Not proved: the derivation of the first-order formula from the integral representation
-of the inner problem (a multiple-scale expansion without an error bound), and the
-correction constant c.
+Derived (`BADE/AdiabaticPlemelj.lean`, no `sorry`): the first-order formula itself, from
+the Plemelj representation q̄² = λ²/(2πi) ∫ conj(dt)/(t − ζ). The sheet near a point ζ₀
+is expanded as θ_s(ξ₀ + u) = θ_s − Bu − ½B′u², i.e. t(u) = ζ₀ exp(au − iB′u²/2),
+a = 1 − iB.
+
+* `plemelj_integrand_eq`: e^{2iϑ_s} conj(t′(u))/(t(u) − ζ₀) is the integrand
+  P(u) = (a/ā) e^{āu + iB′u²/2}(ā + iB′u)/(e^{φ(u)} − 1) used below.
+* `plemelj_hasDerivAt`: its derivative with respect to B′ at B′ = 0 (the part linear in B′).
+* The path is rotated to v = au and placed on the line Im v = −π, where the integrals
+  converge absolutely; this fixes the constant of the Plemelj formula.
+  `plemeljBase_eq`: the base integral is h(κ), via the Beta integral
+  ∫ e^{sx}/(1 + e^x) dx = Γ(s)Γ(1 − s) = π/sin(πs), s = 1 + iκ
+  (`integral_exp_div_one_add_exp`). `plemeljFirst_eq`: the integral of the B′-part is K;
+  its moments are the s-derivatives of the base integral (differentiation under the
+  integral sign) and one term is removed by integration by parts. Both for 0 < B < 1.
+* `adiabatic_from_plemelj`, `adiabatic_from_plemelj_M`: the rate and M given by tangency
+  of these integrals satisfy B′/B³ → −2 and M / (½ coth 2πB) → 1.
+
+Not proved: that the terms neglected in the first-order formula (B′², B″, the sheet far
+from ζ₀) are small (a multiple-scale expansion without an error bound); that rotating the
+path is the right regularisation for the actual sheet; the correction constant c.
 
 ## Addendum: blow-up limits of the global stream function (`BADE/GlobalBlowUp.lean`)
 
@@ -215,7 +233,7 @@ hypothesis) is in [`DEPENDENCIES.md`](DEPENDENCIES.md).
 
 ## Contents
 
-* `BADE/` – the library (25 modules, about 6100 lines), `BADE.lean` – its root.
+* `BADE/` – the library (31 modules, about 8600 lines), `BADE.lean` – its root.
 * `Axioms.lean` – `#print axioms` for the main results.
 * `DEPENDENCIES.md` – diagrams of the theorems, conjectures and hypotheses and how
   they depend on each other.
