@@ -35,8 +35,11 @@
           `adM B / (½ coth(2πB)) → 1` as `B → 0⁺`.
      These are the two statements (*) in the form of limits.
 
+  The derivation of the first-order formula from the Plemelj representation, to first
+  order in B' for the quadratic expansion of the sheet, is in `AdiabaticPlemelj.lean`.
+
   NOT proved, and not formalised here:
-    * the derivation of the first-order formula from the integral representation
+    * that the terms neglected in the first-order formula are small
       (a multiple-scale expansion without an error bound);
     * that the vortex sheet of the Betz flow, or of the plane inner problem,
       follows the law.  These are stated as conjectures in

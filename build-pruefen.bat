@@ -3,7 +3,7 @@ rem BADE: Build-Pruefung, Modul fuer Modul (immer nur ein Lean-Prozess), je bis 
 cd /d "%~dp0"
 echo ==== BADE Build-Pruefung (sequentiell) %date% %time% ==== > build-log.txt
 lean --version >> build-log.txt 2>&1
-for %%M in (SchmidtSparenberg PowerLawUniqueness MomentumTheory Betz Theorem4 ConeReduction EdgeBlowUp ACFFunctional BlowUpExistence EdgeC1 FlowDefs FlowParts Bernoulli Balances StreamTube SelfSimilar StripLemmas SpiralRigidity NeutralModes Topology Conditional EdgeScaling PowerCoefficient Adiabatic GlobalBlowUp BlowUpEquation BlowUpSpiral) do call :one %%M
+for %%M in (SchmidtSparenberg PowerLawUniqueness MomentumTheory Betz Theorem4 ConeReduction EdgeBlowUp ACFFunctional BlowUpExistence EdgeC1 FlowDefs FlowParts Bernoulli Balances StreamTube SelfSimilar StripLemmas SpiralRigidity NeutralModes Topology Conditional EdgeScaling PowerCoefficient Adiabatic AdiabaticPlemelj GlobalBlowUp BlowUpEquation BlowUpSpiral BlowUpJump Reduction) do call :one %%M
 echo ---- lake build (gesamt) ---- >> build-log.txt
 echo Gesamt-Build ...
 lake build >> build-log.txt 2>&1
@@ -16,6 +16,8 @@ echo ---- Statement.lean (eine sorry-Warnung ist hier richtig) ---- >> build-log
 lake env lean BADE\Statement.lean >> build-log.txt 2>&1
 echo ---- AdiabaticStatement.lean (zwei sorry-Warnungen sind hier richtig) ---- >> build-log.txt
 lake env lean BADE\AdiabaticStatement.lean >> build-log.txt 2>&1
+echo ---- JumpStatement.lean (eine sorry-Warnung ist hier richtig) ---- >> build-log.txt
+lake env lean BADE\JumpStatement.lean >> build-log.txt 2>&1
 echo FERTIG %date% %time% >> build-log.txt
 echo.
 echo Fertig. Ergebnis steht in build-log.txt

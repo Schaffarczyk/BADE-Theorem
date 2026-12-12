@@ -45,11 +45,11 @@ The formal statement is `BADE_conjecture` in `BADE/Statement.lean` (with
 | T3 | The Schmidt–Sparenberg spiral is an exact solution of the local edge problem | proved | `SchmidtSparenberg`, `PowerLawUniqueness` |
 | T4 | Its velocity is bounded and has no limit at the edge | proved | `FlowParts` |
 | T5 | No one-sided limits of the velocity at the edge; no cone with the full jump | proved; the statement about minimisers is conditional | `EdgeC1`, `Theorem4`, `ConeReduction`, `EdgeBlowUp`, `ACFFunctional`, `BlowUpExistence` |
-| T6 | The edge of the global flow is in the spiral state (item 2) | local results only: rigidity of the spiral among logarithmic spirals, no neutral modes, the planar edge problem is the limit problem of the global flow, blow-up limits of the global stream function exist, are weakly harmonic off the limit sheet and, given item 2, vanish on a logarithmic spiral | `SelfSimilar`, `StripLemmas`, `SpiralRigidity`, `NeutralModes`, `EdgeScaling`, `GlobalBlowUp`, `BlowUpEquation`, `BlowUpSpiral` |
+| T6 | The edge of the global flow is in the spiral state (item 2) | local results only: rigidity of the spiral among logarithmic spirals, no neutral modes, the planar edge problem is the limit problem of the global flow, blow-up limits of the global stream function exist, are weakly harmonic off the limit sheet and, given item 2, vanish on a logarithmic spiral; the jump 8/9 holds at every scale and passes to the limit if the one-sided gradients converge | `SelfSimilar`, `StripLemmas`, `SpiralRigidity`, `NeutralModes`, `EdgeScaling`, `GlobalBlowUp`, `BlowUpEquation`, `BlowUpSpiral`, `BlowUpJump` |
 | T7 | Balances of the stream tube | mass and energy derived; axial momentum assumed | `Balances`, `StreamTube` |
 | T8 | Far wake: u_w = 1/3, u_d = 2/3, r_w = √2 | proved from the balances | `MomentumTheory`, `StreamTube`, `Conditional` |
 | BadeCp | Power coefficient for uniform load b: c_P = 4 b ψ_e; the sheet enters only through ψ_e | proved, given a stream function | `PowerCoefficient` |
-| Adiabatic | Adiabatic law of the slowly turning spiral: dB/d ln ρ = −2B³, M = ½ coth(2πB) | proved as limits B → 0 of the first-order formula; for the sheet itself a conjecture | `Adiabatic`, `AdiabaticStatement` |
+| Adiabatic | Adiabatic law of the slowly turning spiral: dB/d ln ρ = −2B³, M = ½ coth(2πB) | first-order formula derived from the Plemelj representation; the law proved as limits B → 0 of it; for the sheet itself a conjecture | `Adiabatic`, `AdiabaticPlemelj`, `AdiabaticStatement` |
 | T9 | Existence of the global flow | open | `FlowDefs`, `Statement` |
 
 `BADE_conditional` (`BADE/Conditional.lean`) collects T0–T2, T7 and T8 in one
@@ -105,9 +105,27 @@ Conjectures (`BADE/AdiabaticStatement.lean`, with `sorry`, not part of the libra
   |B′/B³ + 2| ≤ 12 B². The constant 12 is the correction c ≈ 11.5 of the first-order
   formula, rounded up; the expected range is about 10⁻¹² < ρ < 10⁻².
 
-Not proved: the derivation of the first-order formula from the integral representation
-of the inner problem (a multiple-scale expansion without an error bound), and the
-correction constant c.
+Derived (`BADE/AdiabaticPlemelj.lean`, no `sorry`): the first-order formula itself, from
+the Plemelj representation q̄² = λ²/(2πi) ∫ conj(dt)/(t − ζ). The sheet near a point ζ₀
+is expanded as θ_s(ξ₀ + u) = θ_s − Bu − ½B′u², i.e. t(u) = ζ₀ exp(au − iB′u²/2),
+a = 1 − iB.
+
+* `plemelj_integrand_eq`: e^{2iϑ_s} conj(t′(u))/(t(u) − ζ₀) is the integrand
+  P(u) = (a/ā) e^{āu + iB′u²/2}(ā + iB′u)/(e^{φ(u)} − 1) used below.
+* `plemelj_hasDerivAt`: its derivative with respect to B′ at B′ = 0 (the part linear in B′).
+* The path is rotated to v = au and placed on the line Im v = −π, where the integrals
+  converge absolutely; this fixes the constant of the Plemelj formula.
+  `plemeljBase_eq`: the base integral is h(κ), via the Beta integral
+  ∫ e^{sx}/(1 + e^x) dx = Γ(s)Γ(1 − s) = π/sin(πs), s = 1 + iκ
+  (`integral_exp_div_one_add_exp`). `plemeljFirst_eq`: the integral of the B′-part is K;
+  its moments are the s-derivatives of the base integral (differentiation under the
+  integral sign) and one term is removed by integration by parts. Both for 0 < B < 1.
+* `adiabatic_from_plemelj`, `adiabatic_from_plemelj_M`: the rate and M given by tangency
+  of these integrals satisfy B′/B³ → −2 and M / (½ coth 2πB) → 1.
+
+Not proved: that the terms neglected in the first-order formula (B′², B″, the sheet far
+from ζ₀) are small (a multiple-scale expansion without an error bound); that rotating the
+path is the right regularisation for the actual sheet; the correction constant c.
 
 ## Addendum: blow-up limits of the global stream function (`BADE/GlobalBlowUp.lean`)
 
@@ -168,14 +186,45 @@ This links item 2 to the planar limit problem; it does not prove item 2. Not pro
 jump condition 8/9 for Ψ₀ across the spiral, that Ψ₀ vanishes only on the spiral, and
 weak harmonicity on the whole complement of the spiral.
 
+## Addendum: the jump 8/9 at the limit spiral (`BADE/BlowUpJump.lean`, `BADE/JumpStatement.lean`)
+
+Fourth step of the global part of T6.
+
+Proved (no `sorry`):
+
+* `psiGradSq_rescPsi`: the rescaling (ψ(E + ρX) − ψ_e)/ρ keeps gradients.
+* `rescaled_sheet_jump`: at every scale ρ and every rescaled sheet point the one-sided
+  limits of |∇Ψ_ρ|² along the normal exist and differ by (8/9) r².
+* `blowUp_jump_of_convergence`: if rescaled sheet points converge and the one-sided values
+  of |∇Ψₙ|² there converge to G⁺, G⁻, then G⁺ − G⁻ = 8/9.
+
+Conjecture (`BADE/JumpStatement.lean`, with `sorry`, not part of the library):
+
+* `blowUp_jump_conjecture`: along a subsequence the blow-up limit Ψ₀ vanishes on a
+  logarithmic spiral and the one-sided limits of |∇Ψ₀|² across it differ by 8/9.
+
+The convergence of the one-sided gradients is the missing ingredient. It would follow from
+non-degeneracy of ψ at the sheet and C¹ convergence up to the sheet from both sides, the
+hard step of free boundary regularity.
+
+## Addendum: reduction theorem (`BADE/Reduction.lean`, summary in [`REDUCTION.md`](REDUCTION.md))
+
+Proved (no `sorry`): `BADE_of_open_statements`. The conjecture follows from four open
+statements written out as `Prop`s: L1 existence of a flow with the core properties
+(`BetzCore`), L2 bounded speed on the sheet and near the edge for every such flow, L3 the
+axial momentum balance for every such flow, L4 the spiral state at the edge (BADE 2) for
+every such flow with L2. `REDUCTION.md` states the problem, the four statements, what is
+proved towards L4, and three questions for free boundary experts on one page.
+
 A map of all results and their dependencies (green: theorem, red: conjecture, grey:
 hypothesis) is in [`DEPENDENCIES.md`](DEPENDENCIES.md).
 
 ## What is open
 
 * Existence of the global flow (T9). This is an open research problem.
-* Item 2 for the global flow (T6): the jump condition for a blow-up limit
-  (existence and weak harmonicity off the limit sheet are proved), the shape of the sheet of a limit, and independence of the limit of the
+* Item 2 for the global flow (T6): the jump condition for a blow-up limit (proved at
+  every scale and conditionally in the limit; existence and weak harmonicity off the
+  limit sheet are proved), the shape of the sheet of a limit, and independence of the limit of the
   sequence. The spiral cannot be an energy minimiser, so the standard theory of
   free boundaries does not apply directly.
 * The hypotheses of `BADEHypotheses`: position of the sheet, speed bound,
@@ -184,7 +233,7 @@ hypothesis) is in [`DEPENDENCIES.md`](DEPENDENCIES.md).
 
 ## Contents
 
-* `BADE/` – the library (25 modules, about 6100 lines), `BADE.lean` – its root.
+* `BADE/` – the library (31 modules, about 8600 lines), `BADE.lean` – its root.
 * `Axioms.lean` – `#print axioms` for the main results.
 * `DEPENDENCIES.md` – diagrams of the theorems, conjectures and hypotheses and how
   they depend on each other.

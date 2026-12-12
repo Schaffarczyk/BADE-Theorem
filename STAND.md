@@ -423,3 +423,62 @@ Dritter Punkt aus „Rest von T7“. BADE 2 (`SchmidtSparenbergEdge`) ist hier V
 Damit ist BADE 2 mit dem ebenen Grenzproblem verbunden. Nicht bewiesen: BADE 2 selbst; die Sprungbedingung 8/9 für Ψ₀ an der Spirale; dass Ψ₀ nur auf der Spirale verschwindet; schwache Harmonizität auf dem ganzen Komplement der Spirale (die Voraussetzung über gemiedene offene Mengen folgt hier nicht aus BADE 2, weil die Schicht für große Parameter in die Nähe der Kante zurückkehren könnte).
 
 Stand: 28 Module, 111 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Gebaut in der Cloud mit Lean 4.35.0 und Mathlib v4.35.0. Der vollständige Build auf dem Notebook (`build-pruefen.bat`) ist am 09.12.2026 ohne Fehler gelaufen.
+
+## Nachtrag 09.12.2026 (17): Der Sprung 8/9 an der Grenzspirale (`BADE/BlowUpJump.lean`, kein `sorry`; `BADE/JumpStatement.lean`, eine Vermutung)
+
+Vierter Punkt aus „Rest von T7“.
+
+### Bewiesen (`BlowUpJump.lean`)
+
+- `psiGradSq_rescPsi`: die Reskalierung (ψ(E + ρX) − ψ_e)/ρ erhält Gradienten, |∇Ψ_ρ|²(X) = |∇ψ|²(E + ρX).
+- `rescaled_sheet_jump`: auf jeder Skala ρ und in jedem reskalierten Schichtpunkt existieren die einseitigen Grenzwerte von |∇Ψ_ρ|² längs der Normalen und unterscheiden sich um (8/9) r² (r = Abstand des Schichtpunkts von der Achse). Voraussetzung sind die beiden Lage-Voraussetzungen aus `sheet_jump_psi`.
+- `blowUp_jump_of_convergence`: konvergieren reskalierte Schichtpunkte gegen X₀ und die einseitigen Werte von |∇Ψₙ|² dort gegen G⁺, G⁻, so ist G⁺ − G⁻ = 8/9 (weil r → 1).
+
+### Vermutung (`JumpStatement.lean`, nicht in der Bibliothek)
+
+- `blowUp_jump_conjecture`: längs einer Teilfolge verschwindet der Grenzwert Ψ₀ auf einer logarithmischen Spirale, und die einseitigen Grenzwerte von |∇Ψ₀|² quer zur Spirale unterscheiden sich betragsmäßig um 8/9.
+
+### Was fehlt
+
+Die Konvergenz der einseitigen Gradienten (Voraussetzung von `blowUp_jump_of_convergence`). Sie folgte aus Nichtentartung von ψ an der Schicht und C¹-Konvergenz bis an die Schicht von beiden Seiten; das ist der schwere Schritt der Regularitätstheorie freier Ränder und hier offen. Hier wären Methoden aus der Theorie freier Ränder (etwa nach Weiss) gefragt.
+
+Stand: 29 Module, 114 Einträge in `Axioms.lean`, nur die drei Standardaxiome; `JumpStatement.lean` meldet die vorgesehene `sorry`-Warnung. Gebaut in der Cloud mit Lean 4.35.0 und Mathlib v4.35.0; der Build auf dem Notebook steht noch aus.
+
+## Nachtrag 09.12.2026 (18): Reduktionssatz (`BADE/Reduction.lean`, kein `sorry`; Übersicht `REDUCTION.md`)
+
+Die BADE-Vermutung wird auf vier offene Aussagen zurückgeführt, die als `Prop` ausgeschrieben sind:
+
+- `BetzCore F ψ ψe uw rw`: was ein Existenzsatz liefern muss (Betz-Strömung, Stromfunktion, Lage der beiden Schichtseiten, Fernnachlauf als Parallelstrahl).
+- L1 `OpenExistence`: es gibt eine Strömung mit `BetzCore` (T9).
+- L2 `OpenLipschitz`: jede solche Strömung hat beschränkte Geschwindigkeit auf der Schicht und nahe der Kante.
+- L3 `OpenFroude`: jede solche Strömung erfüllt die Impulsbilanz 4/9 = u_d (1 − u_w).
+- L4 `OpenEdge`: jede solche Strömung mit L2 ist an der Kante im Spiralzustand (BADE 2).
+
+Bewiesen: `BADE_of_open_statements` (L1 ∧ L2 ∧ L3 ∧ L4 ⇒ BADE, dazu Sprung 8/9, u_w = 1/3, u_d = 2/3, r_w = √2) und `BADE_conjecture_of_open_statements` (genau die Aussage von `Statement.lean`). Der Satz ist eine Umordnung von `BADE_reduction` (Nachtrag 9): die Voraussetzungen sind jetzt in Existenz (L1) und drei Aussagen „für jede Lösung“ (L2–L4) getrennt, so wie sie in der Theorie freier Ränder behandelt würden.
+
+`REDUCTION.md` fasst das Problem, die vier Aussagen, den Stand zu L4 und drei Fragen an einen Fachmann für freie Ränder auf einer Seite zusammen (Englisch).
+
+Stand: 30 Module, 117 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Gebaut in der Cloud; der Build auf dem Notebook (zusammen mit Nachtrag 17) steht noch aus.
+
+## Nachtrag 12.12.2026 (19): Die Formel erster Ordnung aus der Plemelj-Darstellung (`BADE/AdiabaticPlemelj.lean`, kein `sorry`)
+
+Bezug: Notiz `BetzVortexSheet`, Abschnitte „An integral representation“ (Plemelj-Darstellung q̄² = λ²/(2πi) ∫ conj(dt)/(t − ζ)) und „The slowly turning spiral“. Die Notiz gibt nur das Ergebnis der Entwicklung an; die Rechnung wurde rekonstruiert und vor der Formalisierung numerisch geprüft (B = 0,3: B′-Koeffizient aus dem Integral gleich K auf 10 Stellen).
+
+Ansatz: die Schicht um einen Punkt ζ₀ quadratisch entwickelt, θ_s(ξ₀ + u) = θ_s − Bu − ½B′u², also t(u) = ζ₀ exp(au − iB′u²/2), a = 1 − iB. Der Integrationsweg wird auf v = au gedreht und auf die Gerade Im v = −π gelegt; dort konvergieren alle Integrale absolut, und die Konstante der Plemelj-Formel ist festgelegt.
+
+### Bewiesen
+
+- `plemelj_integrand_eq`: e^(2iϑ_s) conj(t′(u))/(t(u) − ζ₀) ist der Integrand P(u) = (a/ā) e^(āu + iB′u²/2)(ā + iB′u)/(e^φ(u) − 1).
+- `plemelj_hasDerivAt`: Ableitung von P nach B′ bei B′ = 0 (der in B′ lineare Teil).
+- `integral_exp_div_one_add_exp`: ∫ e^(sx)/(1 + e^x) dx = π/sin(πs) für 0 < Re s < 1 (logistische Substitution, Beta-Integral, Spiegelungsformel).
+- `hasDerivAt_plJ`: die Momente ∫ v^n f_s sind die Ableitungen nach s (Differentiation unter dem Integral); `plJg_eq`: partielle Integration.
+- `plemeljBase_eq`: Grundintegral = h(κ); `plemeljFirst_eq`: Integral des B′-Teils = K. Beides für 0 < B < 1.
+- `adiabatic_from_plemelj`, `adiabatic_from_plemelj_M`: die aus der Tangentialbedingung dieser Integrale folgende Rate erfüllt B′/B³ → −2, und M/(½ coth 2πB) → 1.
+
+Damit ist der in Nachtrag 13 als „nicht bewiesen“ geführte Schritt von der Plemelj-Darstellung zur Klammer h + B′K formalisiert, im Sinn der Stufen 2 und 3 der Übergabenotiz: Stufe 2 (eingefrorene Spirale, Cauchy-Integral über Beta-Integral und Spiegelungsformel) vollständig, Stufe 3 für die erste Ordnung in B′. Eine benannte Restannahme |Rest| ≤ C(B′² + |B″|) wird nicht formuliert.
+
+### Nicht bewiesen
+
+Dass die in der ersten Ordnung vernachlässigten Terme (B′², B″, die Schicht fern von ζ₀) klein sind (Mehrskalenentwicklung ohne Fehlerschranke, Stufe 4); dass die Drehung des Weges die richtige Regularisierung für die wirkliche Schicht ist; welche Seite der Schicht die Gerade Im v = −π liefert, ist nur numerisch geprüft (sie liefert h, die Gerade Im v = +π liefert h − 1). Die Vermutungen in `AdiabaticStatement.lean` bleiben unverändert.
+
+Stand: 31 Module, 124 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Der vollständige Build auf dem Notebook (`build-pruefen.bat`) ist am 12.12.2026 ohne Fehler gelaufen (alle Module EXIT 0, BUILD_EXIT=0, AXIOMS_EXIT=0, `sorry` nur an den vier vorgesehenen Stellen); damit ist auch der Notebook-Build der Nachträge 17 und 18 erledigt.
