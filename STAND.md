@@ -482,3 +482,18 @@ Damit ist der in Nachtrag 13 als „nicht bewiesen“ geführte Schritt von der 
 Dass die in der ersten Ordnung vernachlässigten Terme (B′², B″, die Schicht fern von ζ₀) klein sind (Mehrskalenentwicklung ohne Fehlerschranke, Stufe 4); dass die Drehung des Weges die richtige Regularisierung für die wirkliche Schicht ist; welche Seite der Schicht die Gerade Im v = −π liefert, ist nur numerisch geprüft (sie liefert h, die Gerade Im v = +π liefert h − 1). Die Vermutungen in `AdiabaticStatement.lean` bleiben unverändert.
 
 Stand: 31 Module, 124 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Der vollständige Build auf dem Notebook (`build-pruefen.bat`) ist am 12.12.2026 ohne Fehler gelaufen (alle Module EXIT 0, BUILD_EXIT=0, AXIOMS_EXIT=0, `sorry` nur an den vier vorgesehenen Stellen); damit ist auch der Notebook-Build der Nachträge 17 und 18 erledigt.
+
+## Nachtrag 12.12.2026 (20): Weylsches Lemma und harmonische Blow-up-Grenzwerte (`BADE/Weyl.lean`, kein `sorry`)
+
+Schließt die in Nachtrag 15 offen gelassene Lücke „stetig und schwach harmonisch ⇒ harmonisch“. Mathlib v4.35.0 enthält das Weylsche Lemma nicht; es ist hier für die Ebene bewiesen.
+
+- `lap_comp_equivRealProd`, `integral_mul_laplacian_eq_zero`: Übertragung von ℝ × ℝ nach ℂ; der Koordinaten-Laplace `lap` ist dort der Laplace-Operator Δ von Mathlib.
+- `laplacian_convolution`, `laplacian_mollify_eq_zero`: Glättung gₙ = g ⋆ φₙ; Δgₙ(x) = ∫ g(t) (Δφₙ)(x − t) dt, also Δgₙ = 0 überall dort, wo die Kugel vom Radius 1/(n+1) um x in der offenen Menge liegt.
+- `poisson_of_weak`: die Poisson-Formel gilt für gₙ und geht mit n → ∞ auf g über (dominierte Konvergenz auf dem Kreis).
+- `harmonicAt_of_poisson`: das Poisson-Integral einer stetigen Funktion ist Realteil einer analytischen Funktion, also harmonisch.
+- `weyl_lemma`: ist U offen, f stetig und ∫ f Δφ = 0 für jede C²-Testfunktion φ mit kompaktem Träger in U, so ist f auf U harmonisch (`HarmonicOnNhd` aus Mathlib). `weyl_lemma_analyticAt`: f ist dann auf U reell-analytisch.
+- `blowUp_limit_harmonic`, `blowUp_exists_harmonic`: ein Blow-up-Grenzwert Ψ₀ ist auf jeder offenen Menge U harmonisch, die von den reskalierten Schichten und der reskalierten Scheibe schließlich gemieden wird.
+
+Vorausgesetzt ist die Stetigkeit von f auf der ganzen Ebene; für Ψ₀ (Lipschitz-stetig) reicht das. Nicht bewiesen: das Verhalten von Ψ₀ an der Grenzschicht selbst (Sprungbedingung 8/9); die Gestalt der Grenzschicht; welche offenen Mengen gemieden werden (das bleibt Voraussetzung an U).
+
+Stand (nach Zusammenführung mit den Nachträgen 17 bis 19 auf `main`): 32 Module, 130 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Der vollständige Build auf dem Notebook (`build-pruefen.bat`) ist am 12.12.2026 für den Stand vor der Zusammenführung (ohne die Nachträge 17 bis 19) ohne Fehler gelaufen; der zusammengeführte Stand ist bisher nur in der Cloud (CI) gebaut.

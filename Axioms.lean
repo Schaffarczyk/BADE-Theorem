@@ -123,3 +123,9 @@ import BADE
 #print axioms BADE.BetzCore.toHypotheses
 #print axioms BADE.BADE_of_open_statements
 #print axioms BADE.BADE_conjecture_of_open_statements
+#print axioms BADE.poisson_of_weak
+#print axioms BADE.weyl_lemma_complex
+#print axioms BADE.weyl_lemma
+#print axioms BADE.weyl_lemma_analyticAt
+#print axioms BADE.blowUp_limit_harmonic
+#print axioms BADE.blowUp_exists_harmonic

@@ -40,7 +40,7 @@ jet. The four open statements:
 ## What is proved towards L4, assuming L2
 
 * Rescalings Ψ_ρ(X) = (ψ(E + ρX) − ψ_e)/ρ are compact; limits Ψ₀ exist (`GlobalBlowUp`).
-* Every limit is weakly harmonic off the limit sheet (`BlowUpEquation`).
+* Every limit is harmonic off the limit sheet (`BlowUpEquation`, Weyl's lemma in `Weyl`).
 * At every scale the jump is exact; it passes to Ψ₀ **if** the one-sided gradients
   converge (`BlowUpJump`). Non-degeneracy / C¹ convergence up to Γ is open.
 * No one-homogeneous cone carries the full jump 8/9 at E (`ACFFunctional`, Theorem 4 of a

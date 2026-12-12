@@ -28,3 +28,4 @@ import BADE.BlowUpEquation
 import BADE.BlowUpSpiral
 import BADE.BlowUpJump
 import BADE.Reduction
+import BADE.Weyl

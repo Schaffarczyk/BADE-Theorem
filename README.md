@@ -10,7 +10,7 @@ the flow at the disc edge.
 contains the proved parts, a precise formal statement of the conjecture, and one
 theorem that reduces the conjecture to an explicit list of named hypotheses.
 
-Lean 4.35.0, Mathlib v4.35.0. The library `BADE` contains no `sorry`; all 92
+Lean 4.35.0, Mathlib v4.35.0. The library `BADE` contains no `sorry`; all 130
 checked results depend only on the standard axioms `propext`,
 `Classical.choice`, `Quot.sound` (`Axioms.lean`).
 
@@ -45,7 +45,7 @@ The formal statement is `BADE_conjecture` in `BADE/Statement.lean` (with
 | T3 | The Schmidt–Sparenberg spiral is an exact solution of the local edge problem | proved | `SchmidtSparenberg`, `PowerLawUniqueness` |
 | T4 | Its velocity is bounded and has no limit at the edge | proved | `FlowParts` |
 | T5 | No one-sided limits of the velocity at the edge; no cone with the full jump | proved; the statement about minimisers is conditional | `EdgeC1`, `Theorem4`, `ConeReduction`, `EdgeBlowUp`, `ACFFunctional`, `BlowUpExistence` |
-| T6 | The edge of the global flow is in the spiral state (item 2) | local results only: rigidity of the spiral among logarithmic spirals, no neutral modes, the planar edge problem is the limit problem of the global flow, blow-up limits of the global stream function exist, are weakly harmonic off the limit sheet and, given item 2, vanish on a logarithmic spiral; the jump 8/9 holds at every scale and passes to the limit if the one-sided gradients converge | `SelfSimilar`, `StripLemmas`, `SpiralRigidity`, `NeutralModes`, `EdgeScaling`, `GlobalBlowUp`, `BlowUpEquation`, `BlowUpSpiral`, `BlowUpJump` |
+| T6 | The edge of the global flow is in the spiral state (item 2) | local results only: rigidity of the spiral among logarithmic spirals, no neutral modes, the planar edge problem is the limit problem of the global flow, blow-up limits of the global stream function exist, are harmonic off the limit sheet and, given item 2, vanish on a logarithmic spiral; the jump 8/9 holds at every scale and passes to the limit if the one-sided gradients converge | `SelfSimilar`, `StripLemmas`, `SpiralRigidity`, `NeutralModes`, `EdgeScaling`, `GlobalBlowUp`, `BlowUpEquation`, `BlowUpSpiral`, `BlowUpJump`, `Weyl` |
 | T7 | Balances of the stream tube | mass and energy derived; axial momentum assumed | `Balances`, `StreamTube` |
 | T8 | Far wake: u_w = 1/3, u_d = 2/3, r_w = √2 | proved from the balances | `MomentumTheory`, `StreamTube`, `Conditional` |
 | BadeCp | Power coefficient for uniform load b: c_P = 4 b ψ_e; the sheet enters only through ψ_e | proved, given a stream function | `PowerCoefficient` |
@@ -164,8 +164,8 @@ Proved (no `sorry`):
   the rescaled sheets and disc eventually avoid. Ψ₀ is weakly harmonic off the limit
   sheet.
 
-Not proved: Weyl's lemma (weakly harmonic and continuous implies harmonic; classical, not in
-Mathlib v4.35.0); the jump condition 8/9 for Ψ₀ across the limit sheet; that the limit
+Weyl's lemma (weakly harmonic and continuous implies harmonic) is proved in
+`BADE/Weyl.lean`, see below. Not proved: the jump condition 8/9 for Ψ₀ across the limit sheet; that the limit
 sheet is a logarithmic spiral; independence of the subsequence.
 
 ## Addendum: the zero set of a blow-up limit (`BADE/BlowUpSpiral.lean`)
@@ -216,6 +216,26 @@ axial momentum balance for every such flow, L4 the spiral state at the edge (BAD
 every such flow with L2. `REDUCTION.md` states the problem, the four statements, what is
 proved towards L4, and three questions for free boundary experts on one page.
 
+## Addendum: Weyl's lemma and harmonic blow-up limits (`BADE/Weyl.lean`)
+
+Mathlib v4.35.0 has no Weyl lemma; it is proved here for the plane, by mollification and
+the Poisson formula.
+
+Proved (no `sorry`):
+
+* `weyl_lemma`: if U is an open subset of the plane, f is continuous on the plane and
+  ∫ f Δφ = 0 for every C² test function φ with compact support in U, then f is harmonic on
+  U (Mathlib's `HarmonicOnNhd`, read on ℂ).
+* `weyl_lemma_analyticAt`: under the same hypotheses f is real-analytic on U.
+* `poisson_of_weak`: such an f is given by its Poisson integral on every closed disc in U.
+* `blowUp_limit_harmonic`, `blowUp_exists_harmonic`: a continuous blow-up limit Ψ₀ is
+  harmonic, not only weakly harmonic, on every open set U that the rescaled sheets and
+  disc eventually avoid; such limits exist along a subsequence of every ρₙ → 0⁺.
+
+Not proved: any statement about Ψ₀ at the limit sheet itself (jump condition 8/9), the
+shape of the limit sheet, and which open sets are avoided (this is a hypothesis on U).
+Continuity of f is assumed on the whole plane, which is enough for Ψ₀.
+
 A map of all results and their dependencies (green: theorem, red: conjecture, grey:
 hypothesis) is in [`DEPENDENCIES.md`](DEPENDENCIES.md).
 
@@ -223,7 +243,7 @@ hypothesis) is in [`DEPENDENCIES.md`](DEPENDENCIES.md).
 
 * Existence of the global flow (T9). This is an open research problem.
 * Item 2 for the global flow (T6): the jump condition for a blow-up limit (proved at
-  every scale and conditionally in the limit; existence and weak harmonicity off the
+  every scale and conditionally in the limit; existence and harmonicity off the
   limit sheet are proved), the shape of the sheet of a limit, and independence of the limit of the
   sequence. The spiral cannot be an energy minimiser, so the standard theory of
   free boundaries does not apply directly.
@@ -233,7 +253,7 @@ hypothesis) is in [`DEPENDENCIES.md`](DEPENDENCIES.md).
 
 ## Contents
 
-* `BADE/` – the library (31 modules, about 8600 lines), `BADE.lean` – its root.
+* `BADE/` – the library (32 modules, about 9000 lines), `BADE.lean` – its root.
 * `Axioms.lean` – `#print axioms` for the main results.
 * `DEPENDENCIES.md` – diagrams of the theorems, conjectures and hypotheses and how
   they depend on each other.

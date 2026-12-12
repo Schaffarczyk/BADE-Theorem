@@ -22,8 +22,8 @@ Proved (no `sorry`):
 * `rescPsi_weak_identity`: `∫ Ψₙ Δφ = ρ ∫ u(E + ρX) φ(X) dX`.
 * `blowUp_limit_weakHarmonic`: the statement above.
 
-Not proved: that a weakly harmonic continuous function is harmonic (Weyl's lemma; not in
-Mathlib as of v4.35.0, classical on paper); the behaviour of `Ψ₀` at the limit sheet
+That a weakly harmonic continuous function is harmonic (Weyl's lemma) is proved in
+`Weyl.lean`.  Not proved: the behaviour of `Ψ₀` at the limit sheet
 (jump condition 8/9, the sheet as zero set); the shape of the limit sheet.
 -/
 import Mathlib
