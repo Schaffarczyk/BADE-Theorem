@@ -505,3 +505,7 @@ Neuer Abschnitt „Related recent work“: D. Kriventsov, G. S. Weiss, Comm. Pur
 Die Fragen an einen Fachmann sind jetzt vier: L2 (unverändert); L4 an der Kante (Monotonie- oder Frequenzformel für spiralige Blow-ups); L4 abseits der Kante (zweiphasiges Analogon des Kompaktheitssatzes, damit der Sprung 8/9 in den Grenzwert übergeht); L1 (kritischer Punkt statt Minimierer, eventuell über singuläre Störung).
 
 Version 0.6.1: Das Release v0.6.0 wurde auf dem Stand von `main` vor diesem Nachtrag angelegt und enthält noch die `CITATION.cff` mit Version 0.5.0; v0.6.1 führt `CITATION.cff` und `REDUCTION.md` nach. Der Lean-Code ist gegenüber v0.6.0 unverändert.
+
+## Nachtrag 12.12.2026 (22): `DEPENDENCIES.md` auf den Stand v0.6.1 gebracht (kein Lean-Code)
+
+Die Diagramme zeigten noch v0.3.0. Neu: in Diagramm 1 der Reduktionssatz `BADE_of_open_statements` mit den vier offenen Aussagen L1–L4 anstelle von `BADE_reduction`; ein neues Diagramm 2 für die Blow-up-Grenzwerte an der Kante der globalen Strömung (Lipschitz-Schranke, Existenz, schwache Harmonizität, Weylsches Lemma, Harmonizität, Nullstellen auf der Spirale unter BADE 2, Sprung auf jeder Skala, Vermutung für den Sprung im Grenzwert); im Diagramm zum adiabatischen Gesetz ist die Formel erster Ordnung nicht mehr Voraussetzung, sondern aus der Plemelj-Darstellung hergeleitet (erste Ordnung in B′, ohne Fehlerschranke). Das A3-Poster (Artifact „BADE – Abhängigkeitsposter DIN A3“) ist entsprechend erneuert.

@@ -1,7 +1,7 @@
 # BADE – theorems, conjectures and their dependencies
 
-Three diagrams: the global flow up to the BADE conjecture, the local edge problem, and
-the adiabatic law. State of v0.3.0.
+Four diagrams: the global flow up to the BADE conjecture, the blow-up limits at the edge
+of the global flow, the local edge problem, and the adiabatic law. State of v0.6.1.
 
 Legend
 
@@ -30,9 +30,9 @@ flowchart TD
   psij["Jump of |∇ψ|² = (8/9) r²<br/>sheet_jump_psi"]:::thm
 
   cond["BADE_conditional<br/>items 1, 3, 4 for a given flow"]:::thm
-  edge["Spiral edge of the global flow (T6)<br/>item 2, open"]:::conj
-  red["BADE_reduction<br/>conjecture follows from existence"]:::thm
-  bade["BADE conjecture<br/>open: existence of the flow (T9)"]:::conj
+  open["Open statements L1–L4<br/>existence, Lipschitz at the edge,<br/>axial momentum, spiral edge (item 2)"]:::conj
+  red["BADE_of_open_statements<br/>conjecture follows from L1, L2, L3, L4"]:::thm
+  bade["BADE conjecture<br/>open: L1–L4"]:::conj
 
   bern --> jump
   pos --> jump
@@ -48,7 +48,7 @@ flowchart TD
   gam --> cond
   wake --> cond
   cond --> red
-  edge --> red
+  open --> red
   red --> bade
 
   classDef thm fill:#EAF3DE,stroke:#3B6D11,stroke-width:1px,color:#173404
@@ -60,7 +60,52 @@ flowchart TD
 disc is fixed by the flux ψ_e through the disc and does not use the jump, the far wake
 or the edge. With the far-wake value 2ψ_e = 2/3 it gives c_P = 16/27.
 
-## 2. The local edge problem
+`BADE_of_open_statements` (`Reduction.lean`) rearranges the older `BADE_reduction`: the
+hypotheses of `BADE_conditional` are split into existence (L1) and three statements
+about every solution (L2 Lipschitz regularity up to the edge, L3 the axial momentum
+balance, L4 the spiral state at the edge). The grey boxes above are what L1–L3 have to
+deliver; L4 is item 2 of the conjecture.
+
+## 2. The edge of the global flow: blow-up limits
+
+```mermaid
+flowchart TD
+  hyp["Speed bound M; sheet meets lines countably<br/>edge_speed, SheetMeetsLinesCountably"]:::hyp
+  lip["ψ is Lipschitz near the edge<br/>psi_lipschitz_box"]:::thm
+  ex["Blow-up limits Ψ₀ exist<br/>global_blowUp_exists"]:::thm
+  weak["Ψ₀ weakly harmonic off the limit sheet<br/>blowUp_limit_weakHarmonic"]:::thm
+  weyl["Weyl's lemma: weakly harmonic ⇒ harmonic<br/>weyl_lemma"]:::thm
+  harm["Ψ₀ harmonic off the limit sheet<br/>blowUp_limit_harmonic"]:::thm
+  edge["Spiral edge of the global flow (T6)<br/>item 2 = L4, open"]:::conj
+  spir["Ψ₀ = 0 on a logarithmic spiral<br/>blowUp_spiral_exists"]:::thm
+  pos["Position of the sheet<br/>outer_side, wake_side"]:::hyp
+  scale["Jump 8/9 at every scale<br/>rescaled_sheet_jump"]:::thm
+  conv["Jump passes to the limit if the one-sided gradients converge<br/>blowUp_jump_of_convergence"]:::thm
+  jump["Jump 8/9 for the limit Ψ₀<br/>blowUp_jump_conjecture"]:::conj
+
+  hyp --> lip
+  lip --> ex
+  ex --> weak
+  weak --> harm
+  weyl --> harm
+  ex --> spir
+  edge --> spir
+  pos --> scale
+  scale --> conv
+  conv -.-> jump
+
+  classDef thm fill:#EAF3DE,stroke:#3B6D11,stroke-width:1px,color:#173404
+  classDef conj fill:#FCEBEB,stroke:#A32D2D,stroke-width:3px,color:#501313
+  classDef hyp fill:#F1EFE8,stroke:#5F5E5A,stroke-width:1px,stroke-dasharray:5 4,color:#2C2C2A
+```
+
+The arrow from the red box into `blowUp_spiral_exists` means that item 2 is a hypothesis
+of that theorem, not a consequence. Harmonicity holds on open sets that the rescaled
+sheets and disc eventually avoid; which sets these are is not proved. The jump for the
+limit needs convergence of the one-sided gradients (non-degeneracy, C¹ convergence up to
+the sheet), which is open.
+
+## 3. The local edge problem
 
 ```mermaid
 flowchart TD
@@ -91,22 +136,22 @@ flowchart TD
   classDef hyp fill:#F1EFE8,stroke:#5F5E5A,stroke-width:1px,stroke-dasharray:5 4,color:#2C2C2A
 ```
 
-The red box is the same as in diagram 1. Nothing here proves it: the local results are
+The red box is item 2 of the conjecture (L4 in diagram 1). Nothing here proves it: the local results are
 statements about the scale-free planar problem and are not connected to the global flow
 by a proved theorem. `no_neutral_modes` is a statement about the linearisation around
 the spiral; its Lean file does not import the spiral.
 
-## 3. The adiabatic law
+## 4. The adiabatic law
 
 ```mermaid
 flowchart TD
-  fo["First-order formula<br/>bracket h + B′K, not derived"]:::hyp
-  lim["Limit B → 0: B′/B³ → −2, M → ½ coth(2πB)<br/>adiabatic_first_order, adiabatic_first_order_M"]:::thm
+  fo["First-order formula from the Plemelj integral<br/>plemeljBase_eq, plemeljFirst_eq"]:::thm
+  lim["Limit B → 0: B′/B³ → −2, M → ½ coth(2πB)<br/>adiabatic_from_plemelj, adiabatic_from_plemelj_M"]:::thm
   int["Integral of the law: 1/B² = 4 ln(ρ/ρ_s)<br/>adiabatic_integral, adiabatic_solution"]:::thm
   coth["coth law = product relation; tanh law has leading term −2B³<br/>coth_law_product, tanhRate_leading"]:::thm
   inner["Inner problem: B′/B³ → −2 far from the edge<br/>adiabatic_inner_conjecture"]:::conj
   betz["Betz sheet, c₁ &lt; ρ &lt; c₂: |B′/B³ + 2| ≤ 12 B²<br/>adiabatic_betz_conjecture"]:::conj
-  ex["Existence of the flow (T9)<br/>open"]:::conj
+  ex["Existence of the flow (L1, T9)<br/>open"]:::conj
 
   fo --> lim
   lim -.-> inner
@@ -119,10 +164,14 @@ flowchart TD
 ```
 
 The two boxes without arrows are proved consistency statements about the law itself;
-they do not depend on the first-order formula.
+they do not depend on the first-order formula. The first-order formula (bracket
+h + B′K) is derived from the Plemelj representation to first order in B′; the terms
+neglected there (B′², B″, the sheet far from the point considered) are not bounded.
 
 ## What is missing
 
-In none of the three diagrams does a solid arrow lead from a green box into a red one.
-The gap is the same everywhere: the existence of the global flow (T9), and the step from
-the local statements at the edge to the sheet of the global flow (T6).
+In none of the four diagrams does a solid arrow lead from a green box into a red one.
+The gap is the four open statements of diagram 1: existence of the global flow (L1, T9),
+Lipschitz regularity up to the edge (L2), the axial momentum balance (L3) and the spiral
+state at the edge (L4, T6). Towards L4 the open step is the jump condition for the
+blow-up limit.
