@@ -116,3 +116,13 @@ import BADE
 #print axioms BADE.BetzCore.toHypotheses
 #print axioms BADE.BADE_of_open_statements
 #print axioms BADE.BADE_conjecture_of_open_statements
+#print axioms BADE.fz_surj
+#print axioms BADE.fz_inj
+#print axioms BADE.fzQ_differentiableOn
+#print axioms BADE.fzQ_bounded
+#print axioms BADE.fzQ_limP
+#print axioms BADE.fzQ_limM
+#print axioms BADE.fzQ_jump
+#print axioms BADE.fzQP_tangent
+#print axioms BADE.fzQM_tangent
+#print axioms BADE.fz_not_tangent

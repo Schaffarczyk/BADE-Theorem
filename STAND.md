@@ -459,3 +459,26 @@ Bewiesen: `BADE_of_open_statements` (L1 ∧ L2 ∧ L3 ∧ L4 ⇒ BADE, dazu Spru
 `REDUCTION.md` fasst das Problem, die vier Aussagen, den Stand zu L4 und drei Fragen an einen Fachmann für freie Ränder auf einer Seite zusammen (Englisch).
 
 Stand: 30 Module, 117 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Gebaut in der Cloud; der Build auf dem Notebook (zusammen mit Nachtrag 17) steht noch aus.
+
+## Nachtrag 12.12.2026 (19): Die eingefrorene Spirale – Plemelj-Sprung und der Faktor h(κ) (`BADE/FrozenSpiral.lean`, kein `sorry`)
+
+Frage: Lässt sich die Herleitung des adiabatischen Gesetzes aus der Plemelj-Darstellung formalisieren? Antwort: in Stufen. Stufe 1 (dieser Nachtrag): Drehrate B > 0 eingefroren. Stufe 2: Identifikation mit dem Cauchy-Integral. Stufe 3: langsam veränderliches B nur als bedingter Satz mit benannter Restvoraussetzung. Die Restabschätzung selbst ist offen. Mathlib enthält weder den Satz von Sokhotski–Plemelj noch Cauchy-Hauptwerte; Stufe 1 braucht beides nicht, weil die Randwerte direkt berechnet werden.
+
+Bezeichnungen wie in `Adiabatic.lean`: a = 1 − iB, κ = 2B/a, h(κ) = 1/(1 − e^(−2πκ)). Schicht z(ξ) = e^(aξ). Unbekannte Q = q² (q = u − iv). Tangentialbedingung und Bernoulli schreiben den Sprung Q₊ − Q₋ = λ² (ā/a) e^(2iBξ) vor.
+
+### Bewiesen
+
+- `fz_surj`, `fz_inj`, `fz_mem_domain`: u ↦ e^(au) bildet den Streifen 0 < Im u < 2π/(1 + B²) bijektiv auf die Ebene ohne Spirale und Kante ab.
+- `fzQ_differentiableOn`, `fzQ_bounded`: Q = λ² (ā/a) h(κ) z^(iκ), Schnitt längs der Spirale, ist abseits der Spirale holomorph und beschränkt.
+- `fzQ_limP`, `fzQ_limM`: die einseitigen Grenzwerte längs der Normalen existieren, Q₋ = Q₊ e^(−2πκ).
+- `fzQ_jump`: Q₊ − Q₋ ist genau der vorgeschriebene Sprung. Daher kommt der Faktor h(κ).
+- `fzQP_tangent`, `fzQM_tangent`: Q₊ T/T̄ = λ² h(κ), Q₋ T/T̄ = λ² (h(κ) − 1), T = z′(ξ). Für tangentiale Geschwindigkeiten also M + ½ = h(κ).
+- `adH_kappa_im_neg`, `fz_not_tangent`: für 0 < B < 1/2 ist das eingefrorene Feld nicht tangential; der Defekt λ² Im h(κ) < 0 ist der Term, den B′K in der Formel erster Ordnung aufheben muss (`adRate`).
+
+### Nicht bewiesen
+
+- Dass Q das Cauchy-Integral seines Sprungs ist (Eindeutigkeit bis auf eine Konstante): Stufe 2.
+- Der Mehrskalenschritt zu langsam veränderlichem B (Term B′K) und dessen Fehlerschranke: Stufen 3 und 4.
+- Die Rekonstruktion folgt `Adiabatic.lean`; die Notiz `BetzVortexSheet` lag bei der Formalisierung nicht vor.
+
+Stand: 31 Module, 127 Einträge in `Axioms.lean`. Gebaut in der Cloud mit Lean 4.35.0 und Mathlib v4.35.0; der Build auf dem Notebook steht noch aus.

@@ -109,6 +109,15 @@ Not proved: the derivation of the first-order formula from the integral represen
 of the inner problem (a multiple-scale expansion without an error bound), and the
 correction constant c.
 
+Stage 1 of that derivation is proved in `BADE/FrozenSpiral.lean` (no `sorry`): for a
+frozen turning rate B > 0 the field Q = q² = λ² (ā/a) h(κ) z^{iκ}, with the branch cut
+along the spiral, is holomorphic and bounded off the spiral, its one-sided limits on the
+sheet exist, and their difference is exactly the jump prescribed by tangency and
+Bernoulli (the Plemelj jump; this is where h(κ) = 1/(1 − e^{−2πκ}) comes from). On the
+sheet Q₊ T/T̄ = λ² h(κ), and for 0 < B < 1/2 the frozen field is not tangent: the defect
+λ² Im h(κ) ≠ 0 is what the B′ term of the first-order formula cancels. Not proved: that
+Q is the Cauchy integral of its jump (stage 2) and the multiple-scale step (stage 3).
+
 ## Addendum: blow-up limits of the global stream function (`BADE/GlobalBlowUp.lean`)
 
 First step of the global part of T6: compactness of the rescalings at the edge, on the
