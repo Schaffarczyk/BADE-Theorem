@@ -10,7 +10,7 @@ the flow at the disc edge.
 contains the proved parts, a precise formal statement of the conjecture, and one
 theorem that reduces the conjecture to an explicit list of named hypotheses.
 
-Lean 4.35.0, Mathlib v4.35.0. The library `BADE` contains no `sorry`; all 92
+Lean 4.35.0, Mathlib v4.35.0. The library `BADE` contains no `sorry`; all 117
 checked results depend only on the standard axioms `propext`,
 `Classical.choice`, `Quot.sound` (`Axioms.lean`).
 
@@ -146,8 +146,8 @@ Proved (no `sorry`):
   the rescaled sheets and disc eventually avoid. Ψ₀ is weakly harmonic off the limit
   sheet.
 
-Not proved: Weyl's lemma (weakly harmonic and continuous implies harmonic; classical, not in
-Mathlib v4.35.0); the jump condition 8/9 for Ψ₀ across the limit sheet; that the limit
+Weyl's lemma (weakly harmonic and continuous implies harmonic) is proved in
+`BADE/Weyl.lean`, see below. Not proved: the jump condition 8/9 for Ψ₀ across the limit sheet; that the limit
 sheet is a logarithmic spiral; independence of the subsequence.
 
 ## Addendum: the zero set of a blow-up limit (`BADE/BlowUpSpiral.lean`)
@@ -168,6 +168,26 @@ This links item 2 to the planar limit problem; it does not prove item 2. Not pro
 jump condition 8/9 for Ψ₀ across the spiral, that Ψ₀ vanishes only on the spiral, and
 weak harmonicity on the whole complement of the spiral.
 
+## Addendum: Weyl's lemma and harmonic blow-up limits (`BADE/Weyl.lean`)
+
+Mathlib v4.35.0 has no Weyl lemma; it is proved here for the plane, by mollification and
+the Poisson formula.
+
+Proved (no `sorry`):
+
+* `weyl_lemma`: if U is an open subset of the plane, f is continuous on the plane and
+  ∫ f Δφ = 0 for every C² test function φ with compact support in U, then f is harmonic on
+  U (Mathlib's `HarmonicOnNhd`, read on ℂ).
+* `weyl_lemma_analyticAt`: under the same hypotheses f is real-analytic on U.
+* `poisson_of_weak`: such an f is given by its Poisson integral on every closed disc in U.
+* `blowUp_limit_harmonic`, `blowUp_exists_harmonic`: a continuous blow-up limit Ψ₀ is
+  harmonic, not only weakly harmonic, on every open set U that the rescaled sheets and
+  disc eventually avoid; such limits exist along a subsequence of every ρₙ → 0⁺.
+
+Not proved: any statement about Ψ₀ at the limit sheet itself (jump condition 8/9), the
+shape of the limit sheet, and which open sets are avoided (this is a hypothesis on U).
+Continuity of f is assumed on the whole plane, which is enough for Ψ₀.
+
 A map of all results and their dependencies (green: theorem, red: conjecture, grey:
 hypothesis) is in [`DEPENDENCIES.md`](DEPENDENCIES.md).
 
@@ -175,8 +195,8 @@ hypothesis) is in [`DEPENDENCIES.md`](DEPENDENCIES.md).
 
 * Existence of the global flow (T9). This is an open research problem.
 * Item 2 for the global flow (T6): the jump condition for a blow-up limit
-  (existence and weak harmonicity off the limit sheet are proved), the shape of the sheet of a limit, and independence of the limit of the
-  sequence. The spiral cannot be an energy minimiser, so the standard theory of
+  (existence and harmonicity off the limit sheet are proved), the shape of the sheet
+  of a limit, and independence of the limit of the sequence. The spiral cannot be an energy minimiser, so the standard theory of
   free boundaries does not apply directly.
 * The hypotheses of `BADEHypotheses`: position of the sheet, speed bound,
   existence of a stream function, parallel-jet behaviour of the far wake, the
@@ -184,7 +204,7 @@ hypothesis) is in [`DEPENDENCIES.md`](DEPENDENCIES.md).
 
 ## Contents
 
-* `BADE/` – the library (25 modules, about 6100 lines), `BADE.lean` – its root.
+* `BADE/` – the library (28 modules, about 7700 lines), `BADE.lean` – its root.
 * `Axioms.lean` – `#print axioms` for the main results.
 * `DEPENDENCIES.md` – diagrams of the theorems, conjectures and hypotheses and how
   they depend on each other.

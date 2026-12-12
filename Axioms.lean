@@ -110,3 +110,9 @@ import BADE
 #print axioms BADE.blowUp_zero_on_spiral
 #print axioms BADE.exists_phase_subseq
 #print axioms BADE.blowUp_spiral_exists
+#print axioms BADE.poisson_of_weak
+#print axioms BADE.weyl_lemma_complex
+#print axioms BADE.weyl_lemma
+#print axioms BADE.weyl_lemma_analyticAt
+#print axioms BADE.blowUp_limit_harmonic
+#print axioms BADE.blowUp_exists_harmonic

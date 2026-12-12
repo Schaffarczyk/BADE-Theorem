@@ -423,3 +423,18 @@ Dritter Punkt aus „Rest von T7“. BADE 2 (`SchmidtSparenbergEdge`) ist hier V
 Damit ist BADE 2 mit dem ebenen Grenzproblem verbunden. Nicht bewiesen: BADE 2 selbst; die Sprungbedingung 8/9 für Ψ₀ an der Spirale; dass Ψ₀ nur auf der Spirale verschwindet; schwache Harmonizität auf dem ganzen Komplement der Spirale (die Voraussetzung über gemiedene offene Mengen folgt hier nicht aus BADE 2, weil die Schicht für große Parameter in die Nähe der Kante zurückkehren könnte).
 
 Stand: 28 Module, 111 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Gebaut in der Cloud mit Lean 4.35.0 und Mathlib v4.35.0. Der vollständige Build auf dem Notebook (`build-pruefen.bat`) ist am 09.12.2026 ohne Fehler gelaufen.
+
+## Nachtrag 12.12.2026 (20): Weylsches Lemma und harmonische Blow-up-Grenzwerte (`BADE/Weyl.lean`, kein `sorry`)
+
+Schließt die in Nachtrag 15 offen gelassene Lücke „stetig und schwach harmonisch ⇒ harmonisch“. Mathlib v4.35.0 enthält das Weylsche Lemma nicht; es ist hier für die Ebene bewiesen. (Die Nummern 17 bis 19 gehören zu den Branches `blowup-jump` und `claude/project-thread-4zxjgu`, die noch nicht in `main` sind.)
+
+- `lap_comp_equivRealProd`, `integral_mul_laplacian_eq_zero`: Übertragung von ℝ × ℝ nach ℂ; der Koordinaten-Laplace `lap` ist dort der Laplace-Operator Δ von Mathlib.
+- `laplacian_convolution`, `laplacian_mollify_eq_zero`: Glättung gₙ = g ⋆ φₙ; Δgₙ(x) = ∫ g(t) (Δφₙ)(x − t) dt, also Δgₙ = 0 überall dort, wo die Kugel vom Radius 1/(n+1) um x in der offenen Menge liegt.
+- `poisson_of_weak`: die Poisson-Formel gilt für gₙ und geht mit n → ∞ auf g über (dominierte Konvergenz auf dem Kreis).
+- `harmonicAt_of_poisson`: das Poisson-Integral einer stetigen Funktion ist Realteil einer analytischen Funktion, also harmonisch.
+- `weyl_lemma`: ist U offen, f stetig und ∫ f Δφ = 0 für jede C²-Testfunktion φ mit kompaktem Träger in U, so ist f auf U harmonisch (`HarmonicOnNhd` aus Mathlib). `weyl_lemma_analyticAt`: f ist dann auf U reell-analytisch.
+- `blowUp_limit_harmonic`, `blowUp_exists_harmonic`: ein Blow-up-Grenzwert Ψ₀ ist auf jeder offenen Menge U harmonisch, die von den reskalierten Schichten und der reskalierten Scheibe schließlich gemieden wird.
+
+Vorausgesetzt ist die Stetigkeit von f auf der ganzen Ebene; für Ψ₀ (Lipschitz-stetig) reicht das. Nicht bewiesen: das Verhalten von Ψ₀ an der Grenzschicht selbst (Sprungbedingung 8/9); die Gestalt der Grenzschicht; welche offenen Mengen gemieden werden (das bleibt Voraussetzung an U).
+
+Stand: 29 Module (mit der Wurzel `BADE.lean`), 117 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Gebaut auf dem Notebook mit Lean 4.35.0 und Mathlib v4.35.0 (`lake build` und `Axioms.lean`, 12.12.2026); `build-pruefen.bat` selbst ist für diesen Stand noch nicht gelaufen.
