@@ -30,7 +30,7 @@ flowchart TD
   psij["Jump of |∇ψ|² = (8/9) r²<br/>sheet_jump_psi"]:::thm
 
   cond["BADE_conditional<br/>items 1, 3, 4 for a given flow"]:::thm
-  open["Open statements L1–L4<br/>existence, Lipschitz at the edge,<br/>axial momentum, spiral edge (item 2)"]:::conj
+  lfour["Open statements L1–L4<br/>existence, Lipschitz at the edge,<br/>axial momentum, spiral edge (item 2)"]:::conj
   red["BADE_of_open_statements<br/>conjecture follows from L1, L2, L3, L4"]:::thm
   bade["BADE conjecture<br/>open: L1–L4"]:::conj
 
@@ -48,7 +48,7 @@ flowchart TD
   gam --> cond
   wake --> cond
   cond --> red
-  open --> red
+  lfour --> red
   red --> bade
 
   classDef thm fill:#EAF3DE,stroke:#3B6D11,stroke-width:1px,color:#173404
