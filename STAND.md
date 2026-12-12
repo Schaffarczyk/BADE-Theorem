@@ -526,3 +526,5 @@ Nicht bewiesen: die Produktschranke selbst, also eine Monotonieformel vom Typ Al
 Zur Zählung: gezählt sind die Module, die `BADE.lean` importiert (ohne `BADE.lean` selbst und ohne die drei `…Statement.lean`-Dateien). Vor diesem Nachtrag waren das 31; die Angabe „32 Module“ in Nachtrag 20 war um eins zu hoch.
 
 Stand: 32 Module, 139 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Auf dem Notebook sind am 12.12.2026 `lake build`, `Axioms.lean` und danach `build-pruefen.bat` ohne Fehler gelaufen (alle 32 Module EXIT 0, BUILD_EXIT=0, AXIOMS_EXIT=0, `sorry` nur an den vier vorgesehenen Stellen), auf dem Arbeitszweig, vor dem Zusammenführen mit `main`.
+
+Version 0.7.0: `CITATION.cff` trägt die Version 0.7.0 und erwähnt `SpeedBound`; `DEPENDENCIES.md` zeigt in Diagramm 1 die Rückführung der Geschwindigkeitsschranke (gestrichelter Pfeil, weil Produkt- und Druckschranke unbewiesen sind). Das Release v0.7.0 wird erst nach dem Zusammenführen dieses Standes mit `main` angelegt.

@@ -1,7 +1,7 @@
 # BADE – theorems, conjectures and their dependencies
 
 Four diagrams: the global flow up to the BADE conjecture, the blow-up limits at the edge
-of the global flow, the local edge problem, and the adiabatic law. State of v0.6.1.
+of the global flow, the local edge problem, and the adiabatic law. State of v0.7.0.
 
 Legend
 
@@ -22,12 +22,14 @@ flowchart TD
   spd["Speed bound M<br/>sheet_speed, edge_speed"]:::hyp
   psi["Stream function exists<br/>IsStreamFunction"]:::hyp
   far["Parallel jet, axial momentum<br/>far_wake, froude"]:::hyp
+  prod["Product bound V⁺V⁻ ≤ P on the sheet,<br/>or pressure bounded below"]:::hyp
 
   jump["Jump 8/9 on the sheet (T1)<br/>sheet_jump_betz_of_position"]:::thm
   gam["Bounds on the sheet strength (T2)<br/>gamma_bounds_betz"]:::thm
   wake["Far wake: r_w = √2, u_w = 1/3 (T7, T8)<br/>betz_far_wake_of_flow"]:::thm
   cp["BadeCp: c_P = 4 b ψ_e<br/>PowerCoefficient"]:::thm
   psij["Jump of |∇ψ|² = (8/9) r²<br/>sheet_jump_psi"]:::thm
+  sb["Speed bound from product or pressure bound<br/>sheet_speed_of_product, speedBound_of_pressure"]:::thm
 
   cond["BADE_conditional<br/>items 1, 3, 4 for a given flow"]:::thm
   lfour["Open statements L1–L4<br/>existence, Lipschitz at the edge,<br/>axial momentum, spiral edge (item 2)"]:::conj
@@ -38,6 +40,10 @@ flowchart TD
   pos --> jump
   jump --> gam
   spd --> gam
+  prod --> sb
+  pos --> sb
+  bern --> sb
+  sb -.-> spd
   bern --> wake
   psi --> wake
   far --> wake
@@ -65,6 +71,12 @@ hypotheses of `BADE_conditional` are split into existence (L1) and three stateme
 about every solution (L2 Lipschitz regularity up to the edge, L3 the axial momentum
 balance, L4 the spiral state at the edge). The grey boxes above are what L1–L3 have to
 deliver; L4 is item 2 of the conjecture.
+
+`SpeedBound.lean` reduces the speed bound: with the position of the sheet, a bound P on
+the product of the two speeds on the sheet gives both speeds at most √(P + 8/9), and a
+speed bound on the sheet and near the edge exists if and only if the pressure is bounded
+below there. The arrow into "Speed bound M" is dashed because the product bound and the
+pressure bound are themselves unproved, and the product bound concerns only the sheet.
 
 ## 2. The edge of the global flow: blow-up limits
 

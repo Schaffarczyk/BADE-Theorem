@@ -35,7 +35,10 @@ abstract: >-
   collects the results on a given flow under an explicit list of named hypotheses, and
   the reduction theorem BADE_of_open_statements derives the conjecture from four open
   statements: existence (L1), Lipschitz regularity up to the edge (L2), the axial
-  momentum balance (L3) and the spiral state at the edge (L4). Open: these four
+  momentum balance (L3) and the spiral state at the edge (L4). The speed bound L2 is
+  reduced further (SpeedBound): a bound on the product of the two speeds on the sheet
+  suffices there, because of the jump 8/9, and a speed bound exists if and only if the
+  pressure is bounded below; neither bound is proved. Open: these four
   statements. The Lean code was generated with
   the AI assistant Claude (Anthropic) and is verified by the Lean kernel.
 authors:
@@ -43,7 +46,7 @@ authors:
     given-names: Alois Peter
     orcid: "https://orcid.org/0000-0002-9357-3232"
     affiliation: "University of Applied Sciences Kiel"
-version: 0.6.1
+version: 0.7.0
 doi: 10.5281/zenodo.24775307
 date-released: 2026-12-12
 license: Apache-2.0
