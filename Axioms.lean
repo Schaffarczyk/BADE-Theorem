@@ -129,3 +129,12 @@ import BADE
 #print axioms BADE.weyl_lemma_analyticAt
 #print axioms BADE.blowUp_limit_harmonic
 #print axioms BADE.blowUp_exists_harmonic
+#print axioms BADE.speeds_le_of_product
+#print axioms BADE.IsBetzFlow.sheet_speed_of_product
+#print axioms BADE.product_le_of_sheet_speed
+#print axioms BADE.IsBetzFlow.sheet_speed_of_pressure
+#print axioms BADE.IsBetzFlow.speed_of_pressure
+#print axioms BADE.IsBetzFlow.speedBound_of_pressure
+#print axioms BADE.IsBetzFlow.pressure_ge_of_speed
+#print axioms BADE.IsBetzFlow.pSheet_ge_of_speed
+#print axioms BADE.IsBetzFlow.exists_speedBound_iff_pressure
