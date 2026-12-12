@@ -481,4 +481,4 @@ Damit ist der in Nachtrag 13 als „nicht bewiesen“ geführte Schritt von der 
 
 Dass die in der ersten Ordnung vernachlässigten Terme (B′², B″, die Schicht fern von ζ₀) klein sind (Mehrskalenentwicklung ohne Fehlerschranke, Stufe 4); dass die Drehung des Weges die richtige Regularisierung für die wirkliche Schicht ist; welche Seite der Schicht die Gerade Im v = −π liefert, ist nur numerisch geprüft (sie liefert h, die Gerade Im v = +π liefert h − 1). Die Vermutungen in `AdiabaticStatement.lean` bleiben unverändert.
 
-Stand: 31 Module, 124 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Die neue Datei wurde in der Cloud gegen die benötigten Mathlib-Module geprüft; der vollständige Build auf dem Notebook steht noch aus.
+Stand: 31 Module, 124 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Der vollständige Build auf dem Notebook (`build-pruefen.bat`) ist am 12.12.2026 ohne Fehler gelaufen (alle Module EXIT 0, BUILD_EXIT=0, AXIOMS_EXIT=0, `sorry` nur an den vier vorgesehenen Stellen); damit ist auch der Notebook-Build der Nachträge 17 und 18 erledigt.
