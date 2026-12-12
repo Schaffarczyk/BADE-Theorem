@@ -509,3 +509,20 @@ Version 0.6.1: Das Release v0.6.0 wurde auf dem Stand von `main` vor diesem Nach
 ## Nachtrag 12.12.2026 (22): `DEPENDENCIES.md` auf den Stand v0.6.1 gebracht (kein Lean-Code)
 
 Die Diagramme zeigten noch v0.3.0. Neu: in Diagramm 1 der Reduktionssatz `BADE_of_open_statements` mit den vier offenen Aussagen L1–L4 anstelle von `BADE_reduction`; ein neues Diagramm 2 für die Blow-up-Grenzwerte an der Kante der globalen Strömung (Lipschitz-Schranke, Existenz, schwache Harmonizität, Weylsches Lemma, Harmonizität, Nullstellen auf der Spirale unter BADE 2, Sprung auf jeder Skala, Vermutung für den Sprung im Grenzwert); im Diagramm zum adiabatischen Gesetz ist die Formel erster Ordnung nicht mehr Voraussetzung, sondern aus der Plemelj-Darstellung hergeleitet (erste Ordnung in B′, ohne Fehlerschranke). Das A3-Poster (Artifact „BADE – Abhängigkeitsposter DIN A3“) ist entsprechend erneuert.
+
+## Nachtrag 12.12.2026 (23): Geschwindigkeitsschranke L2 – Produktschranke und Druckschranke (`BADE/SpeedBound.lean`, kein `sorry`)
+
+Die offene Aussage L2 verlangt eine Schranke M der Geschwindigkeit auf der Schicht und nahe der Kante (`SpeedBound F M δ`). Sie ist hier nicht bewiesen, sondern auf schwächere oder gleichwertige Eingaben zurückgeführt. Vorausgesetzt sind jeweils `IsBetzFlow` und, soweit nötig, die Lage der Schicht (`outer_side`, `wake_side`).
+
+- `speeds_le_of_product`: aus a² − b² = 8/9 und ab ≤ P folgt b ≤ √P und a ≤ √(P + 8/9) (allgemein für einen Sprung J ≥ 0: `speeds_le_of_product_jump`).
+- `IsBetzFlow.sheet_speed_of_product`: ist das Produkt |v⁺| |v⁻| auf der Schicht höchstens P, so sind beide Geschwindigkeiten dort höchstens √(P + 8/9). `product_le_of_sheet_speed`: umgekehrt gibt die Schranke M die Produktschranke M².
+- `IsBetzFlow.sheet_speed_sq_plus`, `IsBetzFlow.sheet_speed_sq_minus`: auf der Schicht ist |v⁺|² = 1 − 2p und |v⁻|² = 1/9 − 2p. `IsBetzFlow.sheet_speed_of_pressure`: aus p ≥ p_min folgt |v⁺| ≤ √(1 − 2p_min) und |v⁻| ≤ √(1/9 − 2p_min).
+- `IsBetzFlow.speed_of_pressure`: dieselbe Schranke √(1 − 2p_min) in jedem Punkt der Strömung, der mit der Anströmung verbunden ist oder hinter der Scheibe liegt.
+- `IsBetzFlow.speedBound_of_pressure`: p ≥ p_min auf der Schicht und im Abstand < δ von der Kante gibt `SpeedBound F (√(1 − 2p_min)) δ`, wenn dort jeder Punkt der Strömung von einer der beiden Arten ist. p_min < 1/2 muss nicht vorausgesetzt werden; aus |v⁻|² ≥ 0 folgt p_min ≤ 1/18.
+- `IsBetzFlow.pressure_ge_of_speed`, `IsBetzFlow.pSheet_ge_of_speed`: umgekehrt gibt |v| ≤ M die Druckschranke p ≥ 1/18 − M²/2. Zusammengefasst in `IsBetzFlow.exists_speedBound_iff_pressure`: unter denselben Voraussetzungen gibt es genau dann eine Geschwindigkeitsschranke, wenn der Druck auf der Schicht und nahe der Kante nach unten beschränkt ist („kein unendlicher Sog“).
+
+Nicht bewiesen: die Produktschranke selbst, also eine Monotonieformel vom Typ Alt–Caffarelli–Friedman für die beiden Phasen (ψ − ψ_e)^± bis an die Kante; eine untere Schranke für den Druck; dass nahe der Kante jeder Punkt der Strömung mit der Anströmung verbunden ist oder hinter der Scheibe liegt (hier Voraussetzung). Die Produktschranke betrifft nur die Schicht, nicht die Strömung nahe der Kante. L2 bleibt offen. In `REDUCTION.md` ist Frage 1 (L2) entsprechend ergänzt.
+
+Zur Zählung: gezählt sind die Module, die `BADE.lean` importiert (ohne `BADE.lean` selbst und ohne die drei `…Statement.lean`-Dateien). Vor diesem Nachtrag waren das 31; die Angabe „32 Module“ in Nachtrag 20 war um eins zu hoch.
+
+Stand: 32 Module, 139 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Auf dem Notebook sind am 12.12.2026 `lake build`, `Axioms.lean` und danach `build-pruefen.bat` ohne Fehler gelaufen (alle 32 Module EXIT 0, BUILD_EXIT=0, AXIOMS_EXIT=0, `sorry` nur an den vier vorgesehenen Stellen), auf dem Arbeitszweig, vor dem Zusammenführen mit `main`.
