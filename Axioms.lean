@@ -91,6 +91,13 @@ import BADE
 #print axioms BADE.hasDerivAt_adH'
 #print axioms BADE.adiabatic_first_order
 #print axioms BADE.adiabatic_first_order_M
+#print axioms BADE.integral_exp_div_one_add_exp
+#print axioms BADE.plemelj_integrand_eq
+#print axioms BADE.plemelj_hasDerivAt
+#print axioms BADE.plemeljBase_eq
+#print axioms BADE.plemeljFirst_eq
+#print axioms BADE.adiabatic_from_plemelj
+#print axioms BADE.adiabatic_from_plemelj_M
 #print axioms BADE.abs_sub_le_of_deriv_off_countable
 #print axioms BADE.psi_lipschitz_box
 #print axioms BADE.psi_edge
@@ -110,6 +117,12 @@ import BADE
 #print axioms BADE.blowUp_zero_on_spiral
 #print axioms BADE.exists_phase_subseq
 #print axioms BADE.blowUp_spiral_exists
+#print axioms BADE.psiGradSq_rescPsi
+#print axioms BADE.rescaled_sheet_jump
+#print axioms BADE.blowUp_jump_of_convergence
+#print axioms BADE.BetzCore.toHypotheses
+#print axioms BADE.BADE_of_open_statements
+#print axioms BADE.BADE_conjecture_of_open_statements
 #print axioms BADE.poisson_of_weak
 #print axioms BADE.weyl_lemma_complex
 #print axioms BADE.weyl_lemma
