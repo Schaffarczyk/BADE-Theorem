@@ -10,7 +10,7 @@ the flow at the disc edge.
 contains the proved parts, a precise formal statement of the conjecture, and one
 theorem that reduces the conjecture to an explicit list of named hypotheses.
 
-Lean 4.35.0, Mathlib v4.35.0. The library `BADE` contains no `sorry`; all 139
+Lean 4.35.0, Mathlib v4.35.0. The library `BADE` contains no `sorry`; all 163
 checked results depend only on the standard axioms `propext`,
 `Classical.choice`, `Quot.sound` (`Axioms.lean`).
 
@@ -268,6 +268,47 @@ for the pressure; that every fluid point near the edge is connected to upstream 
 or lies behind the disc (a hypothesis here). The product bound concerns the sheet only, not
 the fluid near the edge. L2 remains open.
 
+## Addendum: mean speed, sheet strength without a speed bound, and the edge on an annulus (`BADE/TransitTime.lean`)
+
+Consequences of the jump |v⁺|² − |v⁻|² = 8/9 on the sheet that need no speed bound M, and a
+finite-range form L4E of the edge statement BADE 2. "Position of the sheet" again stands for
+`outer_side` and `wake_side`.
+
+Proved (no `sorry`):
+
+* `betz_jump_algebra`: for a, b ≥ 0 with a² − b² = 8/9: (a + b)/2 ≥ √2/3,
+  (a − b)(a + b)/2 = 4/9 and a − b ≤ 2√2/3 (general J > 0: `sqrt_le_of_sq_sub_sq`,
+  `mean_ge_of_sq_sub_sq`, `sub_mul_mean_of_sq_sub_sq`, `sub_le_sqrt_of_sq_sub_sq`).
+* `Flow.meanSpeed_ge_of_jump`, `IsBetzFlow.meanSpeed_ge`: the mean speed
+  (|v⁺| + |v⁻|)/2 on the sheet is at least √2/3 – it never stagnates. No speed bound.
+* `CoDirectionalOnSheet F` (a hypothesis, not proved for any flow): at every sheet point
+  v⁻ = c v⁺ with c ≥ 0. `IsBetzFlow` only makes both velocities tangent to the sheet.
+  Under it, `Flow.gamma_of_jump_coDirectional`: γ = |v⁺| − |v⁻|, γ · mean = 4/9,
+  γ ≤ 2√2/3.
+* `IsBetzFlow.boundedStrength_of_coDirectional`: a Betz flow with the position of the sheet
+  and co-directional one-sided velocities satisfies BADE 1 (`BoundedStrength`) with the
+  constant 2√2/3, without a speed bound. The lower bound γ ≥ 4/(9M) still needs M.
+* `IsBetzFlow.integral_gamma_eq`, `IsBetzFlow.integral_gamma_le`: for 0 < a ≤ b in the sheet
+  parameter, ∫ₐᵇ γ ds = (4/9) ∫ₐᵇ ds/mean and ∫ₐᵇ γ ds ≤ (2√2/3)(b − a). The sheet
+  parameter s is not required to be arclength (`FlowDefs.lean`); only if it is, this reads
+  "vortex mass = 4/9 × transit time". That reading is a remark, not a theorem.
+* `L4E F ρ₀ δ ε`, `SpiralEdgeOnAnnulus`: the spiral law |θ + σ ln ρ − c| ≤ ε at every sheet
+  point with ρ₀ ≤ ρ ≤ δ – what a numerical computation, which never reaches ρ = 0, can test.
+  `spiralEdge_param_of_schmidtSparenberg`: BADE 2 gives the law with error ε for parameters
+  0 < s < η (the limit in BADE 2 is in s, not in ρ). With the hypothesis `EdgeOnlyAtStart`
+  (the sheet comes near the edge only at s → 0; `IsBetzFlow.edgeOnlyAtStart` derives it from
+  `IsBetzFlow` if no sheet point with s > 0 is the edge point),
+  `spiralEdge_annulus_of_schmidtSparenberg` and `L4E_of_schmidtSparenberg`: BADE 2 implies,
+  for every ε > 0, L4E on every annulus ρ₀ ≤ ρ ≤ δ for some δ > 0.
+  `SpiralEdgeOnAnnulus.winding`: two sheet points in the annulus satisfy
+  |(θ₁ − θ₂) + σ (ln ρ₁ − ln ρ₂)| ≤ 2ε (winding count).
+
+Not proved: L4E for the real flow (it is a consequence of the open statement L4, not a
+replacement for it in the reduction theorem); co-directionality; finite length of the sheet
+near the edge. L4E gives no bound on the arclength in the annulus: closeness of the angle to
+the spiral law is a C⁰ statement and does not control the length of the curve. L1–L4 are
+unchanged. The BADE conjecture remains unproved.
+
 A map of all results and their dependencies (green: theorem, red: conjecture, grey:
 hypothesis) is in [`DEPENDENCIES.md`](DEPENDENCIES.md).
 
@@ -285,7 +326,7 @@ hypothesis) is in [`DEPENDENCIES.md`](DEPENDENCIES.md).
 
 ## Contents
 
-* `BADE/` – the library (32 modules, about 9200 lines), `BADE.lean` – its root.
+* `BADE/` – the library (33 modules, about 9600 lines), `BADE.lean` – its root.
 * `Axioms.lean` – `#print axioms` for the main results.
 * `DEPENDENCIES.md` – diagrams of the theorems, conjectures and hypotheses and how
   they depend on each other.

@@ -30,3 +30,4 @@ import BADE.BlowUpJump
 import BADE.Reduction
 import BADE.SpeedBound
 import BADE.Weyl
+import BADE.TransitTime
