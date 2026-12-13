@@ -548,4 +548,4 @@ Bewiesen:
 
 Nicht bewiesen: L4E für die gesuchte Strömung (es folgt aus der offenen Aussage L4 und ersetzt sie im Reduktionssatz nicht); die Gleichrichtung `CoDirectionalOnSheet`; eine endliche Länge der Schicht nahe der Kante. Aus L4E folgt keine Schranke für die Bogenlänge im Kreisring: die Nähe des Winkels zum Spiralgesetz ist eine C⁰-Aussage und kontrolliert die Länge der Kurve nicht (sie kann um die Spirale oszillieren). Auch die Formel ds/dρ = √(1 + B⁻²) gilt nur für die exakte Spirale und ist hier nicht verwendet. L1–L4 sind unverändert. Die BADE-Vermutung bleibt unbewiesen.
 
-Stand: 33 Module, 163 Einträge in `Axioms.lean`, nur die drei Standardaxiome. `CITATION.cff` ist nicht geändert.
+Stand: 33 Module, 163 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Version 0.8.0: `CITATION.cff` trägt die Version 0.8.0 und erwähnt `TransitTime`. Das Release v0.8.0 wird erst nach dem Zusammenführen dieses Standes mit `main` angelegt.

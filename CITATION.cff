@@ -38,7 +38,11 @@ abstract: >-
   momentum balance (L3) and the spiral state at the edge (L4). The speed bound L2 is
   reduced further (SpeedBound): a bound on the product of the two speeds on the sheet
   suffices there, because of the jump 8/9, and a speed bound exists if and only if the
-  pressure is bounded below; neither bound is proved. Open: these four
+  pressure is bounded below; neither bound is proved. From the jump 8/9 alone the mean
+  speed on the sheet is at least sqrt(2)/3, and if the two one-sided velocities are
+  co-directional (a named hypothesis) the sheet strength is at most 2 sqrt(2)/3, so
+  that item (1) no longer needs a speed bound (TransitTime); a finite-range version
+  of the spiral edge statement on an annulus around the edge follows from L4. Open: these four
   statements. The Lean code was generated with
   the AI assistant Claude (Anthropic) and is verified by the Lean kernel.
 authors:
@@ -46,9 +50,9 @@ authors:
     given-names: Alois Peter
     orcid: "https://orcid.org/0000-0002-9357-3232"
     affiliation: "University of Applied Sciences Kiel"
-version: 0.7.0
+version: 0.8.0
 doi: 10.5281/zenodo.24775307
-date-released: 2026-12-12
+date-released: 2026-12-13
 license: Apache-2.0
 repository-code: "https://github.com/Schaffarczyk/BADE-Theorem"
 keywords:
