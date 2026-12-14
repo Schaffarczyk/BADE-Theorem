@@ -10,7 +10,7 @@ the flow at the disc edge.
 contains the proved parts, a precise formal statement of the conjecture, and one
 theorem that reduces the conjecture to an explicit list of named hypotheses.
 
-Lean 4.35.0, Mathlib v4.35.0. The library `BADE` contains no `sorry`; all 171
+Lean 4.35.0, Mathlib v4.35.0. The library `BADE` contains no `sorry`; all 204
 checked results depend only on the standard axioms `propext`,
 `Classical.choice`, `Quot.sound` (`Axioms.lean`).
 
@@ -268,11 +268,22 @@ for the pressure; that every fluid point near the edge is connected to upstream 
 or lies behind the disc (a hypothesis here). The product bound concerns the sheet only, not
 the fluid near the edge. L2 remains open.
 
-## Addendum: mean speed, sheet strength without a speed bound, and the edge on an annulus (`BADE/TransitTime.lean`)
+## Addendum: mean speed, sheet strength under co-directionality, and the edge on an annulus (`BADE/TransitTime.lean`)
 
 Consequences of the jump |v⁺|² − |v⁻|² = 8/9 on the sheet that need no speed bound M, and a
 finite-range form L4E of the edge statement BADE 2. "Position of the sheet" again stands for
 `outer_side` and `wake_side`.
+
+**Restriction (v0.9.1).** The bound γ ≤ 2√2/3 below rests on the hypothesis
+`CoDirectionalOnSheet` (wake-side velocity a non-negative multiple of the outer one). That
+hypothesis is expected to hold only outside the stagnation point of the wake-side flow on the
+sheet and to fail in the edge state: in the Schmidt–Sparenberg spiral the wake-side velocity
+on the sheet is −e^(−π) times the outer one, and numerical evidence (manuscript in
+preparation) shows one wake-side stagnation point on the sheet, with the one-sided velocities
+co-directional on one side of it and opposed on the other. So
+`boundedStrength_of_coDirectional` does not apply to the conjectured flow near the edge, and
+item (1) is not obtained from it. Where the velocities are opposed, γ > 2√2/3; see the
+addendum on `CounterFlow.lean` below.
 
 Proved (no `sorry`):
 
@@ -286,8 +297,9 @@ Proved (no `sorry`):
   Under it, `Flow.gamma_of_jump_coDirectional`: γ = |v⁺| − |v⁻|, γ · mean = 4/9,
   γ ≤ 2√2/3.
 * `IsBetzFlow.boundedStrength_of_coDirectional`: a Betz flow with the position of the sheet
-  and co-directional one-sided velocities satisfies BADE 1 (`BoundedStrength`) with the
-  constant 2√2/3, without a speed bound. The lower bound γ ≥ 4/(9M) still needs M.
+  and co-directional one-sided velocities on the whole sheet satisfies BADE 1
+  (`BoundedStrength`) with the constant 2√2/3, without a speed bound. The lower bound
+  γ ≥ 4/(9M) still needs M. (Not applicable near the edge, see the restriction above.)
 * `IsBetzFlow.integral_gamma_eq`, `IsBetzFlow.integral_gamma_le`: for 0 < a ≤ b in the sheet
   parameter, ∫ₐᵇ γ ds = (4/9) ∫ₐᵇ ds/mean and ∫ₐᵇ γ ds ≤ (2√2/3)(b − a). The sheet
   parameter s is not required to be arclength (`FlowDefs.lean`); only if it is, this reads
@@ -304,7 +316,8 @@ Proved (no `sorry`):
   |(θ₁ − θ₂) + σ (ln ρ₁ − ln ρ₂)| ≤ 2ε (winding count).
 
 Not proved: L4E for the real flow (it is a consequence of the open statement L4, not a
-replacement for it in the reduction theorem); co-directionality; finite length of the sheet
+replacement for it in the reduction theorem); co-directionality (expected to be false near
+the edge); finite length of the sheet
 near the edge. L4E gives no bound on the arclength in the annulus: closeness of the angle to
 the spiral law is a C⁰ statement and does not control the length of the curve. L1–L4 are
 unchanged. The BADE conjecture remains unproved.
@@ -340,6 +353,49 @@ edge; no edge force, tied to L2); L3b (asymptotics of the outer flow, source-lik
 the far wake on the end face); that either hypothesis holds for an actual flow. The BADE
 conjecture remains unproved.
 
+## Addendum: co- and counter-directional velocities on the sheet (`BADE/CounterFlow.lean`)
+
+A correction to the `TransitTime` addendum. Both orientations of the one-sided velocities are
+treated; nothing assumes co-direction. "Position of the sheet" stands for `outer_side` and
+`wake_side`; v⁻ = c v⁺ with a real coefficient c, and "jump" means |v⁺|² − |v⁻|² = 8/9 at the
+point.
+
+Proved (no `sorry`):
+
+* `sum_mul_half_sub_of_betz_jump`, `sum_ge_of_betz_jump`, `sum_eq_iff_of_betz_jump`: for
+  a, b ≥ 0 with a² − b² = 8/9: (a + b)(a − b)/2 = 4/9, a + b ≥ 2√2/3, and a + b = 2√2/3 iff
+  b = 0.
+* `IsBetzFlow.collinearOnSheet`: a Betz flow with the position of the sheet satisfies
+  `CollinearOnSheet` (v⁻ = c v⁺ at every sheet point, c of either sign). Both one-sided
+  velocities are orthogonal to the normal, the normal is non-zero (`sheet_regular`) and
+  v⁺ ≠ 0 by the jump. No extra hypothesis.
+* At a point with v⁻ = c v⁺ and the jump: c² < 1 (`Flow.coeff_sq_lt_one`), γ = (1 − c)|v⁺|
+  (`Flow.gamma_eq_coeff`), γ²(1 + c) = (8/9)(1 − c) (`Flow.gamma_sq_coeff`). With the signed
+  mean `Flow.signedMean` (the component of (v⁺ + v⁻)/2 along v⁺, equal to (1 + c)|v⁺|/2),
+  γ · signedMean = 4/9 for either sign of c (`Flow.gamma_mul_signedMean`).
+* `Flow.gamma_le_iff_coeff_nonneg`, `Flow.gamma_ge_iff_coeff_nonpos`,
+  `Flow.gamma_gt_iff_coeff_neg`: γ ≤ 2√2/3 iff c ≥ 0, γ ≥ 2√2/3 iff c ≤ 0, γ > 2√2/3 iff
+  c < 0. `Flow.gamma_eq_iff_stagnation`: γ = 2√2/3 iff c = 0 iff v⁻ = 0 – the value 2√2/3
+  is taken exactly at a stagnation point of the wake-side flow on the sheet.
+* `IsBetzFlow.sheet_trichotomy`: at every sheet point of a Betz flow with the position of
+  the sheet, either v⁻ = 0 and γ = 2√2/3, or c > 0 and γ < 2√2/3, or c < 0 and γ > 2√2/3.
+* `CounterDirectionalAt F s` (v⁻ = c v⁺ with c < 0);
+  `Flow.not_coDirectional_of_counterDirectionalAt`,
+  `IsBetzFlow.not_coDirectional_of_counterDirectionalAt`: counter-direction at one sheet
+  point with the jump refutes `CoDirectionalOnSheet F` and gives γ > 2√2/3 there.
+* Schmidt–Sparenberg model: `ss_wake_eq_neg_exp_mul`, `ss_counterDirectional` (on the sheet
+  the wake-side conjugate velocity is −e^(−π) times the outer one, counter-direction at every
+  point); `ss_sheet_strength_betz` (with V = `ssSpeed (8/9)` the sheet strength is
+  V(1 + e^(−π)) and strictly larger than 2√2/3); `ss_sheet_strength_sq`
+  (γ² = (8/9)(1 + e^(−π))/(1 − e^(−π))); `ss_strength_mul_signedMean` (γ times the signed mean
+  (1 − e^(−π))V/2 equals 4/9).
+
+Not proved: that a global flow satisfying L4 (`SchmidtSparenbergEdge`) is counter-directional
+near the edge – L4 concerns only the geometry of the sheet, and the link to the velocities on
+the sheet is not proved; the existence or position of a wake-side stagnation point on the
+sheet for any flow; a bound on γ in the counter-directional part, so item (1) of the
+conjecture is not obtained. The BADE conjecture remains unproved.
+
 A map of all results and their dependencies (green: theorem, red: conjecture, grey:
 hypothesis) is in [`DEPENDENCIES.md`](DEPENDENCIES.md).
 
@@ -357,7 +413,7 @@ hypothesis) is in [`DEPENDENCIES.md`](DEPENDENCIES.md).
 
 ## Contents
 
-* `BADE/` – the library (34 modules, about 9900 lines), `BADE.lean` – its root.
+* `BADE/` – the library (35 modules, about 10400 lines), `BADE.lean` – its root.
 * `Axioms.lean` – `#print axioms` for the main results.
 * `DEPENDENCIES.md` – diagrams of the theorems, conjectures and hypotheses and how
   they depend on each other.

@@ -1,7 +1,9 @@
 # BADE – theorems, conjectures and their dependencies
 
 Four diagrams: the global flow up to the BADE conjecture, the blow-up limits at the edge
-of the global flow, the local edge problem, and the adiabatic law. State of v0.7.0.
+of the global flow, the local edge problem, and the adiabatic law. State of v0.9.1
+(35 modules, 204 entries in `Axioms.lean`). Diagram 1 now includes `TransitTime`,
+`MomentumBalance` and `CounterFlow`.
 
 Legend
 
@@ -31,6 +33,19 @@ flowchart TD
   psij["Jump of |∇ψ|² = (8/9) r²<br/>sheet_jump_psi"]:::thm
   sb["Speed bound from product or pressure bound<br/>sheet_speed_of_product, speedBound_of_pressure"]:::thm
 
+  mean["Mean speed ≥ √2/3 on the sheet<br/>meanSpeed_ge (TransitTime)"]:::thm
+  codir["Co-direction on the whole sheet<br/>CoDirectionalOnSheet – expected to fail near the edge"]:::hyp
+  bsco["γ ≤ 2√2/3 under co-direction<br/>boundedStrength_of_coDirectional"]:::thm
+  coll["One-sided velocities collinear, v⁻ = c v⁺<br/>collinearOnSheet (CounterFlow)"]:::thm
+  tri["γ·signedMean = 4/9; γ ≤ 2√2/3 ⇔ c ≥ 0;<br/>γ = 2√2/3 ⇔ v⁻ = 0<br/>gamma_mul_signedMean, sheet_trichotomy"]:::thm
+  ssm["Schmidt–Sparenberg spiral (T3)<br/>SchmidtSparenberg"]:::thm
+  ssc["Schmidt–Sparenberg: v⁻ = −e^(−π) v⁺,<br/>γ = V(1 + e^(−π)) &gt; 2√2/3<br/>ss_counterDirectional, ss_sheet_strength_betz"]:::thm
+  l4e["L4 ⇒ L4E on an annulus<br/>L4E_of_schmidtSparenberg"]:::thm
+  l3a["L3a cylinder momentum balance<br/>CylinderMomentumBalance"]:::hyp
+  l3b["L3b far-field decay<br/>FarFieldDecay"]:::hyp
+  fr["L3 from L3a and L3b<br/>froude_of_momentum_balance"]:::thm
+  red2["BADE_of_open_statements'<br/>L3 replaced by L3a, L3b"]:::thm
+
   cond["BADE_conditional<br/>items 1, 3, 4 for a given flow"]:::thm
   lfour["Open statements L1–L4<br/>existence, Lipschitz at the edge,<br/>axial momentum, spiral edge (item 2)"]:::conj
   red["BADE_of_open_statements<br/>conjecture follows from L1, L2, L3, L4"]:::thm
@@ -56,6 +71,21 @@ flowchart TD
   cond --> red
   lfour --> red
   red --> bade
+  jump --> mean
+  jump --> bsco
+  codir --> bsco
+  jump --> coll
+  pos --> coll
+  coll --> tri
+  ssm --> ssc
+  ssc -. "refutes near the edge" .-> codir
+  lfour --> l4e
+  l3a --> fr
+  l3b --> fr
+  psi --> fr
+  fr --> red2
+  lfour --> red2
+  red2 --> bade
 
   classDef thm fill:#EAF3DE,stroke:#3B6D11,stroke-width:1px,color:#173404
   classDef conj fill:#FCEBEB,stroke:#A32D2D,stroke-width:3px,color:#501313
@@ -77,6 +107,22 @@ the product of the two speeds on the sheet gives both speeds at most √(P + 8/9
 speed bound on the sheet and near the edge exists if and only if the pressure is bounded
 below there. The arrow into "Speed bound M" is dashed because the product bound and the
 pressure bound are themselves unproved, and the product bound concerns only the sheet.
+
+`TransitTime.lean`: the jump alone gives the mean speed ≥ √2/3; the bound γ ≤ 2√2/3
+(`boundedStrength_of_coDirectional`) needs co-direction on the whole sheet. That hypothesis
+is expected to fail near the edge (v0.9.1 correction), so this theorem gives no route to
+item 1 for the conjectured flow. `CounterFlow.lean` proves that the one-sided velocities are
+always collinear (v⁻ = c v⁺, c of either sign), that γ · signedMean = 4/9 for either sign,
+and that γ ≤ 2√2/3 exactly where c ≥ 0, with equality exactly at a wake-side stagnation
+point. In the Schmidt–Sparenberg spiral c = −e^(−π) and γ > 2√2/3. The dashed arrow
+"refutes near the edge" is not a proof for the global flow: the spiral is the local model,
+and that a global flow with L4 is counter-directional near the edge is not proved (L4
+concerns only the geometry of the sheet). L4E is the finite-range form of L4 on an annulus.
+
+`MomentumBalance.lean` reduces L3 to two named statements, L3a (momentum balance of
+cylinders containing the disc) and L3b (decay of the far field along a sequence of
+cylinders); `BADE_of_open_statements'` is the reduction theorem with L3 replaced by them.
+Neither L3a nor L3b is proved.
 
 ## 2. The edge of the global flow: blow-up limits
 

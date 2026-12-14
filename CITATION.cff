@@ -39,10 +39,13 @@ abstract: >-
   reduced further (SpeedBound): a bound on the product of the two speeds on the sheet
   suffices there, because of the jump 8/9, and a speed bound exists if and only if the
   pressure is bounded below; neither bound is proved. From the jump 8/9 alone the mean
-  speed on the sheet is at least sqrt(2)/3, and if the two one-sided velocities are
-  co-directional (a named hypothesis) the sheet strength is at most 2 sqrt(2)/3, so
-  that item (1) no longer needs a speed bound (TransitTime); a finite-range version
-  of the spiral edge statement on an annulus around the edge follows from L4. The axial
+  speed on the sheet is at least sqrt(2)/3, and the sheet strength is at most
+  2 sqrt(2)/3 where the two one-sided velocities are co-directional (TransitTime); the
+  two velocities are always collinear, and in the Schmidt-Sparenberg edge state they are
+  opposed and the strength exceeds 2 sqrt(2)/3, so item (1) is not obtained this way;
+  with the signed mean velocity, strength times mean equals 4/9 for either orientation
+  (CounterFlow). A finite-range version of the spiral edge statement on an annulus
+  around the edge follows from L4. The axial
   momentum balance L3 is reduced to two named statements (MomentumBalance): the momentum
   balance of cylinders containing the disc, with the disc force and no force concentrated
   at the edge, and the decay of the far field along a sequence of cylinders; neither is
@@ -54,7 +57,7 @@ authors:
     given-names: Alois Peter
     orcid: "https://orcid.org/0000-0002-9357-3232"
     affiliation: "University of Applied Sciences Kiel"
-version: 0.9.0
+version: 0.9.1
 doi: 10.5281/zenodo.24775307
 date-released: 2026-12-14
 license: Apache-2.0
