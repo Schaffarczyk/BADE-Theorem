@@ -549,3 +549,25 @@ Bewiesen:
 Nicht bewiesen: L4E für die gesuchte Strömung (es folgt aus der offenen Aussage L4 und ersetzt sie im Reduktionssatz nicht); die Gleichrichtung `CoDirectionalOnSheet`; eine endliche Länge der Schicht nahe der Kante. Aus L4E folgt keine Schranke für die Bogenlänge im Kreisring: die Nähe des Winkels zum Spiralgesetz ist eine C⁰-Aussage und kontrolliert die Länge der Kurve nicht (sie kann um die Spirale oszillieren). Auch die Formel ds/dρ = √(1 + B⁻²) gilt nur für die exakte Spirale und ist hier nicht verwendet. L1–L4 sind unverändert. Die BADE-Vermutung bleibt unbewiesen.
 
 Stand: 33 Module, 163 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Version 0.8.0: `CITATION.cff` trägt die Version 0.8.0 und erwähnt `TransitTime`. Das Release v0.8.0 wird erst nach dem Zusammenführen dieses Standes mit `main` angelegt.
+
+## Nachtrag 14.12.2026 (25): Axiale Impulsbilanz L3 auf zwei schwächere Voraussetzungen zurückgeführt (`BADE/MomentumBalance.lean`, kein `sorry`)
+
+Entscheidung vom 14.12.2026: Variante A. L3 (`OpenFroude`: 4/9 = 2ψ_e (1 − u_w)) wird nicht bewiesen, sondern auf zwei getrennt benannte, schwächere Aussagen zurückgeführt (`Prop`-Definitionen, keine Axiome). Kontrollvolumen je Radiant: der Zylinder [x₁, x₂] × [0, R] mit x₁ < 0 < x₂, R > 1 (`DiscCylinder`), der die Scheibe enthält. Flüsse: `Flow.endMom`, `Flow.endMass` (Stirnflächen), `Flow.mantleMom`, `Flow.mantleMass` (Mantel).
+
+- `CylinderMomentumBalance F` (L3a): für jeden solchen Zylinder ist der Netto-Axialimpulsfluss durch den Rand (Stirnflächen mit Druck, Mantel) gleich der Scheibenkraft −(4/9)·(1/2) = −2/9. Ersetzt den Gaußschen Satz über die Schicht hinweg bis zur Kante; schließt eine an der Kante konzentrierte Kraft aus. Erwähnt ψ_e, u_w, r_w nicht.
+- `FarFieldDecay F uw rw` (L3b): längs einer Folge solcher Zylinder mit x₁ → −∞, x₂ → +∞, R → ∞ (`CylinderRegular`: Ränder bis auf abzählbare Mengen im Strömungsgebiet, Flüsse integrierbar) gehen die Impuls- und Massenflüsse der Stirnflächen gegen die des idealisierten Fernfelds (stromauf u = 1, p = 0; stromab u = u_w für r < r_w, u = 1 außen, p = 0), und auf dem Mantel ist |u − 1| ≤ η mit η · ∫|R v| dx → 0. Erwähnt 4/9 nicht.
+- Entwurfsentscheidung: alle Grenzwerte längs einer gemeinsamen Folge, keine Reihenfolge der Grenzübergänge in x₁, x₂, R; L3a wird nur längs dieser Folge gebraucht, ist aber für alle Zylinder formuliert.
+
+Bewiesen:
+
+- `IsStreamFunction.cylinder_mass_balance`: Massenbilanz des Zylinders über Schicht und Scheibe hinweg aus der Stromfunktion (Stirnfläche = ψ(x, R), Mantel = −(ψ(x₂, R) − ψ(x₁, R))). Der Mantel-Massenfluss wird also nicht vorausgesetzt.
+- `mantle_mom_sub_mass_le`: |Mantelimpuls − Mantelmasse| ≤ η ∫|R v|. Der Mantel-Impulsfluss folgt aus dem Massenfluss und u → 1.
+- `froude_of_momentum_balance`: L3a ∧ L3b ∧ `IsStreamFunction` ∧ ψ_e = u_w r_w²/2 ⇒ 4/9 = 2ψ_e (1 − u_w).
+- `BetzCore.psi_e_eq`: ψ_e = u_w r_w²/2 aus `BetzCore` (über `psi_e_far_wake`), nicht erneut vorausgesetzt.
+- `OpenMomentumBalance`, `OpenFarFieldDecay` (L3a, L3b für jede `BetzCore`-Strömung), `openFroude_of_open`: sie implizieren `OpenFroude`.
+- `BADE_of_open_statements'`, `BADE_conjecture_of_open_statements'`: der Reduktionssatz mit L3 ersetzt durch L3a und L3b. Der alte Satz `BADE_of_open_statements` ist unverändert.
+- `farField_consistent`: die Fernfeldwerte (u_w² − 1) r_w²/2 + (1 − u_w) r_w²/2 ergeben bei u_w = 1/3, r_w = √2 genau −2/9. Nur eine Zahlenprüfung, keine Aussage über die Erfüllbarkeit.
+
+Nicht bewiesen: L3a aus `IsBetzFlow` (Gaußscher Satz auf einem von der Schicht bis zur Kante begrenzten Gebiet, Fehlen einer Kantenkraft – hängt mit L2 zusammen); L3b (Asymptotik der Außenströmung, quellartiges Abklingen, Nachlauf auf der Stirnfläche); dass eine wirkliche Strömung die Voraussetzungen erfüllt. Die BADE-Vermutung bleibt unbewiesen.
+
+Stand: 34 Module, 171 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Version 0.9.0: `CITATION.cff` trägt die Version 0.9.0 und erwähnt `MomentumBalance`. Das Release v0.9.0 wird erst nach dem Zusammenführen dieses Standes mit `main` angelegt.

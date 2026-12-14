@@ -10,7 +10,7 @@ the flow at the disc edge.
 contains the proved parts, a precise formal statement of the conjecture, and one
 theorem that reduces the conjecture to an explicit list of named hypotheses.
 
-Lean 4.35.0, Mathlib v4.35.0. The library `BADE` contains no `sorry`; all 163
+Lean 4.35.0, Mathlib v4.35.0. The library `BADE` contains no `sorry`; all 171
 checked results depend only on the standard axioms `propext`,
 `Classical.choice`, `Quot.sound` (`Axioms.lean`).
 
@@ -309,6 +309,37 @@ near the edge. L4E gives no bound on the arclength in the annulus: closeness of 
 the spiral law is a C⁰ statement and does not control the length of the curve. L1–L4 are
 unchanged. The BADE conjecture remains unproved.
 
+## Addendum: the axial momentum balance L3 reduced to two weaker hypotheses (`BADE/MomentumBalance.lean`)
+
+L3 (`OpenFroude`: 4/9 = 2ψ_e (1 − u_w)) is not proved. It is replaced by two separately
+named hypotheses (`Prop` definitions, not axioms). Control volume per radian: the cylinder
+[x₁, x₂] × [0, R] with x₁ < 0 < x₂, R > 1 (it contains the disc).
+
+* `CylinderMomentumBalance F` (L3a): for every such cylinder the net axial momentum flux
+  through the boundary, ∫₀ᴿ r(u² + p)(x₂, r) dr − ∫₀ᴿ r(u² + p)(x₁, r) dr + ∫ R u v(x, R) dx,
+  equals the disc force −(4/9)·(1/2) = −2/9. It stands in for the divergence theorem across
+  the sheet up to the edge and excludes a force concentrated at the edge. It does not
+  mention ψ_e, u_w, r_w.
+* `FarFieldDecay F uw rw` (L3b): along one sequence of such cylinders with x₁ → −∞,
+  x₂ → +∞, R → ∞ (all limits taken together, no order imposed) the end-face fluxes of
+  momentum and mass approach those of the idealised far field (upstream u = 1, p = 0;
+  downstream u = u_w for r < r_w, u = 1 outside, p = 0), and on the mantle |u − 1| ≤ η with
+  η · ∫|R v| dx → 0. It does not mention 4/9. The mantle mass flux is derived from the stream
+  function (`IsStreamFunction.cylinder_mass_balance`), the mantle momentum flux from it and
+  u → 1 (`mantle_mom_sub_mass_le`); ψ_e = u_w r_w²/2 is `psi_e_far_wake` (`BetzCore.psi_e_eq`).
+
+Proved (no `sorry`): `froude_of_momentum_balance` (L3a ∧ L3b with the stream function and
+ψ_e = u_w r_w²/2 give 4/9 = 2ψ_e (1 − u_w)); `OpenMomentumBalance`, `OpenFarFieldDecay` and
+`openFroude_of_open` (they imply `OpenFroude`); `BADE_of_open_statements'`,
+`BADE_conjecture_of_open_statements'` (the reduction theorem with L3 replaced by L3a, L3b;
+the old theorem is unchanged); `farField_consistent` (the far-field values add up to −2/9 at
+u_w = 1/3, r_w = √2 – a check of the numbers only).
+
+Not proved: L3a from `IsBetzFlow` (divergence theorem on a domain cut by the sheet up to the
+edge; no edge force, tied to L2); L3b (asymptotics of the outer flow, source-like decay, and
+the far wake on the end face); that either hypothesis holds for an actual flow. The BADE
+conjecture remains unproved.
+
 A map of all results and their dependencies (green: theorem, red: conjecture, grey:
 hypothesis) is in [`DEPENDENCIES.md`](DEPENDENCIES.md).
 
@@ -326,7 +357,7 @@ hypothesis) is in [`DEPENDENCIES.md`](DEPENDENCIES.md).
 
 ## Contents
 
-* `BADE/` – the library (33 modules, about 9600 lines), `BADE.lean` – its root.
+* `BADE/` – the library (34 modules, about 9900 lines), `BADE.lean` – its root.
 * `Axioms.lean` – `#print axioms` for the main results.
 * `DEPENDENCIES.md` – diagrams of the theorems, conjectures and hypotheses and how
   they depend on each other.
