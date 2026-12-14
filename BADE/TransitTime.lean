@@ -19,10 +19,21 @@
       sheet.  `IsBetzFlow` contains tangency of both one-sided velocities to the
       sheet; that makes them parallel, but not positively parallel (they might
       point in opposite directions).  Co-directionality is an extra hypothesis.
+      CORRECTION (see `CounterFlow.lean`): it is expected to hold only on the part
+      of the sheet outside the stagnation point of the wake-side flow, and to FAIL
+      in the edge state.  In the Schmidt–Sparenberg spiral the wake-side velocity
+      on the sheet is `-e^{-π}` times the outer one (`ssVel_add_two_pi`), i.e.
+      opposed; numerical evidence (manuscript in preparation) shows one wake-side
+      stagnation point on the sheet with co-direction on one side and
+      counter-direction on the other.
     * Under co-directionality and the jump: `γ = |v⁺| - |v⁻|`, `γ · mean = 4/9`,
       `γ ≤ 2√2/3`.
     * `IsBetzFlow.boundedStrength_of_coDirectional`: BADE 1 (`BoundedStrength`)
-      with the constant `2√2/3`, without a speed bound `M`.  The lower bound
+      with the constant `2√2/3`, without a speed bound `M`, IF the one-sided
+      velocities are co-directional on the whole sheet.  Because that hypothesis is
+      expected to fail near the edge, this theorem does NOT apply to the conjectured
+      flow near the edge, and BADE 1 is not obtained from it.  Where the velocities
+      are opposed, `γ > 2√2/3` (`CounterFlow.lean`).  The lower bound
       `γ ≥ 4/(9M)` of `Flow.gamma_bounds_betz` still needs `M`.
 
   Part C, integrated form.  `γ = (4/9) / mean` pointwise, hence
@@ -55,7 +66,9 @@
   of the curve (it may oscillate about the spiral).  No such bound is claimed.
 
   Not proved: L4E for the real flow (it follows from BADE 2 = L4, which is open),
-  co-directionality, finite length of the sheet near the edge; L1–L4 are unchanged.
+  finite length of the sheet near the edge; L1–L4 are unchanged.  Co-directionality
+  is not proved and is expected to be false near the edge (see Part B and
+  `CounterFlow.lean`).
 -/
 import Mathlib
 import BADE.SpeedBound
@@ -138,7 +151,11 @@ theorem IsBetzFlow.meanSpeed_ge {F : Flow} (h : IsBetzFlow F)
 
 /-- **Hypothesis (not proved): co-directional one-sided velocities.**  At every point
 of the sheet the velocity on the `-` side is a non-negative multiple of the velocity
-on the `+` side.  `IsBetzFlow` only makes both tangent to the sheet. -/
+on the `+` side.  `IsBetzFlow` only makes both tangent to the sheet (hence collinear,
+`IsBetzFlow.collinearOnSheet` in `CounterFlow.lean`, with a coefficient of either sign).
+Expected to hold only outside the stagnation point of the wake-side flow on the sheet and
+to FAIL in the edge state, where the wake-side velocity is opposed to the outer one (in the
+Schmidt–Sparenberg spiral it is `-e^{-π}` times the outer one).  See `CounterFlow.lean`. -/
 def CoDirectionalOnSheet (F : Flow) : Prop :=
   ∀ s, 0 < s → ∃ c : ℝ, 0 ≤ c ∧ F.velMinus s = c • F.velPlus s
 
@@ -182,11 +199,13 @@ theorem Flow.gamma_of_jump_coDirectional (F : Flow) {s c : ℝ} (hc : 0 ≤ c)
   · rw [hg, Flow.meanSpeed]; exact h2
   · rw [hg]; exact h3
 
-/-- **BADE 1 without a speed bound.**  A Betz flow with the position of the sheet and
-co-directional one-sided velocities has `γ ≤ 2√2/3` on the whole sheet, hence
+/-- **BADE 1 under co-directionality.**  A Betz flow with the position of the sheet and
+co-directional one-sided velocities on the WHOLE sheet has `γ ≤ 2√2/3` there, hence
 `BoundedStrength F`.  No bound `M` of the speed is used.  The lower bound
 `γ ≥ 4/(9M)` (`Flow.gamma_bounds_betz`) still needs `M`.  Co-directionality is a
-hypothesis; it is not proved for any flow. -/
+hypothesis, not proved for any flow and expected to FAIL near the edge (opposed
+one-sided velocities, `γ > 2√2/3` there: `CounterFlow.lean`); so this theorem does not
+apply to the conjectured flow near the edge. -/
 theorem IsBetzFlow.gamma_le_of_coDirectional {F : Flow} (h : IsBetzFlow F)
     (outer_side : ∀ s, 0 < s →
       ∀ᶠ ε in 𝓝[>] (0 : ℝ), ReachesUpstream F (F.sheet s + ε • F.normal s))
@@ -208,7 +227,12 @@ theorem IsBetzFlow.boundedStrength_of_coDirectional {F : Flow} (h : IsBetzFlow F
     (hcd : CoDirectionalOnSheet F) : BoundedStrength F :=
   ⟨2 * Real.sqrt 2 / 3, fun s hs => (h.gamma_le_of_coDirectional outer_side wake_side hcd s hs).2⟩
 
-/-! ### Part C: integrated form (in the sheet parameter `s`) -/
+/-! ### Part C: integrated form (in the sheet parameter `s`)
+
+All results of this part assume `CoDirectionalOnSheet F` on the whole sheet and therefore
+share its restriction: they are not expected to apply to the conjectured flow near the
+edge.  For either orientation `γ · signedMean = 4/9` holds pointwise with the signed mean
+of `CounterFlow.lean`; an integrated form with it is not stated. -/
 
 /-- Pointwise: `γ = (4/9) / mean`. -/
 theorem IsBetzFlow.gamma_eq_div_meanSpeed {F : Flow} (h : IsBetzFlow F)
