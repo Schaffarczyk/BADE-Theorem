@@ -37,6 +37,14 @@ jet. The four open statements:
 | **L3** | every such flow satisfies 4/9 = u_d (1 − u_w) | axial momentum balance (needs far-field decay) |
 | **L4** | every such flow with L2 has Γ a log spiral at E | classification at the edge (BADE 2) |
 
+**L3 reduced (`MomentumBalance.lean`).** L3 follows from two weaker named statements:
+L3a (`OpenMomentumBalance`), the momentum balance of every cylinder [x₁, x₂] × [0, R]
+containing the disc, net flux = disc force −2/9 per radian (no edge force), and L3b
+(`OpenFarFieldDecay`), the convergence of the end-face fluxes to the idealised far field and
+u → 1 on the mantle along a sequence of growing cylinders. The mantle fluxes and
+ψ_e = u_w r_w²/2 are derived, not assumed (`openFroude_of_open`, `BADE_of_open_statements'`).
+L3a and L3b themselves are open.
+
 ## What is proved towards L4, assuming L2
 
 * Rescalings Ψ_ρ(X) = (ψ(E + ρX) − ψ_e)/ρ are compact; limits Ψ₀ exist (`GlobalBlowUp`).

@@ -162,3 +162,11 @@ import BADE
 #print axioms BADE.spiralEdge_annulus_of_schmidtSparenberg
 #print axioms BADE.L4E_of_schmidtSparenberg
 #print axioms BADE.SpiralEdgeOnAnnulus.winding
+#print axioms BADE.IsStreamFunction.cylinder_mass_balance
+#print axioms BADE.mantle_mom_sub_mass_le
+#print axioms BADE.froude_of_momentum_balance
+#print axioms BADE.BetzCore.psi_e_eq
+#print axioms BADE.openFroude_of_open
+#print axioms BADE.BADE_of_open_statements'
+#print axioms BADE.BADE_conjecture_of_open_statements'
+#print axioms BADE.farField_consistent
