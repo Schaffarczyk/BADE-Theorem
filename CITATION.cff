@@ -42,7 +42,11 @@ abstract: >-
   speed on the sheet is at least sqrt(2)/3, and if the two one-sided velocities are
   co-directional (a named hypothesis) the sheet strength is at most 2 sqrt(2)/3, so
   that item (1) no longer needs a speed bound (TransitTime); a finite-range version
-  of the spiral edge statement on an annulus around the edge follows from L4. Open: these four
+  of the spiral edge statement on an annulus around the edge follows from L4. The axial
+  momentum balance L3 is reduced to two named statements (MomentumBalance): the momentum
+  balance of cylinders containing the disc, with the disc force and no force concentrated
+  at the edge, and the decay of the far field along a sequence of cylinders; neither is
+  proved. Open: these four
   statements. The Lean code was generated with
   the AI assistant Claude (Anthropic) and is verified by the Lean kernel.
 authors:
@@ -50,9 +54,9 @@ authors:
     given-names: Alois Peter
     orcid: "https://orcid.org/0000-0002-9357-3232"
     affiliation: "University of Applied Sciences Kiel"
-version: 0.8.0
+version: 0.9.0
 doi: 10.5281/zenodo.24775307
-date-released: 2026-12-13
+date-released: 2026-12-14
 license: Apache-2.0
 repository-code: "https://github.com/Schaffarczyk/BADE-Theorem"
 keywords:

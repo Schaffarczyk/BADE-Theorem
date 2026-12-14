@@ -570,4 +570,4 @@ Bewiesen:
 
 Nicht bewiesen: L3a aus `IsBetzFlow` (Gaußscher Satz auf einem von der Schicht bis zur Kante begrenzten Gebiet, Fehlen einer Kantenkraft – hängt mit L2 zusammen); L3b (Asymptotik der Außenströmung, quellartiges Abklingen, Nachlauf auf der Stirnfläche); dass eine wirkliche Strömung die Voraussetzungen erfüllt. Die BADE-Vermutung bleibt unbewiesen.
 
-Stand: 34 Module, 171 Einträge in `Axioms.lean`, nur die drei Standardaxiome. `CITATION.cff` unverändert (0.8.0).
+Stand: 34 Module, 171 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Version 0.9.0: `CITATION.cff` trägt die Version 0.9.0 und erwähnt `MomentumBalance`. Das Release v0.9.0 wird erst nach dem Zusammenführen dieses Standes mit `main` angelegt.
