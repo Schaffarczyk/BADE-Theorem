@@ -607,3 +607,18 @@ Bewiesen:
 Nicht bewiesen: die gestörte Gleichung selbst für die Schicht, also die Herleitung aus der Biot–Savart-/Plemelj-Darstellung mit Fehlerschranke (das wäre der Kern einer Übertragung der Methode von Li–Lin–Weiss–Xie); `adiabatic_inner_conjecture` und `adiabatic_betz_conjecture` bleiben Vermutungen. L1–L4 sind unverändert. Die BADE-Vermutung bleibt unbewiesen.
 
 Stand: 36 Module, 214 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Version 0.10.0: `CITATION.cff` trägt die Version 0.10.0 und erwähnt `AdiabaticODE`; das Release v0.10.0 wird erst nach dem Zusammenführen mit `main` angelegt. Der vollständige Build auf dem Notebook (`build-pruefen.bat`) ist am 15.12.2026 ohne Fehler gelaufen (alle 36 Module EXIT 0, BUILD_EXIT=0, AXIOMS_EXIT=0, `sorry` nur in den drei Statement-Dateien).
+
+## Nachtrag 15.12.2026 (28): Der Kantenzustand als Attraktor nach innen (`BADE/EdgeAttraction.lean`, kein `sorry`)
+
+Anlass: Vorschlag, L4 über die gestörte ODE zu beweisen („jede Lösung, die in die Kante läuft, wird exponentiell gegen den Fixpunkt B = B_* gezogen“). Geprüft: B_* = 1 (Schmidt–Sparenberg) ist tatsächlich ein Fixpunkt der Formel erster Ordnung, und numerisch hat die Rate dort die Steigung etwa +0,98, also Anziehung für ξ = ln ρ → −∞. Aber: die Formel erster Ordnung ist für kleines B und langsame Änderung hergeleitet; nahe B = 1 ist B″ so groß wie B′ und wird vernachlässigt, die Steigung ist daher nicht verlässlich; die richtige Linearisierung ist das Modenproblem aus `NeutralModes.lean`. „Jede Lösung“ ist zu stark (nur Lösungen, die nahe B = 1 bleiben). Formalisiert ist der richtige Kern als Implikation.
+
+Bewiesen:
+
+- `adR_one`, `adP_one`, `adH_kappa_one_im`, `adRate_one`: B = 1 ist Fixpunkt der Formel erster Ordnung (κ = 1 + i, e^(−2πκ) = e^(−2π) reell, Im h = 0). `adM_one`, `one_half_lt_adM_one`: dort M = 1/(1 − e^(−2π)) − ½ > ½. (Im h verschwindet auch bei B = 1/√3 und B = √3, dort M < ½, nicht zulässig; nicht formalisiert.)
+- `backward_exp_attraction`: (B − B*)B′ ≥ μ(B − B*)² auf (−∞, ξ₀] ⇒ |B(ξ) − B*| ≤ |B(ξ₀) − B*| e^(μ(ξ − ξ₀)).
+- `tendsto_atBot_of_hasDerivAt_exp_bound`: |g′| ≤ C e^(μξ) auf (−∞, ξ₀] ⇒ g hat einen Grenzwert bei −∞.
+- `spiral_of_exp_rate`, `spiral_of_backward_attraction`: |B − 1| ≤ C e^(μξ) bzw. die Anziehungsungleichung mit B* = 1, μ > 0 ⇒ Θ(ln ρ) + ln ρ → c für ρ → 0⁺ (Spiralaussage von L4 für den Polarwinkel Θ).
+
+Nicht bewiesen (das ist der eigentliche Inhalt von L4): dass die Betz-Schicht nahe der Kante die Anziehungsungleichung oder überhaupt eine ODE erfüllt; dass sie bis zur Kante nahe B = 1 bleibt; die Verbindung von Θ mit `SchmidtSparenbergEdge F` für eine Strömung F. L1–L4 sind unverändert. Die BADE-Vermutung bleibt unbewiesen.
+
+Stand: 37 Module, 224 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Version 0.11.0: `CITATION.cff` trägt die Version 0.11.0 und erwähnt `EdgeAttraction`; das Release v0.11.0 wird erst nach dem Zusammenführen mit `main` angelegt. Der Build auf dem Notebook (`build-pruefen.bat`) steht noch aus.
