@@ -69,7 +69,9 @@ theorem adRate_one : adRate 1 = 0 := by
 
 /-- At the fixed point, `M = 1/(1 - e^{-2π}) - ½`. -/
 theorem adM_one : adM 1 = 1 / (1 - Real.exp (-(2 * Real.pi))) - 1 / 2 := by
-  have he : Real.exp (-(2 * Real.pi)) < 1 := Real.exp_lt_one.2 (by linarith [Real.pi_pos])
+  have he : Real.exp (-(2 * Real.pi)) < 1 := by
+    have := Real.exp_lt_exp.2 (show -(2 * Real.pi) < 0 by linarith [Real.pi_pos])
+    rwa [Real.exp_zero] at this
   have hne : (1 - Real.exp (-(2 * Real.pi))) ≠ 0 := by linarith
   rw [adM, adRate_one, zero_mul, add_zero, adH_kappa_re, adP_one, adR_one,
     Real.cos_two_pi, Real.sin_two_pi]
@@ -80,7 +82,9 @@ theorem adM_one : adM 1 = 1 / (1 - Real.exp (-(2 * Real.pi))) - 1 / 2 := by
 theorem one_half_lt_adM_one : 1 / 2 < adM 1 := by
   rw [adM_one]
   have he0 : 0 < Real.exp (-(2 * Real.pi)) := Real.exp_pos _
-  have he : Real.exp (-(2 * Real.pi)) < 1 := Real.exp_lt_one.2 (by linarith [Real.pi_pos])
+  have he : Real.exp (-(2 * Real.pi)) < 1 := by
+    have := Real.exp_lt_exp.2 (show -(2 * Real.pi) < 0 by linarith [Real.pi_pos])
+    rwa [Real.exp_zero] at this
   have h1 : 1 < 1 / (1 - Real.exp (-(2 * Real.pi))) := by
     rw [lt_div_iff₀ (by linarith)]
     linarith
@@ -103,7 +107,7 @@ theorem backward_exp_attraction {B B' : ℝ → ℝ} {Bs μ ξ₀ : ℝ}
         have h1 := (hB ξ hξ).sub_const Bs
         have h2 := ((hasDerivAt_id' ξ).const_mul (-2 * μ)).exp
         have h3 := (h1.mul h1).mul h2
-        exact h3.congr_deriv (by ring))
+        exact h3.congr_deriv (by simp only [Pi.mul_apply]; ring))
       (fun ξ hξ => by
         have := mul_nonneg (sub_nonneg.2 (hμ ξ hξ)) (Real.exp_pos (-2 * μ * ξ)).le
         show 0 ≤ (B' ξ * (B ξ - Bs) + (B ξ - Bs) * B' ξ) * Real.exp (-2 * μ * ξ)
@@ -214,7 +218,6 @@ theorem spiral_of_backward_attraction {Θ : ℝ → ℝ} {μ ξ₀ : ℝ} (hμ :
     rw [← Real.exp_add]
     ring_nf
   have := h ξ hξ
-  dsimp only at this
   rw [e] at this
   linarith
 
