@@ -10,7 +10,7 @@ the flow at the disc edge.
 contains the proved parts, a precise formal statement of the conjecture, and one
 theorem that reduces the conjecture to an explicit list of named hypotheses.
 
-Lean 4.35.0, Mathlib v4.35.0. The library `BADE` contains no `sorry`; all 214
+Lean 4.35.0, Mathlib v4.35.0. The library `BADE` contains no `sorry`; all 224
 checked results depend only on the standard axioms `propext`,
 `Classical.choice`, `Quot.sound` (`Axioms.lean`).
 
@@ -49,7 +49,7 @@ The formal statement is `BADE_conjecture` in `BADE/Statement.lean` (with
 | T7 | Balances of the stream tube | mass and energy derived; axial momentum assumed | `Balances`, `StreamTube` |
 | T8 | Far wake: u_w = 1/3, u_d = 2/3, r_w = √2 | proved from the balances | `MomentumTheory`, `StreamTube`, `Conditional` |
 | BadeCp | Power coefficient for uniform load b: c_P = 4 b ψ_e; the sheet enters only through ψ_e | proved, given a stream function | `PowerCoefficient` |
-| Adiabatic | Adiabatic law of the slowly turning spiral: dB/d ln ρ = −2B³, M = ½ coth(2πB) | first-order formula derived from the Plemelj representation; the law proved as limits B → 0 of it; for the sheet itself a conjecture | `Adiabatic`, `AdiabaticPlemelj`, `AdiabaticODE`, `AdiabaticStatement` |
+| Adiabatic | Adiabatic law of the slowly turning spiral: dB/d ln ρ = −2B³, M = ½ coth(2πB) | first-order formula derived from the Plemelj representation; the law proved as limits B → 0 of it; for the sheet itself a conjecture | `Adiabatic`, `AdiabaticPlemelj`, `AdiabaticODE`, `EdgeAttraction`, `AdiabaticStatement` |
 | T9 | Existence of the global flow | open | `FlowDefs`, `Statement` |
 
 `BADE_conditional` (`BADE/Conditional.lean`) collects T0–T2, T7 and T8 in one
@@ -426,6 +426,33 @@ already in differential form). Not proved: the perturbed law itself for the shee
 i.e. the derivation from the Biot–Savart / Plemelj representation with an error bound;
 `adiabatic_inner_conjecture` and `adiabatic_betz_conjecture` remain conjectures.
 
+## Addendum: the edge state as a backward attractor (`BADE/EdgeAttraction.lean`)
+
+With the sheet written as θ = Θ(ξ), ξ = ln ρ, and turning rate B = −Θ′, the
+Schmidt–Sparenberg spiral is B ≡ 1. Proved (no `sorry`):
+
+* `adRate_one`, `adM_one`, `one_half_lt_adM_one`: B = 1 is a fixed point of the
+  first-order formula (κ = 1 + i, e^{−2πκ} = e^{−2π} is real, so Im h = 0), and there
+  M = 1/(1 − e^{−2π}) − ½ > ½. (Im h also vanishes at B = 1/√3 and B = √3, where
+  M < ½; not formalised.)
+* `backward_exp_attraction`: (B − B*)B′ ≥ μ(B − B*)² on (−∞, ξ₀] gives
+  |B(ξ) − B*| ≤ |B(ξ₀) − B*| e^{μ(ξ − ξ₀)}: a fixed point that repels outwards
+  attracts exponentially towards the edge.
+* `tendsto_atBot_of_hasDerivAt_exp_bound`: |g′| ≤ C e^{μξ} on (−∞, ξ₀] gives a limit
+  of g at −∞.
+* `spiral_of_exp_rate`, `spiral_of_backward_attraction`: |B − 1| ≤ C e^{μξ}, or the
+  attraction inequality with B* = 1 and μ > 0, gives Θ(ln ρ) + ln ρ → c as ρ → 0⁺, the
+  spiral statement of L4 for the polar angle Θ.
+
+Not proved, and this is the actual content of L4: that the Betz sheet satisfies the
+attraction inequality near the edge, or any ODE there. The first-order formula is
+derived for small B and slow variation; near B = 1 a perturbation ~e^{μξ} with μ ≈ 1
+has B″ as large as B′, and B″ is neglected, so the numerical slope of the formula at
+B = 1 (about +0.98) is not reliable. The correct linearisation is the mode problem of
+`NeutralModes`, of which only the absence of neutral modes is proved. Also open: that
+the sheet stays near B = 1 up to the edge, and the connection of Θ with
+`SchmidtSparenbergEdge F` for a flow F.
+
 ## What is open
 
 * Existence of the global flow (T9). This is an open research problem.
@@ -440,7 +467,7 @@ i.e. the derivation from the Biot–Savart / Plemelj representation with an erro
 
 ## Contents
 
-* `BADE/` – the library (36 modules, about 10650 lines), `BADE.lean` – its root.
+* `BADE/` – the library (37 modules, about 10900 lines), `BADE.lean` – its root.
 * `Axioms.lean` – `#print axioms` for the main results.
 * `DEPENDENCIES.md` – diagrams of the theorems, conjectures and hypotheses and how
   they depend on each other.

@@ -51,7 +51,10 @@ abstract: >-
   at the edge, and the decay of the far field along a sequence of cylinders; neither is
   proved. For the adiabatic law in perturbed form, B'/B^3 -> -2 or |B'/B^3 + 2| <= c B^2,
   the rate 4 B^2 ln rho -> 1 and a logarithmic correction to 1/B^2 are derived
-  (AdiabaticODE; the perturbed law itself is not proved for the sheet). Open: these four
+  (AdiabaticODE; the perturbed law itself is not proved for the sheet). The
+  Schmidt-Sparenberg rate B = 1 is a fixed point of the first-order formula, and a
+  backward attraction inequality for B near the edge would give the spiral statement
+  of L4 (EdgeAttraction; the inequality is not proved). Open: these four
   statements. The Lean code was generated with
   the AI assistant Claude (Anthropic) and is verified by the Lean kernel.
 authors:
@@ -59,7 +62,7 @@ authors:
     given-names: Alois Peter
     orcid: "https://orcid.org/0000-0002-9357-3232"
     affiliation: "University of Applied Sciences Kiel"
-version: 0.10.0
+version: 0.11.0
 doi: 10.5281/zenodo.24775307
 date-released: 2026-12-15
 license: Apache-2.0
