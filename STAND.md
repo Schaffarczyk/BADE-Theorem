@@ -591,3 +591,19 @@ Bewiesen (neu, `BADE/CounterFlow.lean`):
 Nicht bewiesen: dass eine globale Strömung mit L4 (`SchmidtSparenbergEdge`) nahe der Kante entgegen gerichtet ist – L4 betrifft nur die Geometrie der Schicht, die Verbindung zu den Geschwindigkeiten auf der Schicht ist nicht bewiesen; Existenz oder Lage eines Staupunkts der Nachlaufströmung auf der Schicht für irgendeine Strömung; eine Schranke für γ im entgegen gerichteten Teil. BADE 1 folgt damit weiterhin nicht ohne Geschwindigkeitsschranke; die Schranken aus `Flow.gamma_bounds_betz` (mit M) bleiben der Weg. L1–L4 sind unverändert. Die BADE-Vermutung bleibt unbewiesen.
 
 Stand: 35 Module, 204 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Version 0.9.1: `CITATION.cff` trägt die Version 0.9.1 mit korrigiertem Abstract; `DEPENDENCIES.md` auf den Stand v0.9.1 gebracht (TransitTime, MomentumBalance, CounterFlow). Ein Release v0.9.1 wird erst nach dem Zusammenführen mit `main` angelegt. Der vollständige Build auf dem Notebook (`build-pruefen.bat`) ist am 14.12.2026 ohne Fehler gelaufen (alle 35 Module EXIT 0, BUILD_EXIT=0, AXIOMS_EXIT=0, `sorry` nur in den drei Statement-Dateien).
+
+## Nachtrag 15.12.2026 (27): Die gestörte adiabatische ODE (`BADE/AdiabaticODE.lean`, kein `sorry`)
+
+Anlass: Hinweis von Prof. G. S. Weiss auf die Methode „Potential Theoretic Reduction to ODE“ (Li, Lin, Weiss, Xie, arXiv:2608.18913; angewandt von Kriventsov und Weiss auf das radiale Stefan-Problem, arXiv:2610.05434). Dort wird eine Darstellungsformel auf dem freien Rand ausgewertet; daraus entsteht eine gestörte Integralgleichung für das Profil, und die letzten Schritte (ODE-Analyse, „Tauber-Schritt“) führen von der gestörten Gleichung zur Asymptotik. Für BADE ist das adiabatische Gesetz B′ = −2B³ (ξ = ln ρ) die zugehörige ODE; die tatsächliche Schicht kann es höchstens bis auf einen Fehler erfüllen. Dieser Nachtrag formalisiert das Analogon der letzten Schritte in der einfachsten Form.
+
+Bewiesen:
+
+- `tendsto_div_of_tendsto_hasDerivAt`: f′ → L für x → ∞ ⇒ f(x)/x → L. Hilfssätze `monotoneOn_of_hasDerivAt_nonneg`, `antitoneOn_of_hasDerivAt_nonpos`, `hasDerivAt_inv_sq` (Ableitung von 1/B² ist −2B′/B³).
+- `adiabatic_rate_of_limit`: B > 0 und B′/B³ → −2 ⇒ 4ξB² → 1, also B ~ (4 ln ρ)^(−1/2). Über die Größe von B wird nichts vorausgesetzt; `adiabatic_sq_tendsto_zero`: B² → 0 folgt. `adiabatic_rate_in_rho`: dasselbe in ρ.
+- `inner_rate_of_adiabatic_limit`: Aus der Folgerung von `adiabatic_inner_conjecture` (B = −Θ′ > 0, differenzierbar, B′/B³ → −2) folgt 4ξB² → 1.
+- `adiabatic_log_correction`: B → 0 und |B′/B³ + 2| ≤ cB² für große ξ ⇒ |1/B² − 4ξ| ≤ K + c ln ξ. Der Fehler O(B²) verschiebt 1/B² also nur um einen Logarithmus.
+- `adiabatic_range_bound`: auf einem endlichen Bereich [ξ₁, ξ₂] (Form von `AdiabaticOnRange`): aus |B′/B³ + 2| ≤ cB² und cB² ≤ β folgt |1/B(ξ₂)² − 1/B(ξ₁)² − 4(ξ₂ − ξ₁)| ≤ 2β(ξ₂ − ξ₁).
+
+Nicht bewiesen: die gestörte Gleichung selbst für die Schicht, also die Herleitung aus der Biot–Savart-/Plemelj-Darstellung mit Fehlerschranke (das wäre der Kern einer Übertragung der Methode von Li–Lin–Weiss–Xie); `adiabatic_inner_conjecture` und `adiabatic_betz_conjecture` bleiben Vermutungen. L1–L4 sind unverändert. Die BADE-Vermutung bleibt unbewiesen.
+
+Stand: 36 Module, 214 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Der Build auf dem Notebook (`build-pruefen.bat`) steht noch aus.
