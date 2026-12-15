@@ -10,7 +10,7 @@ the flow at the disc edge.
 contains the proved parts, a precise formal statement of the conjecture, and one
 theorem that reduces the conjecture to an explicit list of named hypotheses.
 
-Lean 4.35.0, Mathlib v4.35.0. The library `BADE` contains no `sorry`; all 204
+Lean 4.35.0, Mathlib v4.35.0. The library `BADE` contains no `sorry`; all 214
 checked results depend only on the standard axioms `propext`,
 `Classical.choice`, `Quot.sound` (`Axioms.lean`).
 
@@ -49,7 +49,7 @@ The formal statement is `BADE_conjecture` in `BADE/Statement.lean` (with
 | T7 | Balances of the stream tube | mass and energy derived; axial momentum assumed | `Balances`, `StreamTube` |
 | T8 | Far wake: u_w = 1/3, u_d = 2/3, r_w = √2 | proved from the balances | `MomentumTheory`, `StreamTube`, `Conditional` |
 | BadeCp | Power coefficient for uniform load b: c_P = 4 b ψ_e; the sheet enters only through ψ_e | proved, given a stream function | `PowerCoefficient` |
-| Adiabatic | Adiabatic law of the slowly turning spiral: dB/d ln ρ = −2B³, M = ½ coth(2πB) | first-order formula derived from the Plemelj representation; the law proved as limits B → 0 of it; for the sheet itself a conjecture | `Adiabatic`, `AdiabaticPlemelj`, `AdiabaticStatement` |
+| Adiabatic | Adiabatic law of the slowly turning spiral: dB/d ln ρ = −2B³, M = ½ coth(2πB) | first-order formula derived from the Plemelj representation; the law proved as limits B → 0 of it; for the sheet itself a conjecture | `Adiabatic`, `AdiabaticPlemelj`, `AdiabaticODE`, `AdiabaticStatement` |
 | T9 | Existence of the global flow | open | `FlowDefs`, `Statement` |
 
 `BADE_conditional` (`BADE/Conditional.lean`) collects T0–T2, T7 and T8 in one
@@ -399,6 +399,33 @@ conjecture is not obtained. The BADE conjecture remains unproved.
 A map of all results and their dependencies (green: theorem, red: conjecture, grey:
 hypothesis) is in [`DEPENDENCIES.md`](DEPENDENCIES.md).
 
+## Addendum: the perturbed adiabatic ODE (`BADE/AdiabaticODE.lean`)
+
+For the actual sheet the adiabatic law can at best hold up to an error. This file
+proves what a *perturbed* law implies for the turning rate B as a function of
+ξ = ln ρ (no `sorry`):
+
+* `adiabatic_rate_of_limit`: if B > 0 and B′/B³ → −2 as ξ → ∞, then 4ξB² → 1,
+  i.e. B ~ (4 ln ρ)^{−1/2}; `adiabatic_sq_tendsto_zero`: B² → 0 (not assumed);
+  `adiabatic_rate_in_rho`: the same in the variable ρ.
+* `inner_rate_of_adiabatic_limit`: the conclusion of `adiabatic_inner_conjecture`
+  implies 4ξB² → 1 for the turning rate B = −Θ′ of the inner problem.
+* `adiabatic_log_correction`: if B → 0 and |B′/B³ + 2| ≤ cB² eventually, then
+  |1/B² − 4ξ| ≤ K + c ln ξ: the error O(B²) changes 1/B² only by a logarithm.
+* `adiabatic_range_bound`: on a finite range [ξ₁, ξ₂] (the form of
+  `AdiabaticOnRange`), |B′/B³ + 2| ≤ cB² and cB² ≤ β give
+  |1/B(ξ₂)² − 1/B(ξ₁)² − 4(ξ₂ − ξ₁)| ≤ 2β(ξ₂ − ξ₁).
+* `tendsto_div_of_tendsto_hasDerivAt`: f′ → L implies f(x)/x → L.
+
+Context: in the "Potential Theoretic Reduction to ODE" of Li, Lin, Weiss and Xie
+(arXiv:2608.18913) a representation formula evaluated on the free surface yields a
+perturbed integral equation for the profile, and the last steps pass from the
+perturbed equation to the ODE and its asymptotics. This file is the analogue of those
+last steps for the adiabatic law, in the simplest form (first-order ODE, perturbation
+already in differential form). Not proved: the perturbed law itself for the sheet,
+i.e. the derivation from the Biot–Savart / Plemelj representation with an error bound;
+`adiabatic_inner_conjecture` and `adiabatic_betz_conjecture` remain conjectures.
+
 ## What is open
 
 * Existence of the global flow (T9). This is an open research problem.
@@ -413,7 +440,7 @@ hypothesis) is in [`DEPENDENCIES.md`](DEPENDENCIES.md).
 
 ## Contents
 
-* `BADE/` – the library (35 modules, about 10400 lines), `BADE.lean` – its root.
+* `BADE/` – the library (36 modules, about 10650 lines), `BADE.lean` – its root.
 * `Axioms.lean` – `#print axioms` for the main results.
 * `DEPENDENCIES.md` – diagrams of the theorems, conjectures and hypotheses and how
   they depend on each other.

@@ -203,3 +203,13 @@ import BADE
 #print axioms BADE.ss_sheet_strength_betz
 #print axioms BADE.ss_sheet_strength_sq
 #print axioms BADE.ss_strength_mul_signedMean
+#print axioms BADE.monotoneOn_of_hasDerivAt_nonneg
+#print axioms BADE.antitoneOn_of_hasDerivAt_nonpos
+#print axioms BADE.tendsto_div_of_tendsto_hasDerivAt
+#print axioms BADE.hasDerivAt_inv_sq
+#print axioms BADE.adiabatic_rate_of_limit
+#print axioms BADE.adiabatic_sq_tendsto_zero
+#print axioms BADE.adiabatic_rate_in_rho
+#print axioms BADE.inner_rate_of_adiabatic_limit
+#print axioms BADE.adiabatic_log_correction
+#print axioms BADE.adiabatic_range_bound
