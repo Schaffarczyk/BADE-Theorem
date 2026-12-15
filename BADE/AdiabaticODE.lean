@@ -100,8 +100,8 @@ theorem tendsto_div_of_tendsto_hasDerivAt {f f' : ℝ → ℝ} {L : ℝ}
   filter_upwards [eventually_ge_atTop a', eventually_gt_atTop (2 * (|C₁| + |C₂|) / ε)]
     with x hx hxK
   have hx0 : 0 < x := lt_of_lt_of_le one_pos (le_trans (le_max_right a 1) hx)
-  have h1 : f x - (L + ε / 2) * x ≤ C₁ := hup left_mem_Ici hx hx
-  have h2 : C₂ ≤ f x - (L - ε / 2) * x := hlow left_mem_Ici hx hx
+  have h1 : f x - (L + ε / 2) * x ≤ C₁ := hup (Set.mem_Ici.2 le_rfl) hx hx
+  have h2 : C₂ ≤ f x - (L - ε / 2) * x := hlow (Set.mem_Ici.2 le_rfl) hx hx
   have hK : 2 * (|C₁| + |C₂|) < x * ε := (div_lt_iff₀ hε).1 hxK
   have e : f x / x - L = (f x - L * x) / x := by field_simp
   rw [Real.dist_eq, e, abs_div, abs_of_pos hx0, div_lt_iff₀ hx0, abs_lt]
@@ -116,6 +116,7 @@ theorem hasDerivAt_inv_sq {B : ℝ → ℝ} {b ξ : ℝ} (hB : HasDerivAt B b ξ
     HasDerivAt (fun η => (B η ^ 2)⁻¹) (-2 * (b / B ξ ^ 3)) ξ := by
   have h := (hB.pow 2).inv (pow_ne_zero 2 hne)
   refine h.congr_deriv ?_
+  simp only [Pi.pow_apply]
   field_simp
   ring
 
@@ -224,8 +225,8 @@ theorem adiabatic_log_correction {B B' : ℝ → ℝ} {c : ℝ} (hc : 0 ≤ c)
   set H := (B a ^ 2)⁻¹ - 4 * a + c * Real.log a with hH
   refine ⟨|G| + |H|, ?_⟩
   filter_upwards [eventually_ge_atTop a] with ξ hξ
-  have h1 : (B ξ ^ 2)⁻¹ - 4 * ξ - c * Real.log ξ ≤ G := hg left_mem_Ici hξ hξ
-  have h2 : H ≤ (B ξ ^ 2)⁻¹ - 4 * ξ + c * Real.log ξ := hh left_mem_Ici hξ hξ
+  have h1 : (B ξ ^ 2)⁻¹ - 4 * ξ - c * Real.log ξ ≤ G := hg (Set.mem_Ici.2 le_rfl) hξ hξ
+  have h2 : H ≤ (B ξ ^ 2)⁻¹ - 4 * ξ + c * Real.log ξ := hh (Set.mem_Ici.2 le_rfl) hξ hξ
   rw [abs_le]
   constructor
   · linarith [neg_abs_le H, abs_nonneg G]
