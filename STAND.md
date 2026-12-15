@@ -606,4 +606,4 @@ Bewiesen:
 
 Nicht bewiesen: die gestörte Gleichung selbst für die Schicht, also die Herleitung aus der Biot–Savart-/Plemelj-Darstellung mit Fehlerschranke (das wäre der Kern einer Übertragung der Methode von Li–Lin–Weiss–Xie); `adiabatic_inner_conjecture` und `adiabatic_betz_conjecture` bleiben Vermutungen. L1–L4 sind unverändert. Die BADE-Vermutung bleibt unbewiesen.
 
-Stand: 36 Module, 214 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Version 0.10.0: `CITATION.cff` trägt die Version 0.10.0 und erwähnt `AdiabaticODE`; das Release v0.10.0 wird erst nach dem Zusammenführen mit `main` angelegt. Der Build auf dem Notebook (`build-pruefen.bat`) steht noch aus.
+Stand: 36 Module, 214 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Version 0.10.0: `CITATION.cff` trägt die Version 0.10.0 und erwähnt `AdiabaticODE`; das Release v0.10.0 wird erst nach dem Zusammenführen mit `main` angelegt. Der vollständige Build auf dem Notebook (`build-pruefen.bat`) ist am 15.12.2026 ohne Fehler gelaufen (alle 36 Module EXIT 0, BUILD_EXIT=0, AXIOMS_EXIT=0, `sorry` nur in den drei Statement-Dateien).
