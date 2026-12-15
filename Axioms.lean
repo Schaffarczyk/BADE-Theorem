@@ -213,3 +213,13 @@ import BADE
 #print axioms BADE.inner_rate_of_adiabatic_limit
 #print axioms BADE.adiabatic_log_correction
 #print axioms BADE.adiabatic_range_bound
+#print axioms BADE.adR_one
+#print axioms BADE.adP_one
+#print axioms BADE.adH_kappa_one_im
+#print axioms BADE.adRate_one
+#print axioms BADE.adM_one
+#print axioms BADE.one_half_lt_adM_one
+#print axioms BADE.backward_exp_attraction
+#print axioms BADE.tendsto_atBot_of_hasDerivAt_exp_bound
+#print axioms BADE.spiral_of_exp_rate
+#print axioms BADE.spiral_of_backward_attraction
