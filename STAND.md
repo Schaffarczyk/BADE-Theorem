@@ -621,4 +621,4 @@ Bewiesen:
 
 Nicht bewiesen (das ist der eigentliche Inhalt von L4): dass die Betz-Schicht nahe der Kante die Anziehungsungleichung oder überhaupt eine ODE erfüllt; dass sie bis zur Kante nahe B = 1 bleibt; die Verbindung von Θ mit `SchmidtSparenbergEdge F` für eine Strömung F. L1–L4 sind unverändert. Die BADE-Vermutung bleibt unbewiesen.
 
-Stand: 37 Module, 224 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Version 0.11.0: `CITATION.cff` trägt die Version 0.11.0 und erwähnt `EdgeAttraction`; das Release v0.11.0 wird erst nach dem Zusammenführen mit `main` angelegt. Der Build auf dem Notebook (`build-pruefen.bat`) steht noch aus.
+Stand: 37 Module, 224 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Version 0.11.0: `CITATION.cff` trägt die Version 0.11.0 und erwähnt `EdgeAttraction`; das Release v0.11.0 wird erst nach dem Zusammenführen mit `main` angelegt. Der vollständige Build auf dem Notebook (`build-pruefen.bat`) ist am 15.12.2026 ohne Fehler gelaufen (alle 37 Module EXIT 0, BUILD_EXIT=0, AXIOMS_EXIT=0, `sorry` nur in den drei Statement-Dateien).
