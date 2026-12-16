@@ -639,4 +639,4 @@ Benannte Voraussetzungen (für keine Strömung bewiesen): Stetigkeit der einseit
 
 Nicht bewiesen: Eindeutigkeit des Staupunkts (Argumentprinzip, Windungszahlen 0 und −1, Abschn. 6.2 der Notiz); seine Lage; die Existenz der Verbindung selbst. L1–L4 sind unverändert. Die BADE-Vermutung bleibt unbewiesen.
 
-Stand: 38 Module, 235 Einträge in `Axioms.lean`. Version 0.12.0: `CITATION.cff` trägt die Version 0.12.0 und erwähnt `StagnationPoint`; das Release v0.12.0 wird erst nach dem Zusammenführen mit `main` angelegt. Build: noch nicht geprüft (weder CI noch Notebook).
+Stand: 38 Module, 235 Einträge in `Axioms.lean`. Version 0.12.0: `CITATION.cff` trägt die Version 0.12.0 und erwähnt `StagnationPoint`; das Release v0.12.0 wird erst nach dem Zusammenführen mit `main` angelegt. Build: Auf dem Notebook (`build-pruefen.bat`, 16.12.2026) ohne Fehler: alle 38 Module EXIT 0, BUILD_EXIT=0, AXIOMS_EXIT=0, 235 Einträge, alle nur mit `propext`, `Classical.choice`, `Quot.sound`; `sorry` nur in den drei Statement-Dateien. Die CI auf GitHub ist ebenfalls grün. Korrektur beim Bauen: `IsClosed.csSup_mem` statt `IsClosed.sSup_mem`.
