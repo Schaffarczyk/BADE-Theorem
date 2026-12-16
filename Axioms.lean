@@ -234,3 +234,10 @@ import BADE
 #print axioms BADE.IsBetzFlow.exists_stagnation_on_sheet
 #print axioms BADE.IsBetzFlow.exists_stagnation_of_edge_counterflow
 #print axioms BADE.IsBetzFlow.exists_stagnation_of_gamma
+#print axioms BADE.fderiv_apply_of_agree
+#print axioms BADE.fderiv_tangent_eq_zero
+#print axioms BADE.hasDerivAt_psi_along_sheet
+#print axioms BADE.psi_sheet_eq_edge
+#print axioms BADE.IsStreamFunctionOffSheet.toIsStreamFunction
+#print axioms BADE.IsStreamFunction.toOffSheet
+#print axioms BADE.BetzCore.of_offSheet

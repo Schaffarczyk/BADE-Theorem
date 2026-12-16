@@ -489,6 +489,35 @@ one-sided limits on the sheet). Not formalised: uniqueness of the stagnation poi
 manuscript in preparation counts zeros with the argument principle for q̄²), and its
 position. The BADE conjecture is not proved.
 
+## Addendum: the sheet lies on the streamline ψ = ψ(E) (`BADE/SheetStreamline.lean`)
+
+Until now the position of the sheet on a streamline was assumed: it is the field
+`IsStreamFunction.sheet : ψ(Γ(s)) = ψe` for all s > 0 (in `BetzCore` part of the field
+`stream`, i.e. of L1). Here it is derived. The field is replaced by a regularity
+hypothesis on ψ, and the value is identified as ψe = ψ(E). Proved (no `sorry`):
+
+* `fderiv_apply_of_agree`, `fderiv_tangent_eq_zero`: if ψ is C¹ up to the sheet from
+  one side, its gradient at Γ(s) is the one-sided limit of (−r v, r u), i.e. r times the
+  one-sided velocity turned by a right angle. The one-sided velocity is tangential
+  (`sheet_tangentPlus`, `sheet_tangentMinus`), so the gradient is normal to the sheet.
+* `hasDerivAt_psi_along_sheet`: d/ds ψ(Γ(s)) = 0 for s > 0.
+* `psi_sheet_eq_edge`: ψ(Γ(s)) = ψ(E) for all s > 0 (constancy on (0, ∞), and
+  Γ(s) → E for s → 0⁺ with the continuity of ψ).
+* `IsStreamFunctionOffSheet.toIsStreamFunction`: `IsStreamFunction F ψ (ψ E)`;
+  `BetzCore.of_offSheet`: `BetzCore` with ψe = ψ(E), without assuming the field `sheet`.
+
+Named hypotheses, not proved for any flow: `IsStreamFunctionOffSheet` (the fields of
+`IsStreamFunction` without `sheet`: continuity on r ≥ 0, ∂ψ/∂r = r u, ∂ψ/∂x = −r v in
+the fluid region, ψ = 0 on the axis) and `SheetOneSidedC1`: near every sheet point Γ(s)
+there is a C¹ function φ on an open set that agrees with ψ on the sheet near Γ(s) and with
+ψ near the points Γ(s) + ε n(s) of the fluid region for all small ε > 0, or for all small
+ε < 0 (one side suffices, and the side may change along the sheet). This hypothesis is of
+a different kind from the field it replaces: it says nothing about where the sheet is,
+only that ψ is a classical function up to it from one side. It is not logically weaker:
+the field `sheet` and the other fields of `IsStreamFunction` do not imply it. The
+smoothness of the sheet itself (C² for s > 0, `sheet_smooth`) remains a field of
+`IsBetzFlow` and is not derived. L1–L4 are unchanged. The BADE conjecture is not proved.
+
 ## What is open
 
 * Existence of the global flow (T9). This is an open research problem.
@@ -498,12 +527,13 @@ position. The BADE conjecture is not proved.
   sequence. The spiral cannot be an energy minimiser, so the standard theory of
   free boundaries does not apply directly.
 * The hypotheses of `BADEHypotheses`: position of the sheet, speed bound,
-  existence of a stream function, parallel-jet behaviour of the far wake, the
+  existence of a stream function (that the sheet lies on the streamline ψ = ψ(E)
+  follows from one-sided C¹ regularity of ψ, `SheetStreamline`), parallel-jet behaviour of the far wake, the
   axial momentum balance. It is not proved that they can be satisfied together.
 
 ## Contents
 
-* `BADE/` – the library (38 modules, about 11200 lines), `BADE.lean` – its root.
+* `BADE/` – the library (39 modules, about 11450 lines), `BADE.lean` – its root.
 * `Axioms.lean` – `#print axioms` for the main results.
 * `DEPENDENCIES.md` – diagrams of the theorems, conjectures and hypotheses and how
   they depend on each other.

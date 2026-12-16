@@ -640,3 +640,24 @@ Benannte Voraussetzungen (für keine Strömung bewiesen): Stetigkeit der einseit
 Nicht bewiesen: Eindeutigkeit des Staupunkts (Argumentprinzip, Windungszahlen 0 und −1, Abschn. 6.2 der Notiz); seine Lage; die Existenz der Verbindung selbst. L1–L4 sind unverändert. Die BADE-Vermutung bleibt unbewiesen.
 
 Stand: 38 Module, 235 Einträge in `Axioms.lean`. Version 0.12.0: `CITATION.cff` trägt die Version 0.12.0 und erwähnt `StagnationPoint`; das Release v0.12.0 wird erst nach dem Zusammenführen mit `main` angelegt. Build: Auf dem Notebook (`build-pruefen.bat`, 16.12.2026) ohne Fehler: alle 38 Module EXIT 0, BUILD_EXIT=0, AXIOMS_EXIT=0, 235 Einträge, alle nur mit `propext`, `Classical.choice`, `Quot.sound`; `sorry` nur in den drei Statement-Dateien. Die CI auf GitHub ist ebenfalls grün. Korrektur beim Bauen: `IsClosed.csSup_mem` statt `IsClosed.sSup_mem`.
+
+## Nachtrag 16.12.2026 (30): Die Schicht liegt auf der Stromlinie ψ = ψ(E) (`BADE/SheetStreamline.lean`, kein `sorry`)
+
+Anlass: Frage, ob bewiesen ist, dass die Wirbelschicht auf der Stromlinie ψ = ψ_E liegt. Bisher nicht: Das war das Feld `IsStreamFunction.sheet : ψ(Γ(s)) = ψe` für s > 0, vorausgesetzt zusammen mit der Existenz von ψ (in `BetzCore` Teil des Feldes `stream`, also von L1). Jetzt ist es hergeleitet; das Feld ist durch eine Regularitätsvoraussetzung an ψ ersetzt, und der Wert ist als ψe = ψ(E) bestimmt.
+
+Bewiesen:
+
+- `fderiv_apply_of_agree`: Ist φ in einem Punkt p der Strömung differenzierbar und stimmt nahe p mit ψ überein, so ist dφ(p)·T = T₁(−r v) + T₂(r u).
+- `fderiv_tangent_eq_zero`: Stimmt die C¹-Funktion φ nahe Γ(s) auf einer Seite (längs der Normalen) mit ψ überein, so ist ∇φ(Γ(s)) der einseitige Grenzwert von (−r v, r u), also r mal die um einen rechten Winkel gedrehte einseitige Geschwindigkeit. Diese ist tangential (`sheet_tangentPlus`, `sheet_tangentMinus`), also dφ(Γ(s))·Γ′(s) = 0.
+- `hasDerivAt_psi_along_sheet`: d/ds ψ(Γ(s)) = 0 für s > 0.
+- `psi_sheet_eq_edge`: ψ(Γ(s)) = ψ(E) für alle s > 0 (Konstanz auf (0, ∞) mit dem Mittelwertsatz, Wert aus Γ(s) → E für s → 0⁺, `sheet_start`, und der Stetigkeit von ψ).
+- `IsStreamFunctionOffSheet.toIsStreamFunction`: `IsStreamFunction F ψ (ψ E)`; `IsStreamFunction.toOffSheet`: Umkehrung für die übrigen Felder; `BetzCore.of_offSheet`: `BetzCore` mit ψe = ψ(E), ohne das Feld `sheet` vorauszusetzen.
+
+Benannte Voraussetzungen (für keine Strömung bewiesen):
+
+- `IsStreamFunctionOffSheet F ψ`: die Felder von `IsStreamFunction` ohne `sheet` (Stetigkeit auf r ≥ 0, ∂ψ/∂r = r u, ∂ψ/∂x = −r v im Strömungsgebiet, ψ = 0 auf der Achse).
+- `SheetOneSidedC1 F ψ`: ψ ist von einer Seite C¹ bis an die Schicht, lokal: Zu jedem Schichtpunkt Γ(s) gibt es eine C¹-Funktion φ auf einer offenen Umgebung, die nahe Γ(s) auf der Schicht mit ψ übereinstimmt und nahe den Punkten Γ(s) + ε n(s) des Strömungsgebiets für alle kleinen ε > 0 oder für alle kleinen ε < 0 mit ψ übereinstimmt. Eine Seite genügt; die Seite darf längs der Schicht wechseln.
+
+Einordnung: Die neue Voraussetzung ist anderer Art als das ersetzte Feld. Sie sagt nichts darüber, wo die Schicht liegt, sondern nur, dass ψ bis an die Schicht eine klassische (einseitig C¹) Funktion ist. Logisch schwächer ist sie nicht: Das Feld `sheet` folgt nicht aus ihr allein (es braucht die Tangentialität aus `IsBetzFlow`), und umgekehrt folgt sie nicht aus `IsStreamFunction`. Die Glattheit der Schicht selbst (C² für s > 0, `sheet_smooth`, regulär, `sheet_regular`) bleibt ein Feld von `IsBetzFlow` und ist nicht hergeleitet; an der Kante (s → 0⁺) wird nur Γ(s) → E verlangt. L1–L4 sind unverändert. Die BADE-Vermutung bleibt unbewiesen.
+
+Stand: 39 Module, 242 Einträge in `Axioms.lean`. Version 0.13.0: `CITATION.cff` trägt die Version 0.13.0 und erwähnt `SheetStreamline`; das Release v0.13.0 wird erst nach dem Zusammenführen mit `main` angelegt. Build: Auf dem Notebook (`build-pruefen.bat`, 16.12.2026) ohne Fehler: alle 39 Module EXIT 0, BUILD_EXIT=0, AXIOMS_EXIT=0, 242 Einträge, alle nur mit `propext`, `Classical.choice`, `Quot.sound`; `sorry` nur in den drei Statement-Dateien.
