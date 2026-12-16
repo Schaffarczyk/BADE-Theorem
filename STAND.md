@@ -622,3 +622,21 @@ Bewiesen:
 Nicht bewiesen (das ist der eigentliche Inhalt von L4): dass die Betz-Schicht nahe der Kante die Anziehungsungleichung oder überhaupt eine ODE erfüllt; dass sie bis zur Kante nahe B = 1 bleibt; die Verbindung von Θ mit `SchmidtSparenbergEdge F` für eine Strömung F. L1–L4 sind unverändert. Die BADE-Vermutung bleibt unbewiesen.
 
 Stand: 37 Module, 224 Einträge in `Axioms.lean`, nur die drei Standardaxiome. Version 0.11.0: `CITATION.cff` trägt die Version 0.11.0 und erwähnt `EdgeAttraction`; das Release v0.11.0 wird erst nach dem Zusammenführen mit `main` angelegt. Der vollständige Build auf dem Notebook (`build-pruefen.bat`) ist am 15.12.2026 ohne Fehler gelaufen (alle 37 Module EXIT 0, BUILD_EXIT=0, AXIOMS_EXIT=0, `sorry` nur in den drei Statement-Dateien).
+
+## Nachtrag 16.12.2026 (29): Ein Staupunkt der Nachlaufströmung auf der Schicht (`BADE/StagnationPoint.lean`, kein `sorry`)
+
+Anlass: Die Notiz „The vortex sheet of the Betz-loaded actuator disc from the far wake to the edge“ (1.12.2026, Abschn. 6.2) beschreibt zwischen der langsam drehenden Spirale (Nachlaufseite gleich gerichtet) und dem Kantenzustand (Schmidt–Sparenberg, entgegen gerichtet) genau einen Staupunkt der Nachlaufströmung auf der Schicht, mit V_in = 0, V_out = λ, V_t,m = λ/2. Formalisiert ist die Existenz über den Zwischenwertsatz; die Eindeutigkeit (Nullstellenzählung mit dem Argumentprinzip für q̄²) nicht.
+
+Bewiesen:
+
+- `exists_zero_of_sign_change`: f stetig auf [a, b], f(a) < 0 < f(b) ⇒ Nullstelle in (a, b). `exists_last_zero_of_sign_change`: es gibt eine größte Nullstelle t, und f > 0 auf (t, b].
+- `exists_stagnation_of_sign_change`: skalare Form für allgemeine Last: V_out ≥ 0, V_out² − V_in² = λ², V_in (mit Vorzeichen) stetig, an einem Ende negativ, am anderen positiv ⇒ es gibt einen Punkt mit V_in = 0, V_out = λ, Mittel λ/2, Stärke λ. `stagnation_strength_mul_mean`: dort Stärke mal Mittel = λ²/2 = −b.
+- `Flow.signedWake`: Komponente von v⁻ in Richtung v⁺, ohne Wahl definiert; gleich c|v⁺| bei v⁻ = c v⁺ (`Flow.signedWake_eq_coeff`); stetig, wo v⁺, v⁻ stetig sind und v⁺ ≠ 0 (`Flow.continuousOn_signedWake`). `Flow.values_at_stagnation`: bei v⁻ = 0 und Sprung 8/9 ist |v⁺| = γ = 2√2/3 und das vorzeichenbehaftete Mittel √2/3.
+- `Flow.exists_stagnation_on_sheet`: auf [s₁, s₂] Sprung 8/9, Kollinearität, Stetigkeit von v⁺ und v⁻, entgegen gerichtet in s₁, gleich gerichtet (c > 0, `CoDirectionalAt`) in s₂ ⇒ es gibt einen äußersten Staupunkt t ∈ (s₁, s₂) mit diesen Werten, und auf (t, s₂] ist die Strömung gleich gerichtet. `IsBetzFlow.exists_stagnation_on_sheet`: dasselbe für eine Betz-Strömung mit der Lage der Schicht; Sprung und Kollinearität sind dann bewiesen (Nachtrag 26).
+- `IsBetzFlow.exists_stagnation_of_edge_counterflow`: Randform – entgegen gerichtet in allen Schichtpunkten nahe der Kante (s → 0⁺) statt in einem Punkt s₁. `IsBetzFlow.exists_stagnation_of_gamma`: dieselbe Aussage mit γ > 2√2/3 in s₁ und γ < 2√2/3 in s₂.
+
+Benannte Voraussetzungen (für keine Strömung bewiesen): Stetigkeit der einseitigen Geschwindigkeiten längs der Schicht; Gegenrichtung nahe der Kante (im Schmidt–Sparenberg-Modell wahr, `ss_counterDirectional`; dass eine globale Strömung nahe der Kante in diesem Zustand ist, ist nicht bewiesen, `SchmidtSparenbergEdge` betrifft nur die Geometrie); Gleichrichtung in einem Punkt weiter außen (die Werte des fernen Nachlaufs aus `betz_far_wake` sind nicht auf die einseitigen Grenzwerte auf der Schicht übertragen).
+
+Nicht bewiesen: Eindeutigkeit des Staupunkts (Argumentprinzip, Windungszahlen 0 und −1, Abschn. 6.2 der Notiz); seine Lage; die Existenz der Verbindung selbst. L1–L4 sind unverändert. Die BADE-Vermutung bleibt unbewiesen.
+
+Stand: 38 Module, 235 Einträge in `Axioms.lean`. Version 0.12.0: `CITATION.cff` trägt die Version 0.12.0 und erwähnt `StagnationPoint`; das Release v0.12.0 wird erst nach dem Zusammenführen mit `main` angelegt. Build: noch nicht geprüft (weder CI noch Notebook).
