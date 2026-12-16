@@ -453,6 +453,42 @@ B = 1 (about +0.98) is not reliable. The correct linearisation is the mode probl
 the sheet stays near B = 1 up to the edge, and the connection of Θ with
 `SchmidtSparenbergEdge F` for a flow F.
 
+## Addendum: a stagnation point of the wake-side flow on the sheet (`BADE/StagnationPoint.lean`)
+
+`CounterFlow` shows that the one-sided velocities on the sheet are collinear,
+v⁻ = c v⁺, and that each sheet point is a wake-side stagnation point (c = 0),
+co-directional (c > 0) or opposed (c < 0). In the Schmidt–Sparenberg edge state they are
+opposed (c = −e^(−π)); in the far wake they are co-directional. Between the two the
+intermediate value theorem gives a stagnation point. Proved (no `sorry`):
+
+* `exists_zero_of_sign_change`, `exists_last_zero_of_sign_change`: a function continuous
+  on [a, b] with f(a) < 0 < f(b) has a zero in (a, b), and a largest one t with f > 0
+  on (t, b].
+* `exists_stagnation_of_sign_change`: scalar form for a general load. With
+  V_out ≥ 0, V_out² − V_in² = λ² and the signed wake speed V_in continuous, negative at
+  one end and positive at the other, there is a point with V_in = 0, V_out = λ, mean
+  (V_out + V_in)/2 = λ/2 and strength V_out − V_in = λ.
+* `Flow.signedWake`: the component of v⁻ along v⁺, equal to c|v⁺|
+  (`Flow.signedWake_eq_coeff`); continuous where v⁺, v⁻ are continuous and v⁺ ≠ 0
+  (`Flow.continuousOn_signedWake`). `Flow.values_at_stagnation`: where v⁻ = 0,
+  |v⁺| = γ = 2√2/3 and the signed mean is √2/3.
+* `Flow.exists_stagnation_on_sheet`, `IsBetzFlow.exists_stagnation_on_sheet`: on a
+  parameter interval [s₁, s₂] of the sheet, with v⁺, v⁻ continuous, opposed at s₁ and
+  co-directional at s₂, there is an outermost wake-side stagnation point t in (s₁, s₂),
+  with the values above, and the velocities are co-directional on (t, s₂]. For a Betz
+  flow with the position of the sheet the jump 8/9 and collinearity are proved.
+* `IsBetzFlow.exists_stagnation_of_edge_counterflow`: the same with "opposed at all
+  sheet points close to the edge" in place of s₁. `IsBetzFlow.exists_stagnation_of_gamma`:
+  the same with γ > 2√2/3 at s₁ and γ < 2√2/3 at s₂.
+
+Hypotheses, not proved for any flow: continuity of v⁺ and v⁻ along the sheet; opposed
+velocities near the edge (true in the Schmidt–Sparenberg model, `ss_counterDirectional`,
+but `SchmidtSparenbergEdge` concerns the geometry of the sheet only); co-direction at some
+point farther out (the far-wake values of `betz_far_wake` are not transferred to the
+one-sided limits on the sheet). Not formalised: uniqueness of the stagnation point (the
+manuscript in preparation counts zeros with the argument principle for q̄²), and its
+position. The BADE conjecture is not proved.
+
 ## What is open
 
 * Existence of the global flow (T9). This is an open research problem.
@@ -467,7 +503,7 @@ the sheet stays near B = 1 up to the edge, and the connection of Θ with
 
 ## Contents
 
-* `BADE/` – the library (37 modules, about 10900 lines), `BADE.lean` – its root.
+* `BADE/` – the library (38 modules, about 11200 lines), `BADE.lean` – its root.
 * `Axioms.lean` – `#print axioms` for the main results.
 * `DEPENDENCIES.md` – diagrams of the theorems, conjectures and hypotheses and how
   they depend on each other.

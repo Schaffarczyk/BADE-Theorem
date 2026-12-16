@@ -54,17 +54,21 @@ abstract: >-
   (AdiabaticODE; the perturbed law itself is not proved for the sheet). The
   Schmidt-Sparenberg rate B = 1 is a fixed point of the first-order formula, and a
   backward attraction inequality for B near the edge would give the spiral statement
-  of L4 (EdgeAttraction; the inequality is not proved). Open: these four
-  statements. The Lean code was generated with
+  of L4 (EdgeAttraction; the inequality is not proved). If the one-sided velocities
+  are continuous along the sheet, opposed near the edge and co-directional farther
+  out, the wake-side flow has a stagnation point on the sheet, the outermost one with
+  outer speed and strength 2 sqrt(2)/3 (StagnationPoint; intermediate value theorem;
+  the three hypotheses are not proved for the flow, uniqueness is not formalised).
+  Open: these four statements. The Lean code was generated with
   the AI assistant Claude (Anthropic) and is verified by the Lean kernel.
 authors:
   - family-names: Schaffarczyk
     given-names: Alois Peter
     orcid: "https://orcid.org/0000-0002-9357-3232"
     affiliation: "University of Applied Sciences Kiel"
-version: 0.11.0
+version: 0.12.0
 doi: 10.5281/zenodo.24775307
-date-released: 2026-12-15
+date-released: 2026-12-16
 license: Apache-2.0
 repository-code: "https://github.com/Schaffarczyk/BADE-Theorem"
 keywords:
