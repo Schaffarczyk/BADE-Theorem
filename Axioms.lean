@@ -223,3 +223,14 @@ import BADE
 #print axioms BADE.tendsto_atBot_of_hasDerivAt_exp_bound
 #print axioms BADE.spiral_of_exp_rate
 #print axioms BADE.spiral_of_backward_attraction
+#print axioms BADE.exists_zero_of_sign_change
+#print axioms BADE.exists_last_zero_of_sign_change
+#print axioms BADE.exists_stagnation_of_sign_change
+#print axioms BADE.stagnation_strength_mul_mean
+#print axioms BADE.Flow.signedWake_eq_coeff
+#print axioms BADE.Flow.continuousOn_signedWake
+#print axioms BADE.Flow.values_at_stagnation
+#print axioms BADE.Flow.exists_stagnation_on_sheet
+#print axioms BADE.IsBetzFlow.exists_stagnation_on_sheet
+#print axioms BADE.IsBetzFlow.exists_stagnation_of_edge_counterflow
+#print axioms BADE.IsBetzFlow.exists_stagnation_of_gamma

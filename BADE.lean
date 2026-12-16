@@ -35,3 +35,4 @@ import BADE.Weyl
 import BADE.TransitTime
 import BADE.MomentumBalance
 import BADE.CounterFlow
+import BADE.StagnationPoint
