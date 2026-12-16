@@ -77,7 +77,7 @@ theorem exists_last_zero_of_sign_change {f : ℝ → ℝ} {a b : ℝ} (hab : a �
   obtain ⟨s0, hs0, hfs0⟩ := exists_zero_of_sign_change hab hf ha hb
   have hne : (Icc a b ∩ f ⁻¹' {0}).Nonempty := ⟨s0, Ioo_subset_Icc_self hs0, hfs0⟩
   have hbdd : BddAbove (Icc a b ∩ f ⁻¹' {0}) := ⟨b, fun x hx => hx.1.2⟩
-  have htZ : sSup (Icc a b ∩ f ⁻¹' {0}) ∈ Icc a b ∩ f ⁻¹' {0} := hZc.sSup_mem hne hbdd
+  have htZ : sSup (Icc a b ∩ f ⁻¹' {0}) ∈ Icc a b ∩ f ⁻¹' {0} := hZc.csSup_mem hne hbdd
   set t := sSup (Icc a b ∩ f ⁻¹' {0})
   have hft : f t = 0 := htZ.2
   have hta : a < t := by
