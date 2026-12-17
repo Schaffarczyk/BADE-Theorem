@@ -66,6 +66,14 @@ abstract: >-
   density (v+ - v-).tangent has one sign along the whole sheet, also in the counter-flow
   region near the edge, with |density| = gamma > 0 (FixedSignOfGammaOnSheet; a statement
   about an assumed flow, not a proof of existence).
+  Existence L1 is split along a smoothed loading (RegularizedLoading): with the pressure
+  jump (4/9) g(r), g smooth, non-increasing and zero at the edge (example
+  1 - exp(-(1 - r)/epsilon)), the sheet becomes a vortex layer and the wake solves a
+  semilinear equation with head H(psi) = H0 - (4/9) g(R(psi)); L1 follows from existence for
+  small epsilon with uniform bounds (assuming no reverse flow through the disc and no closed
+  streamlines in the wake), compactness of the family, and the structure of the limit
+  (sheet from the edge carrying the jump). None of the three is proved; proved are the
+  implication and the fixed sign of the vorticity of a regularised flow.
   Open: these four statements. The Lean code was generated with
   the AI assistant Claude (Anthropic) and is verified by the Lean kernel.
 authors:
@@ -73,7 +81,7 @@ authors:
     given-names: Alois Peter
     orcid: "https://orcid.org/0000-0002-9357-3232"
     affiliation: "University of Applied Sciences Kiel"
-version: 0.14.0
+version: 0.15.0
 doi: 10.5281/zenodo.24775307
 date-released: 2026-12-17
 license: Apache-2.0

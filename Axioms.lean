@@ -253,3 +253,15 @@ import BADE
 #print axioms BADE.IsBetzFlow.signedGamma_fixed_sign
 #print axioms BADE.IsBetzFlow.signedGamma_eq_gamma_of_one_point
 #print axioms BADE.IsBetzFlow.signedGamma_same_sign_counter_co
+#print axioms BADE.expLoad_loadProfile
+#print axioms BADE.expLoad_hasDerivAt
+#print axioms BADE.expLoad_tendsto_one
+#print axioms BADE.expLoad_approx
+#print axioms BADE.expLoad_total_tendsto
+#print axioms BADE.headOf_monotoneOn
+#print axioms BADE.headOf_hasDerivAt
+#print axioms BADE.headOf_total
+#print axioms BADE.headOf_total_le
+#print axioms BADE.RegularizedBetzFlow.stokesL_nonneg
+#print axioms BADE.openExistence_of_regularized
+#print axioms BADE.BADE_of_regularized

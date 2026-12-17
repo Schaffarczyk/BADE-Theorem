@@ -45,6 +45,17 @@ u → 1 on the mantle along a sequence of growing cylinders. The mantle fluxes a
 ψ_e = u_w r_w²/2 are derived, not assumed (`openFroude_of_open`, `BADE_of_open_statements'`).
 L3a and L3b themselves are open.
 
+**L1 split (`RegularizedLoading.lean`).** Smooth the load towards the edge,
+Δp = (4/9) g(r) with g C¹, non-increasing, g(1) = 0 (example g_ε(r) = 1 − exp(−(1 − r)/ε)).
+For fixed g the sheet is a vortex layer and the wake solves L ψ = r² H′(ψ),
+H(ψ) = H₀ − (4/9) g(R(ψ)), R the inverse of the trace ψ(0, ·); no free boundary.
+L1 follows from L1a (`OpenRegularizedExistence`: existence for small ε with ε-independent
+bounds, assuming no reverse flow through the disc and no closed streamlines in the wake),
+L1b-i (`OpenSheetCompactness`: locally uniform convergence to a limit that is L-harmonic off
+{x ≥ 0, ψ = ψE}) and L1b-ii (`OpenSheetStructure`: the limit satisfies `BetzCore`, i.e. the
+level set is a sheet from the edge carrying the jump). Proved: the implication, and that the
+vorticity of a regularised flow has one sign in the wake. All three statements are open.
+
 ## What is proved towards L4, assuming L2
 
 * Rescalings Ψ_ρ(X) = (ψ(E + ρX) − ψ_e)/ρ are compact; limits Ψ₀ exist (`GlobalBlowUp`).
