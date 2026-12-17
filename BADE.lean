@@ -39,3 +39,4 @@ import BADE.StagnationPoint
 import BADE.SheetStreamline
 import BADE.FixedSignOfGammaOnSheet
 import BADE.RegularizedLoading
+import BADE.RegularizedFarWake

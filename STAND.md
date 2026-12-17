@@ -705,3 +705,21 @@ Bewiesen:
 Einordnung: Logisch ist das, wie L3 ⇐ L3a + L3b, eine Zerlegung in benannte offene Aussagen; bewiesen ist nur die Implikation und die elementaren Eigenschaften der Last. Ob eine regularisierte Lösung ohne Rückströmung durch die Scheibe und ohne geschlossene Stromlinien existiert, ist unbekannt; der Gegenstrom nahe der Kante in der scharfen Lösung mahnt hier zur Vorsicht. Das gleichmäßige Fernfeld ist nicht Teil von S4, sondern muss in L1b-i/L1b-ii mitbewiesen werden. L2–L4 sind unverändert. Die BADE-Vermutung bleibt unbewiesen.
 
 Stand: 41 Module, 266 Einträge in `Axioms.lean`. Version 0.15.0: `CITATION.cff` trägt die Version 0.15.0 und erwähnt `RegularizedLoading`; das Release v0.15.0 wird erst nach dem Zusammenführen mit `main` angelegt. Build: Auf dem Notebook (`build-pruefen.bat`, 17.12.2026) ohne Fehler: alle 41 Module EXIT 0, BUILD_EXIT=0, AXIOMS_EXIT=0, 266 Einträge, alle nur mit `propext`, `Classical.choice`, `Quot.sound`; `sorry` nur in den drei Statement-Dateien.
+
+## Nachtrag 17.12.2026 (33): Fernnachlauf der regularisierten Strömung (`BADE/RegularizedFarWake.lean`, kein `sorry`)
+
+Anlass: erste in ε gleichmäßige Schranke aus L1a, die wirklich bewiesen ist (Vorschlag A nach der Zerlegung in Nachtrag 32).
+
+Benannte Voraussetzung (nicht bewiesen): `FarWakeProfile g H₀ R ψE Φ rw`. Weit stromab ist die Strömung parallel, ψ(x, r) → Φ(r), mit Axialgeschwindigkeit u = Φ′(r)/r > 0 im Nachlauf, Druck gleich dem Umgebungsdruck 0 und Bernoulli u²/2 = H(Φ(r)), außerhalb des Nachlaufradius rw die Einheitsströmung; H₀ = 1/2 ist die Normierung stromauf (Geschwindigkeit 1, Druck 0). `FarWakeBernoulli g H₀ R ψ ψE`: ψ konvergiert gegen ein solches Profil. Prüfung der Skizze am Code: Mit `headOf` und H₀ = 1/2 ergibt sich genau u² = 1 − (8/9)·g(R(Φ(r))); die Skizze des Koordinators stimmte in der Normierung.
+
+Bewiesen, für jedes Lastprofil g, also gleichmäßig in ε:
+
+- `FarWakeProfile.farSpeed_sq`, `third_le_farSpeed`, `farSpeed_le_one`, `farSpeed_outer`: das Profil, 1/3 ≤ u ≤ 1 im Nachlauf, u = 1 außerhalb.
+- `FarWakeProfile.wakeRadius_sq_bounds`: Massenerhaltung, 2 ψE ≤ rw² ≤ 6 ψE (Vergleich von Φ mit r²/6 und r²/2 über das Monotonieprinzip, Hilfslemmata `quadratic_le_of_deriv_ge`, `le_quadratic_of_deriv_le`).
+- `RegularizedBetzFlow.wakeRadius_bounds`, `regularizedFamily_wakeRadius_bounds`: mit S4 (c ≤ ψE ≤ Cψ) gilt 2c ≤ rw² ≤ 6 Cψ, unabhängig von ε. `FarWakeProfile.radius_unique`, `RegularizedBetzFlow.farWake_radius_bounds`: der Radius im Feld `far_wake` von `RegularizedBetzFlow` ist der des Bernoulli-Profils. Damit ist der Teil des Fernfelds, der in Nachtrag 32 als „nicht Teil von S4“ vermerkt war, für den Nachlaufradius aus S4 und der Bernoulli-Voraussetzung gewonnen.
+- `FarWakeProfile.flux_le_of_crossing_le`: Haben alle Stromlinien in (0, r₁) die Scheibe innerhalb ρ₁ durchquert, so gilt 2 Φ(r₁) ≤ U(ρ₁)·r₁² mit U(ρ₁) = √(1 − (8/9) g(ρ₁)) (`speedOf`).
+- Grenzwert ε → 0 für g_ε = `expLoad ε`: `speedOf_expLoad_tendsto`, `farSpeed_tendsto_third` (auf Stromlinien, die die Scheibe innerhalb eines festen ρ₁ < 1 durchquert haben, u_ε → 1/3; mit `farSpeed_outer` das Betz-Profil 1/3 innen, 1 außen); `wakeRadius_limit_ge`, `wakeRadius_limit_le`, `wakeRadius_limit_betz` (aus rw_ε → rw₀, ψE_ε → ψE₀ und Fluss innerhalb ρ₁ → ψ₁ folgt 6 ψ₁ ≤ rw₀² ≤ 6 ψE₀; verschwindet der Fluss durch den Kreisring ρ₁ < r < 1 der Scheibe im Grenzwert, so rw₀² = 6 ψE₀, für Betz ψE₀ = 1/3, rw₀ = √2).
+
+Einordnung: Bewiesen sind Aussagen über ein angenommenes Fernfeld; dass die regularisierte Strömung ein solches Fernfeld hat, gehört zu L1a und bleibt Voraussetzung. Nicht bewiesen ist, dass der Fluss durch den äußeren Kreisring der Scheibe für ε → 0 verschwindet; ohne das gibt der Grenzwert nur 6 ψ₁ ≤ rw₀² ≤ 6 ψE₀. L1a, L1b-i, L1b-ii und L2–L4 sind unverändert. Die BADE-Vermutung bleibt unbewiesen.
+
+Stand: 42 Module, 284 Einträge in `Axioms.lean`. Version 0.16.0: `CITATION.cff` trägt die Version 0.16.0 und erwähnt `RegularizedFarWake`; das Release v0.16.0 wird erst nach dem Zusammenführen mit `main` angelegt. Build: Auf dem Notebook (`build-pruefen.bat`, 17.12.2026) ohne Fehler: alle 42 Module EXIT 0, BUILD_EXIT=0, AXIOMS_EXIT=0, 284 Einträge, alle nur mit `propext`, `Classical.choice`, `Quot.sound`; `sorry` nur in den drei Statement-Dateien. GitHub-CI auf dem Zweig grün.
