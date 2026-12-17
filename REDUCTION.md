@@ -56,6 +56,14 @@ L1b-i (`OpenSheetCompactness`: locally uniform convergence to a limit that is L-
 level set is a sheet from the edge carrying the jump). Proved: the implication, and that the
 vorticity of a regularised flow has one sign in the wake. All three statements are open.
 
+**Far wake of the regularised flow (`RegularizedFarWake.lean`).** Under the named
+hypothesis that the far wake is a parallel flow obeying Bernoulli with ambient pressure
+(`FarWakeProfile`), u² = 1 − (8/9) g(R(ψ)), so 1/3 ≤ u ≤ 1 for every load profile, and
+mass conservation gives 2 ψE ≤ rw² ≤ 6 ψE; with S4 the wake radius is bounded
+independently of ε. For g_ε the far-wake speed tends to the Betz value 1/3 on streamlines
+that crossed the disc inside a fixed radius ρ₁ < 1, and rw₀² = 6 ψE₀ in the limit if the
+flux through the annulus ρ₁ < r < 1 of the disc vanishes (not proved).
+
 ## What is proved towards L4, assuming L2
 
 * Rescalings Ψ_ρ(X) = (ψ(E + ρX) − ψ_e)/ρ are compact; limits Ψ₀ exist (`GlobalBlowUp`).

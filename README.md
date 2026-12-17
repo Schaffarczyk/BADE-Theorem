@@ -10,7 +10,7 @@ the flow at the disc edge.
 contains the proved parts, a precise formal statement of the conjecture, and one
 theorem that reduces the conjecture to an explicit list of named hypotheses.
 
-Lean 4.35.0, Mathlib v4.35.0. The library `BADE` contains no `sorry`; all 266
+Lean 4.35.0, Mathlib v4.35.0. The library `BADE` contains no `sorry`; all 284
 checked results depend only on the standard axioms `propext`,
 `Classical.choice`, `Quot.sound` (`Axioms.lean`).
 
@@ -596,10 +596,50 @@ to vortex sheet limits are known for closed sheets only, not for a sheet that st
 edge. Whether a regularised flow without reverse flow through the disc and without closed
 streamlines exists is not known. L2–L4 are unchanged. The BADE conjecture is not proved.
 
+## Addendum: the far wake of the regularised flow (`BADE/RegularizedFarWake.lean`)
+
+Far downstream the regularised flow of `RegularizedLoading` is expected to be parallel,
+ψ(x, r) → Φ(r), with axial speed u(r) = Φ′(r)/r. With the pressure equalised to the
+ambient value and Bernoulli along streamlines, u²/2 = H(Φ(r)), i.e. with the upstream
+normalisation H₀ = 1/2
+
+  u(r)² = 1 − (8/9)·g(R(Φ(r))),
+
+where R(Φ(r)) is the radius at which the streamline crossed the disc. These facts are a
+**named hypothesis** (`FarWakeProfile`: positive axial speed in the wake, Bernoulli with
+zero pressure, unit stream outside the wake radius rw, H₀ = 1/2; `FarWakeBernoulli ψ`: ψ
+converges to such a profile). They are not derived from the Euler equations here.
+
+Proved (no `sorry`), for every load profile g, hence uniformly in ε for g_ε:
+
+* `FarWakeProfile.farSpeed_sq`, `third_le_farSpeed`, `farSpeed_le_one`, `farSpeed_outer`:
+  the profile above, 1/3 ≤ u ≤ 1 in the wake and u = 1 outside.
+* `FarWakeProfile.wakeRadius_sq_bounds` (mass conservation): 2 ψE ≤ rw² ≤ 6 ψE.
+* `RegularizedBetzFlow.wakeRadius_bounds`, `RegularizedBetzFlow.farWake_radius_bounds`,
+  `regularizedFamily_wakeRadius_bounds`: with S4 (c ≤ ψE ≤ Cψ) the wake radius satisfies
+  2c ≤ rw² ≤ 6 Cψ, a far-wake bound independent of the regularisation; the radius in the
+  field `far_wake` of `RegularizedBetzFlow` is that of the Bernoulli profile
+  (`FarWakeProfile.radius_unique`).
+* `FarWakeProfile.flux_le_of_crossing_le`: if all streamlines in (0, r₁) crossed the disc
+  inside radius ρ₁, then 2 Φ(r₁) ≤ U(ρ₁)·r₁² with U(ρ₁) = √(1 − (8/9) g(ρ₁)) (`speedOf`).
+* Limit ε → 0 for g_ε = `expLoad ε`: `farSpeed_tendsto_third` (on streamlines that crossed
+  the disc inside a fixed radius ρ₁ < 1 the far-wake speed tends to 1/3; with
+  `farSpeed_outer` this is the Betz profile, 1/3 inside and 1 outside);
+  `wakeRadius_limit_ge`, `wakeRadius_limit_le`, `wakeRadius_limit_betz` (if rw_ε → rw₀,
+  ψE_ε → ψE₀ and the flux inside the crossing radius ρ₁ tends to ψ₁, then
+  6 ψ₁ ≤ rw₀² ≤ 6 ψE₀; if the flux through the annulus ρ₁ < r < 1 of the disc vanishes in
+  the limit, rw₀² = 6 ψE₀, the Betz relation, ψE₀ = 1/3 and rw₀ = √2 for Betz).
+
+Scope: that a regularised flow has such a far wake is part of L1a and stays a hypothesis;
+that the flux through the outer annulus of the disc vanishes as ε → 0 is not proved. L1a,
+L1b-i, L1b-ii and L2–L4 are unchanged. The BADE conjecture is not proved.
+
 ## What is open
 
 * Existence of the global flow (T9). This is an open research problem. A possible route
-  via smooth loading is split into L1a, L1b-i, L1b-ii (`RegularizedLoading`).
+  via smooth loading is split into L1a, L1b-i, L1b-ii (`RegularizedLoading`); the far wake
+  of the regularised flow is bounded independently of the regularisation, under a named
+  Bernoulli hypothesis (`RegularizedFarWake`).
 * Item 2 for the global flow (T6): the jump condition for a blow-up limit (proved at
   every scale and conditionally in the limit; existence and harmonicity off the
   limit sheet are proved), the shape of the sheet of a limit, and independence of the limit of the
@@ -612,7 +652,7 @@ streamlines exists is not known. L2–L4 are unchanged. The BADE conjecture is n
 
 ## Contents
 
-* `BADE/` – the library (41 modules, about 11750 lines), `BADE.lean` – its root.
+* `BADE/` – the library (42 modules, about 12150 lines), `BADE.lean` – its root.
 * `Axioms.lean` – `#print axioms` for the main results.
 * `DEPENDENCIES.md` – diagrams of the theorems, conjectures and hypotheses and how
   they depend on each other.
