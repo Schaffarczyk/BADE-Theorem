@@ -10,7 +10,7 @@ the flow at the disc edge.
 contains the proved parts, a precise formal statement of the conjecture, and one
 theorem that reduces the conjecture to an explicit list of named hypotheses.
 
-Lean 4.35.0, Mathlib v4.35.0. The library `BADE` contains no `sorry`; all 224
+Lean 4.35.0, Mathlib v4.35.0. The library `BADE` contains no `sorry`; all 254
 checked results depend only on the standard axioms `propext`,
 `Classical.choice`, `Quot.sound` (`Axioms.lean`).
 
@@ -518,6 +518,41 @@ the field `sheet` and the other fields of `IsStreamFunction` do not imply it. Th
 smoothness of the sheet itself (C² for s > 0, `sheet_smooth`) remains a field of
 `IsBetzFlow` and is not derived. L1–L4 are unchanged. The BADE conjecture is not proved.
 
+## Addendum: the circulation density of the sheet has a fixed sign (`BADE/FixedSignOfGammaOnSheet.lean`)
+
+The strength γ = |v⁺ − v⁻| (`Flow.gamma`) is a magnitude. For vortex-sheet theory (a sign
+condition in the spirit of Delort) the relevant quantity is the signed circulation density,
+the tangential component of the jump, `Flow.signedGamma s = (v⁺ − v⁻)·Γ′(s)/|Γ′(s)|`.
+Proved (no `sorry`):
+
+* `Flow.jump_dot_velPlus_pos`: with the jump 8/9 and v⁻ = c v⁺,
+  (v⁺ − v⁻)·v⁺ = (1 − c)|v⁺|² > 0 for either sign of c: the jump points along the outer
+  velocity, also where the wake-side flow is opposed.
+* `IsBetzFlow.velPlus_parallel_tangent`: v⁺ is a multiple of the tangent Γ′(s).
+  `Flow.signedGamma_pointwise`, `IsBetzFlow.signedGamma_pointwise`: at every sheet point of
+  a Betz flow with the position of the sheet, γ > 0, |signedGamma| = γ, and signedGamma has
+  the sign of the tangential component v⁺·Γ′(s), which does not vanish.
+* `fixed_sign_of_ne_zero`: a continuous nowhere vanishing function on a preconnected set
+  has one sign. `IsBetzFlow.continuousOn_tangent`: Γ′ is continuous for s > 0 (the sheet is C²).
+* `IsBetzFlow.signedGamma_fixed_sign_on`, `IsBetzFlow.signedGamma_fixed_sign`: if v⁺ is
+  continuous along the sheet (or along a connected piece of it), there is one σ = ±1 with
+  signedGamma = σ γ and γ > 0 there, including the counter-flow region near the edge.
+  `IsBetzFlow.signedGamma_eq_gamma_of_one_point`: if v⁺·Γ′ > 0 at one point, then
+  signedGamma = γ > 0 everywhere. `IsBetzFlow.signedGamma_same_sign_counter_co`: at a
+  counter-directional and a co-directional point the signed densities have the same sign,
+  so the change of orientation of the wake-side flow at the stagnation point does not change
+  the sign of the vorticity.
+
+Named hypotheses, not proved for any flow: the position of the sheet (as in `CounterFlow`)
+and the continuity of v⁺ along the sheet (continuity of v⁻, needed in `StagnationPoint`, is
+not used). Scope: this is a statement about a flow that is assumed to exist. It does not
+prove existence (L1): a compactness argument for vortex sheets would need the fixed sign
+uniformly for approximating flows, Delort's theorem concerns the planar initial value
+problem rather than this steady axisymmetric problem with a disc force, and a weak solution
+with measure vorticity would not yet place the sheet on the streamline ψ = ψ(E). The
+overall sign of the azimuthal vorticity depends on conventions (normal, orientation of s).
+L1–L4 are unchanged. The BADE conjecture is not proved.
+
 ## What is open
 
 * Existence of the global flow (T9). This is an open research problem.
@@ -533,7 +568,7 @@ smoothness of the sheet itself (C² for s > 0, `sheet_smooth`) remains a field o
 
 ## Contents
 
-* `BADE/` – the library (39 modules, about 11450 lines), `BADE.lean` – its root.
+* `BADE/` – the library (40 modules, about 11750 lines), `BADE.lean` – its root.
 * `Axioms.lean` – `#print axioms` for the main results.
 * `DEPENDENCIES.md` – diagrams of the theorems, conjectures and hypotheses and how
   they depend on each other.

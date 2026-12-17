@@ -37,3 +37,4 @@ import BADE.MomentumBalance
 import BADE.CounterFlow
 import BADE.StagnationPoint
 import BADE.SheetStreamline
+import BADE.FixedSignOfGammaOnSheet

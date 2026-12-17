@@ -661,3 +661,23 @@ Benannte Voraussetzungen (für keine Strömung bewiesen):
 Einordnung: Die neue Voraussetzung ist anderer Art als das ersetzte Feld. Sie sagt nichts darüber, wo die Schicht liegt, sondern nur, dass ψ bis an die Schicht eine klassische (einseitig C¹) Funktion ist. Logisch schwächer ist sie nicht: Das Feld `sheet` folgt nicht aus ihr allein (es braucht die Tangentialität aus `IsBetzFlow`), und umgekehrt folgt sie nicht aus `IsStreamFunction`. Die Glattheit der Schicht selbst (C² für s > 0, `sheet_smooth`, regulär, `sheet_regular`) bleibt ein Feld von `IsBetzFlow` und ist nicht hergeleitet; an der Kante (s → 0⁺) wird nur Γ(s) → E verlangt. L1–L4 sind unverändert. Die BADE-Vermutung bleibt unbewiesen.
 
 Stand: 39 Module, 242 Einträge in `Axioms.lean`. Version 0.13.0: `CITATION.cff` trägt die Version 0.13.0 und erwähnt `SheetStreamline`; das Release v0.13.0 wird erst nach dem Zusammenführen mit `main` angelegt. Build: Auf dem Notebook (`build-pruefen.bat`, 16.12.2026) ohne Fehler: alle 39 Module EXIT 0, BUILD_EXIT=0, AXIOMS_EXIT=0, 242 Einträge, alle nur mit `propext`, `Classical.choice`, `Quot.sound`; `sorry` nur in den drei Statement-Dateien.
+
+## Nachtrag 17.12.2026 (31): Die Zirkulationsdichte der Schicht hat ein festes Vorzeichen (`BADE/FixedSignOfGammaOnSheet.lean`, kein `sorry`)
+
+Anlass: Frage, ob γ > 0 auch im Gegenstrombereich gilt und ob daraus eine Vorzeichenbedingung à la Delort für L1 folgt. `Flow.gamma` ist der Betrag |v⁺ − v⁻|; für die Wirbelschichttheorie zählt aber die vorzeichenbehaftete Zirkulationsdichte, die Tangentialkomponente des Sprungs, `Flow.signedGamma s = (v⁺ − v⁻)·Γ′(s)/|Γ′(s)|`.
+
+Bewiesen:
+
+- `Flow.jump_dot_velPlus_pos`: Mit Sprung 8/9 und v⁻ = c v⁺ ist (v⁺ − v⁻)·v⁺ = (1 − c)|v⁺|² > 0, für beide Vorzeichen von c. Der Sprung zeigt also stets in Richtung der Außengeschwindigkeit.
+- `IsBetzFlow.velPlus_parallel_tangent`: v⁺ ist ein Vielfaches der Tangente Γ′(s) (`sheet_tangentPlus`, `sheet_regular`).
+- `Flow.signedGamma_pointwise`, `IsBetzFlow.signedGamma_pointwise`: In jedem Schichtpunkt einer Betz-Strömung mit der Lage der Schicht ist γ > 0, |signedGamma| = γ, und signedGamma hat das Vorzeichen der Tangentialkomponente v⁺·Γ′(s) (`Flow.tangentialPlus`), die nicht verschwindet. Keine weitere Voraussetzung.
+- `fixed_sign_of_ne_zero`: Eine stetige, nirgends verschwindende Funktion auf einer zusammenhängenden Menge hat ein Vorzeichen (Zwischenwertsatz). `IsBetzFlow.continuousOn_tangent`: Γ′ ist für s > 0 stetig (C²-Schicht); `IsBetzFlow.continuousOn_tangentialPlus`.
+- `IsBetzFlow.signedGamma_fixed_sign_on`: Auf jedem zusammenhängenden S ⊆ (0, ∞), auf dem v⁺ stetig ist, gibt es ein σ = ±1 mit signedGamma = σ γ, γ > 0 und σ·(v⁺·Γ′) > 0. `IsBetzFlow.signedGamma_fixed_sign`: dasselbe längs der ganzen Schicht s > 0, also auch im Gegenstrombereich innerhalb des Staupunkts.
+- `IsBetzFlow.signedGamma_eq_gamma_of_one_point`: Ist zusätzlich v⁺·Γ′ > 0 in einem Punkt, so ist σ = 1, also signedGamma = γ > 0 überall.
+- `IsBetzFlow.signedGamma_same_sign_counter_co`: In einem entgegen gerichteten und einem gleich gerichteten Punkt haben die Zirkulationsdichten dasselbe Vorzeichen; der Richtungswechsel der Nachlaufströmung am Staupunkt ändert das Vorzeichen der Wirbelstärke nicht.
+
+Benannte Voraussetzungen (für keine Strömung bewiesen): die Lage der Schicht (`outer_side`, `wake_side`, wie in `CounterFlow`) und die Stetigkeit von v⁺ längs der Schicht. Die Stetigkeit von v⁻ (in `StagnationPoint` gebraucht) wird nicht benutzt.
+
+Einordnung: Das ist eine Aussage über eine als existent vorausgesetzte Lösung; L1 wird damit nicht bewiesen. Für einen Existenzbeweis über die Kompaktheit von Wirbelschichten (Delort) bräuchte man das feste Vorzeichen gleichmäßig für Näherungslösungen, bevor ein Grenzwert existiert; Delorts Satz betrifft das ebene Anfangswertproblem, nicht das stationäre achsensymmetrische Problem mit Kraftterm auf der Scheibe; und eine schwache Lösung mit Maß-Wirbelstärke legt die Schicht noch nicht auf die Stromlinie ψ = ψ(E). Das Gesamtvorzeichen der azimutalen Wirbelstärke hängt von Konventionen ab (Wahl der Normalen, Orientierung von s). L1–L4 sind unverändert. Die BADE-Vermutung bleibt unbewiesen.
+
+Stand: 40 Module, 254 Einträge in `Axioms.lean`. Version 0.14.0: `CITATION.cff` trägt die Version 0.14.0 und erwähnt `FixedSignOfGammaOnSheet`; das Release v0.14.0 wird erst nach dem Zusammenführen mit `main` angelegt. Nebenbei korrigiert: Der Kopf der README nannte noch 224 Ergebnisse (vor diesem Modul waren es 242), jetzt 254.
