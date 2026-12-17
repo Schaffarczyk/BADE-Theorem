@@ -283,3 +283,13 @@ import BADE
 #print axioms BADE.wakeRadius_limit_ge
 #print axioms BADE.wakeRadius_limit_le
 #print axioms BADE.wakeRadius_limit_betz
+#print axioms BADE.layerConcentration_of_support
+#print axioms BADE.eventually_ball_disjoint_layer
+#print axioms BADE.bump_hasCompactSupport
+#print axioms BADE.integral_bump_le
+#print axioms BADE.measureReal_le_integral_bump
+#print axioms BADE.measure_off_sheet_eq_zero
+#print axioms BADE.isOpen_offSheet
+#print axioms BADE.weakStokes_zero_off_sheet
+#print axioms BADE.openSheetCompactness_of_vorticity
+#print axioms BADE.BADE_of_regularized_vorticity

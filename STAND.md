@@ -723,3 +723,25 @@ Bewiesen, für jedes Lastprofil g, also gleichmäßig in ε:
 Einordnung: Bewiesen sind Aussagen über ein angenommenes Fernfeld; dass die regularisierte Strömung ein solches Fernfeld hat, gehört zu L1a und bleibt Voraussetzung. Nicht bewiesen ist, dass der Fluss durch den äußeren Kreisring der Scheibe für ε → 0 verschwindet; ohne das gibt der Grenzwert nur 6 ψ₁ ≤ rw₀² ≤ 6 ψE₀. L1a, L1b-i, L1b-ii und L2–L4 sind unverändert. Die BADE-Vermutung bleibt unbewiesen.
 
 Stand: 42 Module, 284 Einträge in `Axioms.lean`. Version 0.16.0: `CITATION.cff` trägt die Version 0.16.0 und erwähnt `RegularizedFarWake`; das Release v0.16.0 wird erst nach dem Zusammenführen mit `main` angelegt. Build: Auf dem Notebook (`build-pruefen.bat`, 17.12.2026) ohne Fehler: alle 42 Module EXIT 0, BUILD_EXIT=0, AXIOMS_EXIT=0, 284 Einträge, alle nur mit `propext`, `Classical.choice`, `Quot.sound`; `sorry` nur in den drei Statement-Dateien. GitHub-CI auf dem Zweig grün.
+
+## Nachtrag 17.12.2026 (34): Die Grenz-Wirbelstärke sitzt auf ψ = ψE (`BADE/VorticitySupportLimit.lean`, kein `sorry`)
+
+Anlass: Vorschlag B nach der Zerlegung in Nachtrag 32, L1b-i auf Kompaktheit zurückführen.
+
+Korrektur der Skizze: Dass die Wirbelstärke für jedes ε exakt in {ψE − δ_ε ≤ ψ ≤ ψE} liegt, gilt für g_ε nicht; die Dichte r² H′(ψ) ist im ganzen Nachlauf positiv, wenn auch fern der Randstromlinie exponentiell klein. Die Voraussetzung ist deshalb, dass die Masse außerhalb der Schicht {x ≥ 0, |ψₙ − ψEₙ| ≤ δₙ} auf jedem Kompaktum gegen 0 geht (`LayerConcentration`); exakter Träger ist der Spezialfall `layerConcentration_of_support`.
+
+Bewiesen (reine Maßtheorie, keine Gleichung):
+
+- `measure_off_sheet_eq_zero`: Aus ψₙ → ψ lokal gleichmäßig auf der abgeschlossenen Halbebene, ψEₙ → ψE, δₙ → 0, `LayerConcentration` und vager Konvergenz μₙ → μ (Test mit stetigen Funktionen mit kompaktem Träger, `VagueTendsto`) folgt μ({x ≥ 0, r ≥ 0, ψ = ψE}ᶜ) = 0. Beweis: Um jeden Punkt außerhalb der Niveaumenge trifft eine Kugel für große n keine Schicht (`eventually_ball_disjoint_layer`), mit einer Hutfunktion (`bump`, `integral_bump_le`, `measureReal_le_integral_bump`) ist das Grenzmaß dort 0, dann `measure_null_of_locally_null` aus Mathlib.
+- `weakStokes_zero_off_sheet`, `isOpen_offSheet`: Ist L ψ = r ν schwach (`WeakStokes`, mit dem formal adjungierten Operator `stokesLAdj`) und ν außerhalb der Niveaumenge null, so ist ψ auf der offenen Menge {r > 0} ohne {x ≥ 0, ψ = ψE} schwach L-harmonisch.
+- `openSheetCompactness_of_vorticity`: K ∧ C ∧ W ⊢ L1b-i; `BADE_of_regularized_vorticity`: der Reduktionssatz mit L1b-i ersetzt durch K, C, W.
+
+Benannte Aussagen (nicht bewiesen):
+
+- **K** `OpenVorticityCompactness gfam`: eine Folge εₙ → 0 mit lokal gleichmäßiger Konvergenz, vager Konvergenz der Wirbelstärkemaße `vortMeasure` (Dichte L ψ / r) gegen ein lokal endliches ν, schwacher Gleichung L ψ = r ν für den Grenzwert und Zuströmung mit Geschwindigkeit 1. Das ist die eigentliche Kompaktheit; der Übergang der schwachen Gleichung zum Grenzwert und das gleichmäßige Verhalten stromauf sind darin enthalten.
+- **C** `OpenLayerConcentration gfam`: längs jeder Folge εₙ → 0 konzentriert sich die Wirbelstärke an der Randstromlinie. Braucht Kontrolle der Umkehrung R der Spur nahe ψE gleichmäßig in ε.
+- **W** `StokesWeylLemma`: Eine stetige schwache Lösung von L ψ = 0 auf einer offenen Teilmenge der offenen Halbebene ist dort C² und klassische Lösung. Das ist Standard (L ist abseits der Achse elliptisch mit glatten Koeffizienten), aber nicht formalisiert; `Weyl.lean` beweist den Fall des Laplace-Operators.
+
+Einordnung: L1b-i ist damit auf K, C und W zurückgeführt; der maßtheoretische Teil (Träger des Grenzmaßes) ist bewiesen. L1a, L1b-ii und L2–L4 sind unverändert. Die BADE-Vermutung bleibt unbewiesen.
+
+Stand: 43 Module, 294 Einträge in `Axioms.lean`. Version 0.17.0: `CITATION.cff` trägt die Version 0.17.0 und erwähnt `VorticitySupportLimit`; das Release v0.17.0 wird erst nach dem Zusammenführen mit `main` angelegt. Build: `lake env lean BADE/VorticitySupportLimit.lean` auf dem Notebook ohne Fehler; vollständiger Lauf von `build-pruefen.bat` steht noch aus.
