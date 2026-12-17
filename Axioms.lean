@@ -241,3 +241,15 @@ import BADE
 #print axioms BADE.IsStreamFunctionOffSheet.toIsStreamFunction
 #print axioms BADE.IsStreamFunction.toOffSheet
 #print axioms BADE.BetzCore.of_offSheet
+#print axioms BADE.Flow.tangent_orth_normal
+#print axioms BADE.IsBetzFlow.velPlus_parallel_tangent
+#print axioms BADE.Flow.jump_dot_velPlus_pos
+#print axioms BADE.Flow.signedGamma_pointwise
+#print axioms BADE.IsBetzFlow.signedGamma_pointwise
+#print axioms BADE.fixed_sign_of_ne_zero
+#print axioms BADE.IsBetzFlow.continuousOn_tangent
+#print axioms BADE.IsBetzFlow.continuousOn_tangentialPlus
+#print axioms BADE.IsBetzFlow.signedGamma_fixed_sign_on
+#print axioms BADE.IsBetzFlow.signedGamma_fixed_sign
+#print axioms BADE.IsBetzFlow.signedGamma_eq_gamma_of_one_point
+#print axioms BADE.IsBetzFlow.signedGamma_same_sign_counter_co
