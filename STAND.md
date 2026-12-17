@@ -744,4 +744,4 @@ Benannte Aussagen (nicht bewiesen):
 
 Einordnung: L1b-i ist damit auf K, C und W zurückgeführt; der maßtheoretische Teil (Träger des Grenzmaßes) ist bewiesen. L1a, L1b-ii und L2–L4 sind unverändert. Die BADE-Vermutung bleibt unbewiesen.
 
-Stand: 43 Module, 294 Einträge in `Axioms.lean`. Version 0.17.0: `CITATION.cff` trägt die Version 0.17.0 und erwähnt `VorticitySupportLimit`; das Release v0.17.0 wird erst nach dem Zusammenführen mit `main` angelegt. Build: `lake env lean BADE/VorticitySupportLimit.lean` auf dem Notebook ohne Fehler; vollständiger Lauf von `build-pruefen.bat` steht noch aus.
+Stand: 43 Module, 294 Einträge in `Axioms.lean`. Version 0.17.0: `CITATION.cff` trägt die Version 0.17.0 und erwähnt `VorticitySupportLimit`; das Release v0.17.0 wird erst nach dem Zusammenführen mit `main` angelegt. Build: Auf dem Notebook (`build-pruefen.bat`, 17.12.2026) ohne Fehler: alle 43 Module EXIT 0, BUILD_EXIT=0, AXIOMS_EXIT=0, 294 Einträge, alle nur mit `propext`, `Classical.choice`, `Quot.sound`; `sorry` nur in den drei Statement-Dateien. GitHub-CI auf dem Zweig grün.
