@@ -10,7 +10,7 @@ the flow at the disc edge.
 contains the proved parts, a precise formal statement of the conjecture, and one
 theorem that reduces the conjecture to an explicit list of named hypotheses.
 
-Lean 4.35.0, Mathlib v4.35.0. The library `BADE` contains no `sorry`; all 254
+Lean 4.35.0, Mathlib v4.35.0. The library `BADE` contains no `sorry`; all 266
 checked results depend only on the standard axioms `propext`,
 `Classical.choice`, `Quot.sound` (`Axioms.lean`).
 
@@ -553,9 +553,53 @@ with measure vorticity would not yet place the sheet on the streamline ψ = ψ(E
 overall sign of the azimuthal vorticity depends on conventions (normal, orientation of s).
 L1–L4 are unchanged. The BADE conjecture is not proved.
 
+## Addendum: existence L1 split into a regularised problem and a limit (`BADE/RegularizedLoading.lean`)
+
+Idea: smooth the pressure jump towards the edge, Δp(r) = (4/9)·g(r) with a load profile
+g that is C¹, non-increasing, 0 ≤ g ≤ 1 and g(1) = 0 (`LoadProfile`; example
+g_ε(r) = 1 − exp(−(1 − r)/ε), `expLoad`), and let g → 1 on [0, 1). For fixed g the sheet
+becomes a vortex layer: behind the disc the head of the streamline that crossed the disc at
+radius R(ψ) is H(ψ) = H₀ − (4/9) g(R(ψ)), and L ψ = r² H′(ψ) in the wake, L ψ = 0 outside,
+with L = ∂²_r − r⁻¹∂_r + ∂²_x (`stokesL`). There is no free boundary for fixed g. L1 is split
+into three named open statements:
+
+* `RegularizedBetzFlow g H₀ R ψ ψE`: one such flow. **Strong assumptions** are built in:
+  the trace ψ(0, ·) is strictly increasing on [0, 1] (no reverse flow through the disc,
+  `disc_through`), and the head is H(ψ) in the whole wake (`eq_wake`), which is the formal
+  content of "no closed streamlines in the wake". `UniformBounds`: local energy (S1), speed
+  away from the vortex layer and the edge (S2), local mass of the vorticity (S3),
+  c ≤ ψE ≤ Cψ (S4). No Lipschitz bound up to the edge (that is L2), nothing on the shape of
+  the sheet at the edge (that is L4).
+* `OpenRegularizedExistence gfam` (L1a): for all small ε a regularised flow with load
+  `gfam ε` exists, with bounds independent of ε.
+* `OpenSheetCompactness gfam` (L1b-i): along a sequence εₙ → 0 the stream functions converge
+  locally uniformly to a limit that is L-harmonic off the level set {x ≥ 0, ψ = ψE}
+  (`SheetLimit`).
+* `OpenSheetStructure gfam` (L1b-ii): such a limit is the stream function of a flow
+  satisfying `BetzCore` (C² sheet from the edge, one-sided velocities, jump, far wake). This
+  is the hard part: a two-phase compactness theorem in which the jump condition passes to
+  the limit.
+
+Proved (no `sorry`): `openExistence_of_regularized` (L1a ∧ L1b-i ∧ L1b-ii ⊢ L1) and
+`BADE_of_regularized` (the reduction theorem with L1 replaced by the three statements);
+`RegularizedBetzFlow.stokesL_nonneg`: with g′ ≤ 0 and R′ ≥ 0 the vorticity in the wake has
+one sign (L ψ ≥ 0), the input a Delort-type argument needs; `headOf_monotoneOn`,
+`headOf_hasDerivAt`, `headOf_total`, `headOf_total_le`: the head is monotone in ψ and varies
+across the wake by (4/9)·g(0) ≤ 4/9; `expLoad_loadProfile`, `expLoad_hasDerivAt`,
+`expLoad_tendsto_one`, `expLoad_approx`, `expLoad_total_tendsto`: g_ε is a load profile,
+g_ε → 1 on [0, 1), and the total variation of the head tends to the Betz value 4/9.
+
+Scope: none of L1a, L1b-i, L1b-ii is proved. Rigorous existence results with a head function
+H(ψ) take H from upstream data (jets with vorticity) or prescribe the vorticity function
+(vortex rings); none found couples H to the trace of ψ on an interior surface. Vortex layer
+to vortex sheet limits are known for closed sheets only, not for a sheet that starts at an
+edge. Whether a regularised flow without reverse flow through the disc and without closed
+streamlines exists is not known. L2–L4 are unchanged. The BADE conjecture is not proved.
+
 ## What is open
 
-* Existence of the global flow (T9). This is an open research problem.
+* Existence of the global flow (T9). This is an open research problem. A possible route
+  via smooth loading is split into L1a, L1b-i, L1b-ii (`RegularizedLoading`).
 * Item 2 for the global flow (T6): the jump condition for a blow-up limit (proved at
   every scale and conditionally in the limit; existence and harmonicity off the
   limit sheet are proved), the shape of the sheet of a limit, and independence of the limit of the
@@ -568,7 +612,7 @@ L1–L4 are unchanged. The BADE conjecture is not proved.
 
 ## Contents
 
-* `BADE/` – the library (40 modules, about 11750 lines), `BADE.lean` – its root.
+* `BADE/` – the library (41 modules, about 11750 lines), `BADE.lean` – its root.
 * `Axioms.lean` – `#print axioms` for the main results.
 * `DEPENDENCIES.md` – diagrams of the theorems, conjectures and hypotheses and how
   they depend on each other.

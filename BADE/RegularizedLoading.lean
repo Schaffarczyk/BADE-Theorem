@@ -119,8 +119,8 @@ theorem expLoad_contDiff (ε : ℝ) : ContDiff ℝ 1 (expLoad ε) :=
 theorem expLoad_hasDerivAt (ε r : ℝ) :
     HasDerivAt (expLoad ε) (-(Real.exp (-(1 - r) / ε) / ε)) r := by
   have h1 : HasDerivAt (fun x : ℝ => -(1 - x) / ε) (1 / ε) r := by
-    convert ((hasDerivAt_id' r).const_sub 1).neg.div_const ε using 1; ring
-  convert h1.exp.const_sub 1 using 1; ring
+    exact (((hasDerivAt_id' r).const_sub 1).neg.div_const ε).congr_deriv (by ring)
+  exact (h1.exp.const_sub 1).congr_deriv (by ring)
 
 theorem expLoad_deriv_nonpos {ε : ℝ} (hε : 0 < ε) (r : ℝ) :
     -(Real.exp (-(1 - r) / ε) / ε) ≤ 0 := by
@@ -169,7 +169,7 @@ theorem headOf_monotoneOn {g R : ℝ → ℝ} {H₀ : ℝ} {S : Set ℝ} (hg : L
 
 theorem headOf_hasDerivAt {g R : ℝ → ℝ} {H₀ g' R' s : ℝ} (hg : HasDerivAt g g' (R s))
     (hR : HasDerivAt R R' s) : HasDerivAt (headOf g H₀ R) (-(4 / 9) * (g' * R')) s := by
-  convert ((hg.comp s hR).const_mul (4 / 9 : ℝ)).const_sub H₀ using 1; ring
+  exact (((hg.comp s hR).const_mul (4 / 9 : ℝ)).const_sub H₀).congr_deriv (by ring)
 
 theorem headOf_deriv_nonneg {g' R' : ℝ} (hg' : g' ≤ 0) (hR' : 0 ≤ R') :
     0 ≤ -(4 / 9) * (g' * R') := by nlinarith
