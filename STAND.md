@@ -681,3 +681,27 @@ Benannte Voraussetzungen (für keine Strömung bewiesen): die Lage der Schicht (
 Einordnung: Das ist eine Aussage über eine als existent vorausgesetzte Lösung; L1 wird damit nicht bewiesen. Für einen Existenzbeweis über die Kompaktheit von Wirbelschichten (Delort) bräuchte man das feste Vorzeichen gleichmäßig für Näherungslösungen, bevor ein Grenzwert existiert; Delorts Satz betrifft das ebene Anfangswertproblem, nicht das stationäre achsensymmetrische Problem mit Kraftterm auf der Scheibe; und eine schwache Lösung mit Maß-Wirbelstärke legt die Schicht noch nicht auf die Stromlinie ψ = ψ(E). Das Gesamtvorzeichen der azimutalen Wirbelstärke hängt von Konventionen ab (Wahl der Normalen, Orientierung von s). L1–L4 sind unverändert. Die BADE-Vermutung bleibt unbewiesen.
 
 Stand: 40 Module, 254 Einträge in `Axioms.lean`. Version 0.14.0: `CITATION.cff` trägt die Version 0.14.0 und erwähnt `FixedSignOfGammaOnSheet`; das Release v0.14.0 wird erst nach dem Zusammenführen mit `main` angelegt. Nebenbei korrigiert: Der Kopf der README nannte noch 224 Ergebnisse (vor diesem Modul waren es 242), jetzt 254. Build: Auf dem Notebook (`build-pruefen.bat`, 17.12.2026) ohne Fehler: alle 40 Module EXIT 0, BUILD_EXIT=0, AXIOMS_EXIT=0, 254 Einträge, alle nur mit `propext`, `Classical.choice`, `Quot.sound`; `sorry` nur in den drei Statement-Dateien.
+
+## Nachtrag 17.12.2026 (32): L1 zerlegt in regularisierte Existenz und Grenzübergang (`BADE/RegularizedLoading.lean`, kein `sorry`)
+
+Anlass: Vorschlag des Nutzers, den Drucksprung zur Kante hin glatt zu regularisieren, g_ε(r) = 1 − exp(−(1 − r)/ε), und dann ε → 0 gehen zu lassen. Vorher Literaturrecherche (Projektnotiz `recherche/L1-glatte-Belastung-Literatur.md`): kein strenges Existenzresultat für die Wirkscheibe; strenge Verwandte (Strahlen mit Wirbelstärke, Wirbelringe, Alber 1992) beziehen H(ψ) aus Zuströmdaten oder geben die Wirbelstärkefunktion vor; Grenzübergänge Wirbelzone → Wirbelschicht gibt es nur für geschlossene Schichten.
+
+Ansatz: Lastprofil g (`LoadProfile`: C¹, auf [0, 1] fallend, 0 ≤ g ≤ 1, g(1) = 0; Beispiel `expLoad`). Für festes g ist die Schicht eine Wirbelzone, kein freier Rand: Im Nachlauf gilt L ψ = r² H′(ψ) mit H(ψ) = H₀ − (4/9) g(R(ψ)), R die Umkehrung der Spur ψ(0, ·), außerhalb L ψ = 0 (`stokesL`, mit `d11`, `d2`, `d22` aus `BlowUpEquation`).
+
+Benannte offene Aussagen (nicht bewiesen):
+
+- `RegularizedBetzFlow g H₀ R ψ ψE` mit zwei starken Annahmen: `disc_through` (ψ(0, ·) streng wachsend auf [0, 1], keine Rückströmung durch die Scheibe) und `eq_wake` (H = H(ψ) im ganzen Nachlauf; das ist die formale Fassung von „keine geschlossenen Stromlinien im Nachlauf“). `UniformBounds` S1–S4: lokale Energie, Geschwindigkeit fern der Wirbelzone und der Kante, lokale Masse der Wirbelstärke, c ≤ ψE ≤ Cψ. Bewusst keine Lipschitz-Schranke bis an die Kante (L2) und nichts zur Form der Schicht an der Kante (L4).
+- **L1a** `OpenRegularizedExistence gfam`: für alle kleinen ε eine solche Strömung zur Last gfam ε, mit von ε unabhängigen Schranken.
+- **L1b-i** `OpenSheetCompactness gfam`: längs εₙ → 0 lokal gleichmäßige Konvergenz gegen einen Grenzwert, der außerhalb der Niveaumenge {x ≥ 0, ψ = ψE} L-harmonisch ist (`SheetLimit`).
+- **L1b-ii** `OpenSheetStructure gfam`: ein solcher Grenzwert ist Stromfunktion einer Strömung mit `BetzCore` (Schicht als C²-Kurve ab der Kante, einseitige Geschwindigkeiten, Sprung, Fernfeld). Das ist der schwere Teil (Zweiphasen-Kompaktheit mit Erhalt der Sprungbedingung, vgl. Frage 3 in REDUCTION.md). Die Familie ist Eingabe, damit benutzt werden kann, dass die Lasten gegen die Betz-Last gehen.
+
+Bewiesen:
+
+- `openExistence_of_regularized`: L1a ∧ L1b-i ∧ L1b-ii ⊢ L1. `BADE_of_regularized`: der Reduktionssatz mit L1 ersetzt durch diese drei Aussagen (der alte Satz bleibt unverändert).
+- `RegularizedBetzFlow.stokesL_nonneg`: Mit g′ ≤ 0 und R′ ≥ 0 ist L ψ ≥ 0 in jedem glatten Punkt des Nachlaufs; die Wirbelstärke hat dort ein festes Vorzeichen (Eingang für ein Delort-Argument).
+- `headOf_monotoneOn`, `headOf_hasDerivAt`, `headOf_total`, `headOf_total_le`: H ist in ψ monoton und ändert sich über den Nachlauf um (4/9)·g(0) ≤ 4/9.
+- `expLoad_loadProfile`, `expLoad_hasDerivAt`, `expLoad_tendsto_one`, `expLoad_approx`, `expLoad_total_tendsto`: g_ε ist ein Lastprofil, g_ε → 1 auf [0, 1), und die Gesamtänderung von H strebt gegen 4/9.
+
+Einordnung: Logisch ist das, wie L3 ⇐ L3a + L3b, eine Zerlegung in benannte offene Aussagen; bewiesen ist nur die Implikation und die elementaren Eigenschaften der Last. Ob eine regularisierte Lösung ohne Rückströmung durch die Scheibe und ohne geschlossene Stromlinien existiert, ist unbekannt; der Gegenstrom nahe der Kante in der scharfen Lösung mahnt hier zur Vorsicht. Das gleichmäßige Fernfeld ist nicht Teil von S4, sondern muss in L1b-i/L1b-ii mitbewiesen werden. L2–L4 sind unverändert. Die BADE-Vermutung bleibt unbewiesen.
+
+Stand: 41 Module, 266 Einträge in `Axioms.lean`. Version 0.15.0: `CITATION.cff` trägt die Version 0.15.0 und erwähnt `RegularizedLoading`; das Release v0.15.0 wird erst nach dem Zusammenführen mit `main` angelegt.
