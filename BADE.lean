@@ -40,3 +40,4 @@ import BADE.SheetStreamline
 import BADE.FixedSignOfGammaOnSheet
 import BADE.RegularizedLoading
 import BADE.RegularizedFarWake
+import BADE.VorticitySupportLimit

@@ -10,7 +10,7 @@ the flow at the disc edge.
 contains the proved parts, a precise formal statement of the conjecture, and one
 theorem that reduces the conjecture to an explicit list of named hypotheses.
 
-Lean 4.35.0, Mathlib v4.35.0. The library `BADE` contains no `sorry`; all 284
+Lean 4.35.0, Mathlib v4.35.0. The library `BADE` contains no `sorry`; all 294
 checked results depend only on the standard axioms `propext`,
 `Classical.choice`, `Quot.sound` (`Axioms.lean`).
 
@@ -634,12 +634,48 @@ Scope: that a regularised flow has such a far wake is part of L1a and stays a hy
 that the flux through the outer annulus of the disc vanishes as ε → 0 is not proved. L1a,
 L1b-i, L1b-ii and L2–L4 are unchanged. The BADE conjecture is not proved.
 
+## Addendum: the limit vorticity sits on the level set ψ = ψE (`BADE/VorticitySupportLimit.lean`)
+
+Measure-theoretic part of L1b-i. Suppose along εₙ → 0 the stream functions ψₙ converge
+locally uniformly on the closed half plane to ψ, ψEₙ → ψE, the vorticity measures μₙ
+converge vaguely to μ, and the mass of μₙ outside the layers {x ≥ 0, |ψₙ − ψEₙ| ≤ δₙ} tends
+to 0 on compact sets for some δₙ → 0 (`LayerConcentration`). Then μ vanishes off
+{x ≥ 0, r ≥ 0, ψ = ψE} (`measure_off_sheet_eq_zero`, proved; no equation is used). Exact
+support of the vorticity in the layers is a special case (`layerConcentration_of_support`);
+it does not hold for g_ε, whose vorticity is positive, though exponentially small, in the
+whole wake, which is why the hypothesis is stated for the mass outside the layer.
+
+L1b-i (`OpenSheetCompactness`) is reduced to three named statements:
+
+* `OpenVorticityCompactness gfam` (K, open): a sequence εₙ → 0 along which the stream
+  functions converge locally uniformly, the vorticity measures `vortMeasure` (density
+  L ψ / r) converge vaguely to a locally finite ν, the limit solves L ψ = r ν weakly in the
+  open half plane (`WeakStokes`, with the formal adjoint `stokesLAdj`), and the limit has
+  unit speed upstream.
+* `OpenLayerConcentration gfam` (C, open): along every sequence εₙ → 0 the vorticity
+  concentrates at the edge streamline in the sense above.
+* `StokesWeylLemma` (W): a continuous weak solution of L ψ = 0 on an open subset of the open
+  half plane is C² there and solves L ψ = 0 classically. This is standard elliptic
+  regularity (L is elliptic with smooth coefficients off the axis) but is not formalised;
+  `Weyl` proves the case of the Laplacian.
+
+Proved (no `sorry`): `measure_off_sheet_eq_zero`, `layerConcentration_of_support`,
+`weakStokes_zero_off_sheet` (ν null off the level set gives the weak equation L ψ = 0 on
+{r > 0} without {x ≥ 0, ψ = ψE}), `isOpen_offSheet`, `openSheetCompactness_of_vorticity`
+(K ∧ C ∧ W ⊢ L1b-i), `BADE_of_regularized_vorticity` (the reduction theorem with L1b-i
+replaced by K, C, W).
+
+Scope: K, C and W are not proved. K contains the passage of the weak equation to the limit
+and the uniform upstream behaviour; C needs control of the inverse trace R near ψE uniformly
+in ε. L1a, L1b-ii and L2–L4 are unchanged. The BADE conjecture is not proved.
+
 ## What is open
 
 * Existence of the global flow (T9). This is an open research problem. A possible route
   via smooth loading is split into L1a, L1b-i, L1b-ii (`RegularizedLoading`); the far wake
   of the regularised flow is bounded independently of the regularisation, under a named
-  Bernoulli hypothesis (`RegularizedFarWake`).
+  Bernoulli hypothesis (`RegularizedFarWake`); L1b-i is reduced to compactness, concentration of
+  the vorticity at the edge streamline and the Weyl lemma for L (`VorticitySupportLimit`).
 * Item 2 for the global flow (T6): the jump condition for a blow-up limit (proved at
   every scale and conditionally in the limit; existence and harmonicity off the
   limit sheet are proved), the shape of the sheet of a limit, and independence of the limit of the
@@ -652,7 +688,7 @@ L1b-i, L1b-ii and L2–L4 are unchanged. The BADE conjecture is not proved.
 
 ## Contents
 
-* `BADE/` – the library (42 modules, about 12150 lines), `BADE.lean` – its root.
+* `BADE/` – the library (43 modules, about 12500 lines), `BADE.lean` – its root.
 * `Axioms.lean` – `#print axioms` for the main results.
 * `DEPENDENCIES.md` – diagrams of the theorems, conjectures and hypotheses and how
   they depend on each other.

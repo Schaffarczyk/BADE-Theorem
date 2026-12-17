@@ -64,6 +64,14 @@ independently of ε. For g_ε the far-wake speed tends to the Betz value 1/3 on 
 that crossed the disc inside a fixed radius ρ₁ < 1, and rw₀² = 6 ψE₀ in the limit if the
 flux through the annulus ρ₁ < r < 1 of the disc vanishes (not proved).
 
+**L1b-i reduced (`VorticitySupportLimit.lean`).** If the vorticity measures converge
+vaguely, the stream functions locally uniformly, and the vorticity mass outside layers
+{x ≥ 0, |ψₙ − ψEₙ| ≤ δₙ}, δₙ → 0, tends to 0 on compact sets, then the limit measure
+vanishes off {x ≥ 0, ψ = ψE} (proved). Hence L1b-i follows from K
+(`OpenVorticityCompactness`: compactness with vague convergence and the weak equation
+L ψ = r ν in the limit), C (`OpenLayerConcentration`) and W (`StokesWeylLemma`, standard
+elliptic regularity for L off the axis, not formalised). K and C are open.
+
 ## What is proved towards L4, assuming L2
 
 * Rescalings Ψ_ρ(X) = (ψ(E + ρX) − ψ_e)/ρ are compact; limits Ψ₀ exist (`GlobalBlowUp`).
